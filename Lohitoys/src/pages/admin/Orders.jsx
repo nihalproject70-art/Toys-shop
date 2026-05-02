@@ -34,26 +34,26 @@ const AdminOrders = () => {
 
   return (
     <div className="space-y-6">
-      <div><h1 className="font-outfit font-extrabold text-2xl">Orders 📋</h1><p className="text-dark-400 text-sm">{orders.length} total orders</p></div>
+      <div><h1 className="font-outfit font-extrabold text-2xl text-black">Orders 📋</h1><p className="text-black font-bold text-sm">{orders.length} total orders</p></div>
 
       <div className="bg-white dark:bg-dark-800 rounded-2xl shadow-sm border border-dark-100 dark:border-dark-700 overflow-x-auto">
         <table className="w-full text-sm">
           <thead><tr className="border-b border-dark-100 dark:border-dark-700">
-            <th className="text-left p-4 font-outfit font-semibold text-dark-500">Order ID</th>
-            <th className="text-left p-4 font-outfit font-semibold text-dark-500 hidden sm:table-cell">Customer</th>
-            <th className="text-left p-4 font-outfit font-semibold text-dark-500 hidden md:table-cell">Date</th>
-            <th className="text-left p-4 font-outfit font-semibold text-dark-500">Total</th>
-            <th className="text-left p-4 font-outfit font-semibold text-dark-500">Status</th>
-            <th className="text-right p-4 font-outfit font-semibold text-dark-500">Action</th>
+            <th className="text-left p-4 font-outfit font-bold text-black">Order ID</th>
+            <th className="text-left p-4 font-outfit font-bold text-black hidden sm:table-cell">Customer</th>
+            <th className="text-left p-4 font-outfit font-bold text-black hidden md:table-cell">Date</th>
+            <th className="text-left p-4 font-outfit font-bold text-black">Total</th>
+            <th className="text-left p-4 font-outfit font-bold text-black">Status</th>
+            <th className="text-right p-4 font-outfit font-bold text-black">Action</th>
           </tr></thead>
           <tbody>
             {orders.map(order => (
               <tr key={order.id} className="border-b border-dark-50 dark:border-dark-700/50 hover:bg-dark-50 dark:hover:bg-dark-700/30">
-                <td className="p-4 font-mono text-xs">{order.orderId || order.id.slice(0, 8).toUpperCase()}</td>
-                <td className="p-4 hidden sm:table-cell">{order.userName || order.userEmail}</td>
-                <td className="p-4 hidden md:table-cell text-dark-400">{formatDate(order.createdAt)}</td>
-                <td className="p-4 font-semibold">{formatCurrency(order.total)}</td>
-                <td className="p-4"><span className={`badge text-xs ${ORDER_STATUSES[order.status]?.color || ''}`}>{ORDER_STATUSES[order.status]?.label || order.status}</span></td>
+                <td className="p-4 font-mono text-xs text-black font-bold">{order.orderId || order.id.slice(0, 8).toUpperCase()}</td>
+                <td className="p-4 hidden sm:table-cell text-black font-bold">{order.userName || order.userEmail}</td>
+                <td className="p-4 hidden md:table-cell text-black font-bold">{formatDate(order.createdAt)}</td>
+                <td className="p-4 font-bold text-black">{formatCurrency(order.total)}</td>
+                <td className="p-4"><span className={`badge text-xs !text-black font-bold ${ORDER_STATUSES[order.status]?.color || ''}`}>{ORDER_STATUSES[order.status]?.label || order.status}</span></td>
                 <td className="p-4 text-right">
                   <button onClick={() => { setSelectedOrder(order); setStatusUpdate({ status: order.status, message: '' }); }}
                     className="p-2 rounded-lg hover:bg-blue-50 text-blue-500"><HiOutlineEye size={16} /></button>
@@ -62,7 +62,7 @@ const AdminOrders = () => {
             ))}
           </tbody>
         </table>
-        {orders.length === 0 && <p className="text-center text-dark-400 py-8">No orders yet</p>}
+        {orders.length === 0 && <p className="text-center text-black font-bold py-8">No orders yet</p>}
       </div>
 
       {/* Order Detail Modal */}

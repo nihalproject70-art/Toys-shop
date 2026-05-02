@@ -1,16 +1,26 @@
-import { Link } from 'react-router-dom';
+import { memo } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { HiOutlineShoppingCart, HiOutlineHeart, HiHeart, HiStar } from 'react-icons/hi';
+import { HiOutlineShoppingCart, HiOutlineHeart, HiHeart, HiStar, HiOutlineLightningBolt } from 'react-icons/hi';
 import { useCart } from '../context/CartContext';
 import { useWishlist } from '../context/WishlistContext';
 import { formatCurrency, calculateDiscount } from '../utils/formatters';
 import { DEFAULT_PRODUCT_IMAGE } from '../utils/constants';
 
-const ProductCard = ({ product, index = 0 }) => {
+const ProductCard = memo(({ product, index = 0 }) => {
+  const navigate = useNavigate();
   const { addToCart } = useCart();
   const { isInWishlist, toggleWishlist } = useWishlist();
   const wishlisted = isInWishlist(product.id);
   const discountedPrice = product.discount ? calculateDiscount(product.price, product.discount) : product.price;
+
+  const handleBuyNow = (e) => {
+    e.preventDefault();
+    if (product.stock > 0) {
+      addToCart(product);
+      navigate('/checkout');
+    }
+  };
 
   return (
     <motion.div
@@ -50,7 +60,7 @@ const ProductCard = ({ product, index = 0 }) => {
 
         {/* Out of stock overlay */}
         {product.stock <= 0 && (
-          <div className="absolute inset-0 bg-black/60 backdrop-blur-[2px] flex items-center justify-center">
+          <div className="absolute inset-0 bg-black/60 flex items-center justify-center">
             <span className="bg-dark-900/90 text-white text-xs font-bold px-5 py-2.5 rounded-xl border border-white/10">
               Out of Stock
             </span>
@@ -61,33 +71,47 @@ const ProductCard = ({ product, index = 0 }) => {
         <motion.button
           whileTap={{ scale: 0.85 }}
           onClick={(e) => { e.preventDefault(); toggleWishlist(product); }}
-          className={`absolute top-3 right-3 w-10 h-10 rounded-xl backdrop-blur-md
+          className={`absolute top-3 right-3 w-10 h-10 rounded-xl
             flex items-center justify-center shadow-lg transition-all duration-300
             ${wishlisted
               ? 'bg-primary-500 text-white shadow-primary-500/30'
-              : 'bg-white/80 dark:bg-dark-800/80 text-dark-500 hover:text-primary-500 hover:bg-white dark:hover:bg-dark-700'
+              : 'bg-white/95 dark:bg-dark-800/95 text-dark-500 hover:text-primary-500'
             }`}
         >
           {wishlisted ? <HiHeart size={18} /> : <HiOutlineHeart size={18} />}
         </motion.button>
 
-        {/* Add to cart button - slides up on hover */}
-        <div className="absolute bottom-0 left-0 right-0 p-3
+        <div className="absolute bottom-0 left-0 right-0 p-3 space-y-2
           translate-y-full group-hover:translate-y-0 opacity-0 group-hover:opacity-100
           transition-all duration-400 ease-out">
           <motion.button
             whileTap={{ scale: 0.95 }}
             onClick={(e) => { e.preventDefault(); product.stock > 0 && addToCart(product); }}
             disabled={product.stock <= 0}
-            className="w-full py-3 rounded-xl bg-white/95 dark:bg-dark-800/95 backdrop-blur-md
-              text-dark-800 dark:text-white text-sm font-outfit font-bold
+            className="w-full py-2.5 rounded-xl bg-white/95 dark:bg-dark-800/95
+              text-dark-800 dark:text-white text-xs font-outfit font-bold
               flex items-center justify-center gap-2
               shadow-xl shadow-black/10
-              hover:bg-white dark:hover:bg-dark-700
+              hover:bg-gray-50 dark:hover:bg-dark-700
               disabled:opacity-50 disabled:cursor-not-allowed
               transition-all duration-200"
           >
-            <HiOutlineShoppingCart size={16} /> Add to Cart
+            <HiOutlineShoppingCart size={14} /> Add to Cart
+          </motion.button>
+          
+          <motion.button
+            whileTap={{ scale: 0.95 }}
+            onClick={handleBuyNow}
+            disabled={product.stock <= 0}
+            className="w-full py-2.5 rounded-xl bg-primary-500 text-white
+              text-xs font-outfit font-bold
+              flex items-center justify-center gap-2
+              shadow-xl shadow-primary-500/20
+              hover:bg-primary-600
+              disabled:opacity-50 disabled:cursor-not-allowed
+              transition-all duration-200"
+          >
+            <HiOutlineLightningBolt size={14} /> Buy Now
           </motion.button>
         </div>
       </div>
@@ -144,6 +168,6 @@ const ProductCard = ({ product, index = 0 }) => {
       </Link>
     </motion.div>
   );
-};
+});
 
 export default ProductCard;

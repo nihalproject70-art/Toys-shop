@@ -21,12 +21,17 @@ import {
   HiOutlineViewGrid,
   HiOutlinePhone,
   HiOutlineInformationCircle,
+  HiOutlineViewList,
+  HiOutlineTag,
 } from 'react-icons/hi';
+import { CATEGORIES } from '../utils/constants';
 import toast from 'react-hot-toast';
 
 const navLinks = [
   { name: 'Home', path: '/', icon: HiOutlineHome },
+  { name: 'Category', path: '/#categories', icon: HiOutlineViewList },
   { name: 'Shop', path: '/shop', icon: HiOutlineViewGrid },
+  { name: 'Offers', path: '/offers', icon: HiOutlineTag },
   { name: 'About', path: '/about', icon: HiOutlineInformationCircle },
   { name: 'Contact', path: '/contact', icon: HiOutlinePhone },
 ];

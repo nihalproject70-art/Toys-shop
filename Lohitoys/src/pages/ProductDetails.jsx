@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { useParams, Link } from 'react-router-dom';
+import { useParams, Link, useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { getProductById, getProducts } from '../firebase/firestore';
 import { useCart } from '../context/CartContext';
@@ -9,10 +9,11 @@ import QuantitySelector from '../components/QuantitySelector';
 import LoadingSpinner from '../components/LoadingSpinner';
 import { formatCurrency, calculateDiscount } from '../utils/formatters';
 import { DEFAULT_PRODUCT_IMAGE } from '../utils/constants';
-import { HiOutlineShoppingCart, HiOutlineHeart, HiHeart, HiOutlineStar, HiOutlineTruck, HiOutlineShieldCheck, HiOutlineRefresh, HiOutlineArrowLeft } from 'react-icons/hi';
+import { HiOutlineShoppingCart, HiOutlineHeart, HiHeart, HiOutlineStar, HiOutlineTruck, HiOutlineShieldCheck, HiOutlineRefresh, HiOutlineArrowLeft, HiOutlineLightningBolt } from 'react-icons/hi';
 
 const ProductDetails = () => {
   const { id } = useParams();
+  const navigate = useNavigate();
   const [product, setProduct] = useState(null);
   const [related, setRelated] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -36,6 +37,13 @@ const ProductDetails = () => {
     fetchProduct();
     window.scrollTo(0, 0);
   }, [id]);
+
+  const handleBuyNow = () => {
+    if (product && product.stock > 0) {
+      addToCart(product, quantity);
+      navigate('/checkout');
+    }
+  };
 
   if (loading) return <LoadingSpinner />;
   if (!product) return (
@@ -100,15 +108,21 @@ const ProductDetails = () => {
             </div>
 
             {/* Quantity & Actions */}
-            <div className="flex flex-wrap items-center gap-4 mb-6">
-              <QuantitySelector quantity={quantity} onChange={setQuantity} max={product.stock || 1} />
-              <button onClick={() => addToCart(product, quantity)} disabled={product.stock <= 0}
-                className="btn-primary flex-1 min-w-[180px] disabled:opacity-50">
-                <HiOutlineShoppingCart size={20} className="mr-2" /> Add to Cart
-              </button>
-              <button onClick={() => toggleWishlist(product)}
-                className={`p-3 rounded-xl border-2 transition-all ${wishlisted ? 'border-primary-500 bg-primary-50 dark:bg-primary-900/20' : 'border-dark-200 dark:border-dark-600 hover:border-primary-500'}`}>
-                {wishlisted ? <HiHeart size={22} className="text-primary-500" /> : <HiOutlineHeart size={22} />}
+            <div className="flex flex-col gap-4 mb-6">
+              <div className="flex flex-wrap items-center gap-4">
+                <QuantitySelector quantity={quantity} onChange={setQuantity} max={product.stock || 1} />
+                <button onClick={() => addToCart(product, quantity)} disabled={product.stock <= 0}
+                  className="btn-ghost border-2 border-primary-500 text-primary-600 hover:bg-primary-50 flex-1 min-w-[180px] disabled:opacity-50 font-bold">
+                  <HiOutlineShoppingCart size={20} className="mr-2" /> Add to Cart
+                </button>
+                <button onClick={() => toggleWishlist(product)}
+                  className={`p-3 rounded-xl border-2 transition-all ${wishlisted ? 'border-primary-500 bg-primary-50 dark:bg-primary-900/20' : 'border-dark-200 dark:border-dark-600 hover:border-primary-500'}`}>
+                  {wishlisted ? <HiHeart size={22} className="text-primary-500" /> : <HiOutlineHeart size={22} />}
+                </button>
+              </div>
+              <button onClick={handleBuyNow} disabled={product.stock <= 0}
+                className="btn-primary w-full py-4 text-lg shadow-xl shadow-primary-500/20 disabled:opacity-50">
+                <HiOutlineLightningBolt size={22} className="mr-2" /> Buy It Now
               </button>
             </div>
 

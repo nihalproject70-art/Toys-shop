@@ -47,26 +47,22 @@ export const WishlistProvider = ({ children }) => {
   };
 
   const addToWishlist = (product) => {
-    setWishlistItems(prev => {
-      const exists = prev.find(item => item.id === product.id);
-      if (exists) {
-        toast.error('Already in wishlist!');
-        return prev;
-      }
-      const newItems = [...prev, product];
-      syncWishlist(newItems);
-      toast.success(`${product.name} added to wishlist! ❤️`);
-      return newItems;
-    });
+    const exists = wishlistItems.find(item => item.id === product.id);
+    if (exists) {
+      toast.error('Already in wishlist!');
+      return;
+    }
+    const newItems = [...wishlistItems, product];
+    setWishlistItems(newItems);
+    syncWishlist(newItems);
+    toast.success(`${product.name} added to wishlist! ❤️`);
   };
 
   const removeFromWishlist = (productId) => {
-    setWishlistItems(prev => {
-      const newItems = prev.filter(item => item.id !== productId);
-      syncWishlist(newItems);
-      toast.success('Removed from wishlist');
-      return newItems;
-    });
+    const newItems = wishlistItems.filter(item => item.id !== productId);
+    setWishlistItems(newItems);
+    syncWishlist(newItems);
+    toast.success('Removed from wishlist');
   };
 
   const isInWishlist = (productId) => {

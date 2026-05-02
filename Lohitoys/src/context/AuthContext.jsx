@@ -1,4 +1,4 @@
-import { createContext, useContext, useState, useEffect } from 'react';
+import { createContext, useContext, useState, useEffect, useRef } from 'react';
 import { onAuthChange } from '../firebase/auth';
 import { getUserProfile, createUserProfile } from '../firebase/firestore';
 
@@ -17,14 +17,19 @@ export const AuthProvider = ({ children }) => {
   const [userProfile, setUserProfile] = useState(null);
   const [loading, setLoading] = useState(true);
   const [isAdmin, setIsAdmin] = useState(false);
+  // Track last known UID — prevents isAdmin flickering to false during profile reload
+  const lastUidRef = useRef(null);
 
   useEffect(() => {
     const unsubscribe = onAuthChange(async (firebaseUser) => {
       if (firebaseUser) {
         setUser(firebaseUser);
+        lastUidRef.current = firebaseUser.uid;
+
         try {
           let profile = await getUserProfile(firebaseUser.uid);
           if (!profile) {
+            // Brand new user — create their profile
             await createUserProfile(firebaseUser.uid, {
               name: firebaseUser.displayName || '',
               email: firebaseUser.email,
@@ -35,11 +40,16 @@ export const AuthProvider = ({ children }) => {
             profile = await getUserProfile(firebaseUser.uid);
           }
           setUserProfile(profile);
-          setIsAdmin(profile?.role === 'admin');
+          // Only update isAdmin when profile is confirmed — never reset to false mid-reload
+          if (profile) {
+            setIsAdmin(profile.role === 'admin');
+          }
         } catch (error) {
           console.error('Error fetching user profile:', error);
         }
       } else {
+        // User signed out — clear all state
+        lastUidRef.current = null;
         setUser(null);
         setUserProfile(null);
         setIsAdmin(false);
@@ -54,7 +64,7 @@ export const AuthProvider = ({ children }) => {
     if (user) {
       const profile = await getUserProfile(user.uid);
       setUserProfile(profile);
-      setIsAdmin(profile?.role === 'admin');
+      if (profile) setIsAdmin(profile.role === 'admin');
     }
   };
 

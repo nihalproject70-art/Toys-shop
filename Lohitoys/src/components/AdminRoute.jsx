@@ -4,8 +4,16 @@ import LoadingSpinner from './LoadingSpinner';
 
 const AdminRoute = ({ children }) => {
   const { user, isAdmin, loading } = useAuth();
+
+  // Show spinner while auth state is loading — never redirect prematurely
   if (loading) return <LoadingSpinner />;
-  if (!user || !isAdmin) return <Navigate to="/" replace />;
+
+  // Not logged in at all → send to login
+  if (!user) return <Navigate to="/login" replace />;
+
+  // Logged in but not admin → send to home
+  if (!isAdmin) return <Navigate to="/" replace />;
+
   return children;
 };
 

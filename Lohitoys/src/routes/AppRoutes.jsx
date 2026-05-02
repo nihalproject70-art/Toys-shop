@@ -16,6 +16,7 @@ import Orders from '../pages/Orders';
 import Wishlist from '../pages/Wishlist';
 import Contact from '../pages/Contact';
 import About from '../pages/About';
+import Offers from '../pages/Offers';
 import NotFound from '../pages/NotFound';
 
 // Auth Pages
@@ -39,6 +40,7 @@ const AppRoutes = () => {
         <Route path="/cart" element={<Cart />} />
         <Route path="/contact" element={<Contact />} />
         <Route path="/about" element={<About />} />
+        <Route path="/offers" element={<Offers />} />
         <Route path="/wishlist" element={<ProtectedRoute><Wishlist /></ProtectedRoute>} />
         <Route path="/checkout" element={<ProtectedRoute><Checkout /></ProtectedRoute>} />
         <Route path="/dashboard" element={<ProtectedRoute><UserDashboard /></ProtectedRoute>} />

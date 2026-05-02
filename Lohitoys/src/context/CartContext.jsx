@@ -53,42 +53,36 @@ export const CartProvider = ({ children }) => {
   };
 
   const addToCart = (product, quantity = 1) => {
-    setCartItems(prev => {
-      const existing = prev.find(item => item.id === product.id);
-      let newItems;
-      if (existing) {
-        newItems = prev.map(item =>
-          item.id === product.id
-            ? { ...item, quantity: item.quantity + quantity }
-            : item
-        );
-      } else {
-        newItems = [...prev, { ...product, quantity }];
-      }
-      syncCart(newItems);
-      toast.success(`${product.name} added to cart! 🛒`);
-      return newItems;
-    });
+    const existing = cartItems.find(item => item.id === product.id);
+    let newItems;
+    if (existing) {
+      newItems = cartItems.map(item =>
+        item.id === product.id
+          ? { ...item, quantity: item.quantity + quantity }
+          : item
+      );
+    } else {
+      newItems = [...cartItems, { ...product, quantity }];
+    }
+    setCartItems(newItems);
+    syncCart(newItems);
+    toast.success(`${product.name} added to cart! 🛒`);
   };
 
   const removeFromCart = (productId) => {
-    setCartItems(prev => {
-      const newItems = prev.filter(item => item.id !== productId);
-      syncCart(newItems);
-      toast.success('Item removed from cart');
-      return newItems;
-    });
+    const newItems = cartItems.filter(item => item.id !== productId);
+    setCartItems(newItems);
+    syncCart(newItems);
+    toast.success('Item removed from cart');
   };
 
   const updateQuantity = (productId, quantity) => {
     if (quantity < 1) return;
-    setCartItems(prev => {
-      const newItems = prev.map(item =>
-        item.id === productId ? { ...item, quantity } : item
-      );
-      syncCart(newItems);
-      return newItems;
-    });
+    const newItems = cartItems.map(item =>
+      item.id === productId ? { ...item, quantity } : item
+    );
+    setCartItems(newItems);
+    syncCart(newItems);
   };
 
   const clearCart = () => {

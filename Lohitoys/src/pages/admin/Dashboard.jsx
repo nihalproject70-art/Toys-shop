@@ -1,11 +1,35 @@
 import { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
-import { getAnalytics, downgradeAccidentalAdmins } from '../../firebase/firestore';
+import { getAnalytics, getProducts, updateProduct } from '../../firebase/firestore';
 import { formatCurrency } from '../../utils/formatters';
 import { ORDER_STATUSES } from '../../utils/constants';
 import LoadingSpinner from '../../components/LoadingSpinner';
-import { HiOutlineCube, HiOutlineShoppingCart, HiOutlineUsers, HiOutlineCash } from 'react-icons/hi';
+import { HiOutlineCube, HiOutlineShoppingCart, HiOutlineUsers, HiOutlineCash, HiOutlinePhotograph } from 'react-icons/hi';
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, PieChart, Pie, Cell, LineChart, Line, AreaChart, Area } from 'recharts';
+import toast from 'react-hot-toast';
+
+// Map product names → correct local image paths
+const IMAGE_MAP = {
+  'Glowing Red Heart Light':          '/products/red_heart_light.jpeg',
+  'Snuggle Blue Bear Night Light':    '/products/bear_blue_plush_light.jpeg',
+  'Shinchan Yellow Hoodie Figure':    '/products/shinchan_yellow_hoodie.jpeg',
+  'Round Bunny Night Light':          '/products/bunny_round_light.jpeg',
+  'Winter Panda Night Light':         '/products/panda_scarf_light.jpeg',
+  'Musical Bunny Night Light':        '/products/bunny_with_guitar_light.jpeg',
+  'Tom & Jerry Keychains':            '/products/tom_jerry_keychain.jpeg',
+  'Bunny with Lollipop Light':        '/products/bunny_blue_lollipop_light.jpeg',
+  'Sleeping Bunny Night Light':       '/products/bunny_sleeping_light.jpeg',
+  'Panda with Yellow Hat Light':      '/products/panda_yellow_hat_light.jpeg',
+  'Panda with Green Hat Light':       '/products/panda_green_hat_light.jpeg',
+  'Realistic Sleeping Cat Plush':     '/products/cat_sleeping_plush.jpeg',
+  'Sleeping Shinchan Wind-up Toy':    '/products/shinchan_sleeping_toy.jpeg',
+  'Lovable Panda with Heart Light':   '/products/panda_holding_heart_light.jpeg',
+  'Classic White Bunny Night Light':  '/products/bunny_white_light.jpeg',
+  'Magical Unicorn Night Light':      '/products/unicorn_light.jpeg',
+  'Bunny Holding Guitar Light':       '/products/bunny_holding_guitar_light.jpeg',
+  'Sleeping Panda Night Light':       '/products/panda_sleeping_light.jpeg',
+  'Sitting Unicorn Night Light':      '/products/unicorn_sitting_light.jpeg',
+};
 
 const COLORS = ['#FF6B6B', '#4ECDC4', '#A855F7', '#FFE66D', '#3B82F6', '#EF4444'];
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
@@ -13,11 +37,38 @@ const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', '
 const AdminDashboard = () => {
   const [analytics, setAnalytics] = useState(null);
   const [loading, setLoading] = useState(true);
+  const [fixingImages, setFixingImages] = useState(false);
+
+  const handleFixImageURLs = async () => {
+    setFixingImages(true);
+    const toastId = toast.loading('Fetching products from Firestore...');
+    try {
+      const products = await getProducts();
+      let updated = 0;
+      let skipped = 0;
+      for (const product of products) {
+        const correctImage = IMAGE_MAP[product.name];
+        if (correctImage && product.image !== correctImage) {
+          await updateProduct(product.id, { image: correctImage });
+          updated++;
+        } else {
+          skipped++;
+        }
+      }
+      toast.success(
+        `✅ Done! Updated ${updated} product image URLs. (${skipped} already correct)`,
+        { id: toastId, duration: 6000 }
+      );
+    } catch (err) {
+      console.error(err);
+      toast.error('Failed to update image URLs. Check Firebase rules.', { id: toastId, duration: 6000 });
+    }
+    setFixingImages(false);
+  };
 
   useEffect(() => {
     const fetch = async () => {
       try {
-        await downgradeAccidentalAdmins(); // Run migration script once securely as admin
         const data = await getAnalytics();
         setAnalytics(data);
       } catch (err) { console.error(err); }
@@ -83,9 +134,24 @@ const AdminDashboard = () => {
 
   return (
     <div className="space-y-6">
-      <div>
-        <h1 className="font-outfit font-extrabold text-2xl md:text-3xl">Dashboard 📊</h1>
-        <p className="text-dark-400 text-sm mt-1">Welcome to your admin dashboard</p>
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <h1 className="font-outfit font-extrabold text-2xl md:text-3xl">Dashboard 📊</h1>
+          <p className="text-dark-400 text-sm mt-1">Welcome to your admin dashboard</p>
+        </div>
+        {/* Fix Image URLs utility */}
+        <motion.button
+          whileTap={{ scale: 0.95 }}
+          onClick={handleFixImageURLs}
+          disabled={fixingImages}
+          className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-purple-500 to-indigo-500
+            text-white text-sm font-bold shadow-lg shadow-purple-500/20
+            hover:from-purple-600 hover:to-indigo-600
+            disabled:opacity-60 disabled:cursor-not-allowed transition-all duration-200"
+        >
+          <HiOutlinePhotograph size={18} />
+          {fixingImages ? 'Updating Images...' : 'Fix Product Image URLs'}
+        </motion.button>
       </div>
 
       {/* Stats Cards */}

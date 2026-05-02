@@ -23,6 +23,15 @@ const Shop = () => {
 
   const debouncedSearch = useDebounce(search, 300);
 
+  // Sync state with URL params
+  useEffect(() => {
+    const catParam = searchParams.get('category');
+    if (catParam) setCategory(catParam);
+    
+    const searchParam = searchParams.get('search');
+    if (searchParam) setSearch(searchParam);
+  }, [searchParams]);
+
   useEffect(() => {
     const fetchProducts = async () => {
       try {
@@ -64,8 +73,14 @@ const Shop = () => {
       <div className="bg-gradient-to-r from-secondary-400 via-secondary-500 to-secondary-600 py-12">
         <div className="container-custom text-center">
           <motion.h1 initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}
-            className="font-outfit font-extrabold text-4xl text-white mb-2">Shop All Toys 🛍️</motion.h1>
-          <p className="text-white/80">Discover amazing toys for every age and interest</p>
+            className="font-outfit font-extrabold text-4xl text-white mb-2">
+            {category === 'all' ? 'Shop All Toys 🛍️' : `Shop ${CATEGORIES.find(c => c.id === category)?.name || 'Toys'} 🛍️`}
+          </motion.h1>
+          <p className="text-white/80">
+            {category === 'all' 
+              ? 'Discover amazing toys for every age and interest' 
+              : `Explore our collection of ${CATEGORIES.find(c => c.id === category)?.name.toLowerCase() || 'toys'}`}
+          </p>
         </div>
       </div>
 

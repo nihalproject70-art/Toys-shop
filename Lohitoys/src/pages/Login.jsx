@@ -2,9 +2,26 @@ import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { signIn, signInWithGoogle } from '../firebase/auth';
+import { getUserProfile } from '../firebase/firestore';
 import toast from 'react-hot-toast';
 import { HiOutlineMail, HiOutlineLockClosed, HiOutlineEye, HiOutlineEyeOff, HiOutlineArrowRight } from 'react-icons/hi';
 import { FcGoogle } from 'react-icons/fc';
+
+const ADMIN_EMAIL = 'dharshlohith@gmail.com';
+
+// Helper: redirect based on role
+const redirectAfterLogin = async (firebaseUser, navigate) => {
+  try {
+    const profile = await getUserProfile(firebaseUser.uid);
+    if (profile?.role === 'admin' || firebaseUser.email?.toLowerCase().trim() === ADMIN_EMAIL) {
+      navigate('/admin/dashboard');
+    } else {
+      navigate('/dashboard');
+    }
+  } catch {
+    navigate('/dashboard');
+  }
+};
 
 const Login = () => {
   const [email, setEmail] = useState('');
@@ -18,9 +35,9 @@ const Login = () => {
     if (!email || !password) { toast.error('Please fill all fields'); return; }
     setLoading(true);
     try {
-      await signIn(email, password);
+      const user = await signIn(email, password);
       toast.success('Welcome back! 🎉');
-      navigate('/');
+      await redirectAfterLogin(user, navigate);
     } catch (err) {
       toast.error(err.message?.includes('invalid') ? 'Invalid email or password' : 'Login failed. Try again.');
     }
@@ -28,7 +45,11 @@ const Login = () => {
   };
 
   const handleGoogle = async () => {
-    try { await signInWithGoogle(); toast.success('Welcome! 🎉'); navigate('/'); }
+    try {
+      const user = await signInWithGoogle();
+      toast.success('Welcome! 🎉');
+      await redirectAfterLogin(user, navigate);
+    }
     catch (err) { toast.error('Google sign-in failed'); }
   };
 

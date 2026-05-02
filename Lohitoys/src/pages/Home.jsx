@@ -1,15 +1,13 @@
 import { useState, useEffect, useRef } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { motion, useInView } from 'framer-motion';
 import HeroBanner from '../components/HeroBanner';
 import ProductCard from '../components/ProductCard';
 import CategoryCard from '../components/CategoryCard';
 import SkeletonLoader from '../components/SkeletonLoader';
-import { getProducts, addProduct } from '../firebase/firestore';
+import { getFeaturedProducts } from '../firebase/firestore';
 import { CATEGORIES, STATS, TESTIMONIALS } from '../utils/constants';
-import { HiOutlineArrowRight, HiStar, HiOutlineTruck, HiOutlineShieldCheck, HiOutlineRefresh, HiOutlineSupport, HiDatabase } from 'react-icons/hi';
-import toast from 'react-hot-toast';
-
+import { HiOutlineArrowRight, HiStar, HiOutlineTruck, HiOutlineShieldCheck, HiOutlineRefresh, HiOutlineSupport } from 'react-icons/hi';
 /* ---- Animated Counter ---- */
 const AnimatedCounter = ({ target, suffix = '' }) => {
   const [count, setCount] = useState(0);
@@ -45,54 +43,22 @@ const features = [
 const Home = () => {
   const [featuredProducts, setFeaturedProducts] = useState([]);
   const [loading, setLoading] = useState(true);
-  const [seeding, setSeeding] = useState(false);
+  const location = useLocation();
 
-  const handleQuickSeed = async () => {
-    setSeeding(true);
-    const toastId = toast.loading('Initializing database... Do not close window.');
-    const seedData = [
-      { f: 'red_heart_light.jpeg', n: 'Glowing Red Heart Light', c: 'arts-crafts', p: 499, d: 10, s: 50 },
-      { f: 'bear_blue_plush_light.jpeg', n: 'Snuggle Blue Bear Night Light', c: 'dolls', p: 899, d: 15, s: 30 },
-      { f: 'shinchan_yellow_hoodie.jpeg', n: 'Shinchan Yellow Hoodie Figure', c: 'action-figures', p: 699, d: 5, s: 40 },
-      { f: 'bunny_round_light.jpeg', n: 'Round Bunny Night Light', c: 'dolls', p: 599, d: 20, s: 60 },
-      { f: 'panda_scarf_light.jpeg', n: 'Winter Panda Night Light', c: 'dolls', p: 799, d: 0, s: 25 },
-      { f: 'bunny_with_guitar_light.jpeg', n: 'Musical Bunny Night Light', c: 'dolls', p: 999, d: 10, s: 15 },
-      { f: 'tom_jerry_keychain.jpeg', n: 'Tom & Jerry Keychains', c: 'action-figures', p: 299, d: 0, s: 100 },
-      { f: 'bunny_blue_lollipop_light.jpeg', n: 'Bunny with Lollipop Light', c: 'dolls', p: 649, d: 5, s: 35 },
-      { f: 'bunny_sleeping_light.jpeg', n: 'Sleeping Bunny Night Light', c: 'dolls', p: 699, d: 10, s: 45 },
-      { f: 'panda_yellow_hat_light.jpeg', n: 'Panda with Yellow Hat Light', c: 'dolls', p: 749, d: 0, s: 20 },
-      { f: 'panda_green_hat_light.jpeg', n: 'Panda with Green Hat Light', c: 'dolls', p: 749, d: 0, s: 20 },
-      { f: 'cat_sleeping_plush.jpeg', n: 'Realistic Sleeping Cat Plush', c: 'dolls', p: 1299, d: 25, s: 10 },
-      { f: 'shinchan_sleeping_toy.jpeg', n: 'Sleeping Shinchan Wind-up Toy', c: 'action-figures', p: 399, d: 0, s: 80 },
-      { f: 'panda_holding_heart_light.jpeg', n: 'Lovable Panda with Heart Light', c: 'dolls', p: 849, d: 15, s: 30 },
-      { f: 'bunny_white_light.jpeg', n: 'Classic White Bunny Night Light', c: 'dolls', p: 549, d: 5, s: 55 },
-      { f: 'unicorn_light.jpeg', n: 'Magical Unicorn Night Light', c: 'dolls', p: 999, d: 20, s: 25 },
-      { f: 'bunny_holding_guitar_light.jpeg', n: 'Bunny Holding Guitar Light', c: 'dolls', p: 949, d: 10, s: 20 },
-      { f: 'panda_sleeping_light.jpeg', n: 'Sleeping Panda Night Light', c: 'dolls', p: 799, d: 0, s: 40 },
-      { f: 'unicorn_sitting_light.jpeg', n: 'Sitting Unicorn Night Light', c: 'dolls', p: 899, d: 15, s: 35 }
-    ];
-
-    try {
-      for (let i = 0; i < seedData.length; i++) {
-        const item = seedData[i];
-        await addProduct({
-          name: item.n, description: `A beautiful ${item.n.toLowerCase()} perfect for gifting.`,
-          price: item.p, discount: item.d, stock: item.s, category: item.c, image: `/products/${item.f}`,
-          featured: i < 4, rating: 4.5, reviews: 25
-        });
-      }
-      toast.success('SUCCESS! All 19 products are now in your Firebase Database!', { id: toastId, duration: 8000 });
-      window.location.reload();
-    } catch (err) {
-      toast.error('FAILED! Permission Denied. Please set your Firebase Rules to: allow read, write: if true;', { id: toastId, duration: 10000 });
-      console.error(err);
+  useEffect(() => {
+    if (location.hash === '#categories') {
+      setTimeout(() => {
+        const element = document.getElementById('categories');
+        if (element) {
+          element.scrollIntoView({ behavior: 'smooth' });
+        }
+      }, 100);
     }
-    setSeeding(false);
-  };
+  }, [location]);
 
   useEffect(() => {
     const fetchProducts = async () => {
-      try { setFeaturedProducts(await getProducts({ limit: 8 })); } catch (err) { console.error(err); }
+      try { setFeaturedProducts(await getFeaturedProducts(8)); } catch (err) { console.error(err); }
       setLoading(false);
     };
     fetchProducts();
@@ -100,22 +66,6 @@ const Home = () => {
 
   return (
     <div className="page-enter">
-      
-      {/* TEMP: One-Click Database Seeding Button */}
-      <div className="bg-gradient-to-r from-red-500 to-orange-500 p-6 text-center shadow-xl relative z-50">
-        <h2 className="text-white font-outfit font-black text-2xl mb-2 flex items-center justify-center gap-2">
-          <HiDatabase /> DATABASE INITIALIZATION <HiDatabase />
-        </h2>
-        <p className="text-white/90 text-sm mb-4">Click the button below to instantly populate your Firebase Database with all 19 products.</p>
-        <button 
-          onClick={handleQuickSeed}
-          disabled={seeding}
-          className="bg-white text-red-600 font-bold px-8 py-4 rounded-xl shadow-lg hover:scale-105 active:scale-95 transition-all"
-        >
-          {seeding ? 'UPLOADING...' : 'CLICK HERE TO ADD 19 PRODUCTS'}
-        </button>
-      </div>
-
       <HeroBanner />
 
       {/* ======== TRUST BAR ======== */}
@@ -132,8 +82,8 @@ const Home = () => {
                   <f.icon size={22} />
                 </div>
                 <div>
-                  <p className="font-outfit font-bold text-sm text-dark-800 dark:text-dark-100">{f.title}</p>
-                  <p className="text-[11px] text-dark-400 mt-0.5">{f.desc}</p>
+                  <p className="font-outfit font-bold text-sm text-black">{f.title}</p>
+                  <p className="text-[11px] font-bold text-black mt-0.5">{f.desc}</p>
                 </div>
               </motion.div>
             ))}
@@ -142,12 +92,11 @@ const Home = () => {
       </section>
 
       {/* ======== CATEGORIES ======== */}
-      <section className="section gradient-mesh-strong relative overflow-hidden">
-        {/* Background decoration */}
-        <div className="absolute top-20 -right-40 w-80 h-80 rounded-full bg-primary-200/20 dark:bg-primary-900/10 blur-3xl" />
-        <div className="absolute -bottom-20 -left-20 w-64 h-64 rounded-full bg-secondary-200/20 dark:bg-secondary-900/10 blur-3xl" />
+      <section id="categories" className="section relative overflow-hidden">
+        {/* Simplified background decoration for better performance */}
+        <div className="absolute top-0 right-0 w-full h-full bg-gradient-to-b from-primary-50/50 to-transparent dark:from-primary-900/10 pointer-events-none" />
 
-        <div className="container-custom relative">
+        <div className="container-custom relative z-10">
           <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
             <div className="flex items-center justify-center gap-3 mb-3">
               <div className="h-px w-8 bg-primary-400" />
@@ -257,8 +206,8 @@ const Home = () => {
                 <p className="text-white/70 mb-8 text-base leading-relaxed">
                   Make learning fun with our premium educational toys and kits. This offer won't last forever!
                 </p>
-                <Link to="/shop?category=educational" className="btn-white group">
-                  Shop Now <HiOutlineArrowRight size={18} className="group-hover:translate-x-1 transition-transform" />
+                <Link to="/offers" className="btn-white group">
+                  View All Offers <HiOutlineArrowRight size={18} className="group-hover:translate-x-1 transition-transform" />
                 </Link>
               </div>
 
@@ -320,9 +269,7 @@ const Home = () => {
       </section>
 
       {/* ======== CTA ======== */}
-      <section className="section relative overflow-hidden">
-        <div className="absolute inset-0 gradient-mesh-strong" />
-
+      <section className="section relative overflow-hidden bg-gradient-to-br from-primary-50 to-secondary-50 dark:from-dark-800 dark:to-dark-900">
         <div className="container-custom relative text-center">
           <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
             <motion.span
