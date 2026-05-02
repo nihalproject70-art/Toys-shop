@@ -24,4 +24,4 @@ dist-ssr
 *.sw?
 
 # Environment Variables
-.env
+# .env (Removed to allow tracking as per user request)
