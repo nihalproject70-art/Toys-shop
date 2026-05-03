@@ -282,7 +282,7 @@ export const onProductsSnapshot = (callback, limitCount = 50) => {
 };
 
 export const onOrdersSnapshot = (callback) => {
-  const q = query(collection(db, 'orders'), orderBy('createdAt', 'desc'));
+  const q = query(collection(db, 'orders'), orderBy('createdAt', 'desc'), limit(500));
   return onSnapshot(q, (snapshot) => {
     const orders = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
     callback(orders);

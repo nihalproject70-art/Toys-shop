@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
+import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
 import { getAllUsers, updateUserProfile } from '../../firebase/firestore';
 import { formatDate, getInitials } from '../../utils/formatters';
@@ -13,6 +14,7 @@ const PROTECTED_ADMIN_EMAIL = 'dharshlohith@gmail.com';
 
 const AdminUsers = () => {
   const { user } = useAuth();
+  const navigate = useNavigate();
   const [users, setUsers] = useState([]);
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState('');
@@ -50,6 +52,23 @@ const AdminUsers = () => {
   const filtered = users.filter(u => u.name?.toLowerCase().includes(search.toLowerCase()) || u.email?.toLowerCase().includes(search.toLowerCase()));
 
   if (loading) return <LoadingSpinner />;
+
+  if (!isSuperAdmin) {
+    return (
+      <div className="min-h-[60vh] flex flex-col items-center justify-center text-center p-4">
+        <div className="w-20 h-20 bg-red-100 dark:bg-red-900/30 rounded-full flex items-center justify-center text-red-500 mb-6">
+          <HiOutlineLockClosed size={40} />
+        </div>
+        <h2 className="font-outfit font-black text-3xl text-dark-800 dark:text-white mb-2">Access Denied</h2>
+        <p className="text-dark-500 dark:text-dark-400 max-w-md">
+          Only the store owner has permission to manage user roles and administrative access.
+        </p>
+        <button onClick={() => navigate('/admin/dashboard')} className="btn-primary mt-8">
+          Back to Dashboard
+        </button>
+      </div>
+    );
+  }
 
   return (
     <div className="space-y-6">
