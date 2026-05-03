@@ -21,14 +21,22 @@ const SkeletonLoader = ({ type = 'card', count = 1 }) => {
     ));
   }
 
-  if (type === 'table-row') {
+  if (type === 'order') {
     return items.map(i => (
-      <tr key={i}>
-        <td className="p-3"><div className="skeleton-shimmer h-4 w-24 rounded" /></td>
-        <td className="p-3"><div className="skeleton-shimmer h-4 w-32 rounded" /></td>
-        <td className="p-3"><div className="skeleton-shimmer h-4 w-20 rounded" /></td>
-        <td className="p-3"><div className="skeleton-shimmer h-4 w-16 rounded" /></td>
-      </tr>
+      <div key={i} className="glass-card p-6 space-y-4">
+        <div className="flex justify-between">
+          <div className="space-y-2">
+            <div className="skeleton-shimmer h-5 w-32 rounded" />
+            <div className="skeleton-shimmer h-3 w-20 rounded" />
+          </div>
+          <div className="skeleton-shimmer h-8 w-24 rounded-full" />
+        </div>
+        <div className="flex gap-3">
+          {[1, 2, 3].map(j => (
+            <div key={j} className="skeleton-shimmer h-12 w-32 rounded-xl" />
+          ))}
+        </div>
+      </div>
     ));
   }
 

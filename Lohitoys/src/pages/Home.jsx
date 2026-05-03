@@ -1,40 +1,22 @@
 import { useState, useEffect, useRef } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { motion, useInView } from 'framer-motion';
+import { motion } from 'framer-motion';
 import HeroBanner from '../components/HeroBanner';
 import ProductCard from '../components/ProductCard';
 import CategoryCard from '../components/CategoryCard';
 import SkeletonLoader from '../components/SkeletonLoader';
-import { getFeaturedProducts } from '../firebase/firestore';
+import ProductSelectionModal from '../components/ProductSelectionModal';
+import { getFeaturedProducts, onFeaturedProductsSnapshot } from '../firebase/firestore';
+import { useAuth } from '../context/AuthContext';
 import { CATEGORIES, STATS, TESTIMONIALS } from '../utils/constants';
-import { HiOutlineArrowRight, HiStar, HiOutlineTruck, HiOutlineShieldCheck, HiOutlineRefresh, HiOutlineSupport } from 'react-icons/hi';
-/* ---- Animated Counter ---- */
-const AnimatedCounter = ({ target, suffix = '' }) => {
-  const [count, setCount] = useState(0);
-  const ref = useRef(null);
-  const inView = useInView(ref, { once: true });
-  useEffect(() => {
-    if (!inView) return;
-    let start = 0;
-    const dur = 2200;
-    const step = target / (dur / 16);
-    const t = setInterval(() => {
-      start += step;
-      if (start >= target) { setCount(target); clearInterval(t); }
-      else setCount(Math.floor(start));
-    }, 16);
-    return () => clearInterval(t);
-  }, [inView, target]);
-  return <span ref={ref}>{count.toLocaleString()}{suffix}</span>;
-};
-
+import { HiOutlineArrowRight, HiStar, HiOutlineTruck, HiOutlineShieldCheck, HiOutlineRefresh, HiOutlineSupport, HiOutlineAdjustments } from 'react-icons/hi';
 /* ---- Stagger container ---- */
 const stagger = { hidden: {}, visible: { transition: { staggerChildren: 0.08 } } };
 const fadeUp = { hidden: { opacity: 0, y: 30 }, visible: { opacity: 1, y: 0, transition: { duration: 0.5, ease: [0.25, 0.46, 0.45, 0.94] } } };
 
 /* ---- Feature cards ---- */
 const features = [
-  { icon: HiOutlineTruck, title: 'Free Shipping', desc: 'On orders above ₹499', color: 'from-blue-400 to-blue-600' },
+  { icon: HiOutlineTruck, title: 'Fast & Reliable Delivery', desc: 'Safe, quick, and delivery for all orders.', color: 'from-blue-400 to-blue-600' },
   { icon: HiOutlineShieldCheck, title: 'Secure Payment', desc: '100% safe checkout', color: 'from-green-400 to-green-600' },
   { icon: HiOutlineRefresh, title: 'Easy Returns', desc: '7-day return policy', color: 'from-orange-400 to-orange-600' },
   { icon: HiOutlineSupport, title: '24/7 Support', desc: 'Always here to help', color: 'from-purple-400 to-purple-600' },
@@ -43,6 +25,8 @@ const features = [
 const Home = () => {
   const [featuredProducts, setFeaturedProducts] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [isManageFeaturedOpen, setIsManageFeaturedOpen] = useState(false);
+  const { isAdmin } = useAuth();
   const location = useLocation();
 
   useEffect(() => {
@@ -57,11 +41,11 @@ const Home = () => {
   }, [location]);
 
   useEffect(() => {
-    const fetchProducts = async () => {
-      try { setFeaturedProducts(await getFeaturedProducts(8)); } catch (err) { console.error(err); }
+    const unsubscribe = onFeaturedProductsSnapshot((data) => {
+      setFeaturedProducts(data);
       setLoading(false);
-    };
-    fetchProducts();
+    });
+    return () => unsubscribe();
   }, []);
 
   return (
@@ -131,9 +115,20 @@ const Home = () => {
               </h2>
               <p className="text-dark-500 dark:text-dark-400 mt-2 text-base">Handpicked favorites your kids will absolutely love</p>
             </motion.div>
-            <Link to="/shop" className="btn-outline !px-5 !py-2.5 text-sm hidden sm:flex items-center group">
-              View All <HiOutlineArrowRight size={16} className="group-hover:translate-x-1 transition-transform" />
-            </Link>
+            <div className="flex flex-col items-end gap-3">
+              {isAdmin && (
+                <button
+                  onClick={() => setIsManageFeaturedOpen(true)}
+                  className="flex items-center gap-2 px-4 py-2 bg-primary-100 text-primary-600 font-bold rounded-xl hover:bg-primary-200 transition-all text-sm"
+                >
+                  <HiOutlineAdjustments size={18} />
+                  Manage Featured
+                </button>
+              )}
+              <Link to="/shop" className="btn-outline !px-5 !py-2.5 text-sm hidden sm:flex items-center group">
+                View All <HiOutlineArrowRight size={16} className="group-hover:translate-x-1 transition-transform" />
+              </Link>
+            </div>
           </div>
 
           <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-6">
@@ -155,36 +150,39 @@ const Home = () => {
             <Link to="/shop" className="btn-primary">View All Products</Link>
           </div>
         </div>
+
+        <ProductSelectionModal 
+          isOpen={isManageFeaturedOpen}
+          onClose={() => {
+            setIsManageFeaturedOpen(false);
+            fetchProducts(); // Refresh featured list
+          }}
+          field="featured"
+          title="Select Featured Products"
+        />
       </section>
 
       {/* ======== STATS ======== */}
-      <section className="py-20 relative overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-br from-primary-500 via-purple-500 to-secondary-500" />
-        <div className="absolute inset-0 opacity-[0.04]"
-          style={{ backgroundImage: 'radial-gradient(circle at 1px 1px, white 1px, transparent 0)', backgroundSize: '32px 32px' }} />
-
+      <section className="py-12 relative overflow-hidden bg-gradient-to-r from-primary-600 via-purple-600 to-secondary-600">
         <div className="container-custom relative z-10">
-          <motion.div variants={stagger} initial="hidden" whileInView="visible" viewport={{ once: true }}
-            className="grid grid-cols-2 lg:grid-cols-4 gap-6 md:gap-8">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-6">
             {STATS.map((stat, i) => (
-              <motion.div key={i} variants={fadeUp}
-                className="text-center p-6 rounded-2xl bg-white/10 backdrop-blur-sm border border-white/10">
-                <span className="text-4xl md:text-5xl block mb-3">{stat.icon}</span>
-                <p className="font-outfit font-black text-4xl md:text-5xl text-white tracking-tight">
-                  <AnimatedCounter target={stat.value} suffix={stat.suffix} />
+              <div key={i} className="text-center p-4">
+                <span className="text-3xl block mb-2">{stat.icon}</span>
+                <p className="font-outfit font-black text-3xl md:text-4xl text-white tracking-tight">
+                  {stat.value.toLocaleString()}{stat.suffix}
                 </p>
-                <p className="text-white/60 text-sm mt-2 font-medium">{stat.label}</p>
-              </motion.div>
+                <p className="text-white/80 text-xs mt-1 font-bold uppercase tracking-wider">{stat.label}</p>
+              </div>
             ))}
-          </motion.div>
+          </div>
         </div>
       </section>
 
       {/* ======== PROMO BANNER ======== */}
       <section className="section">
         <div className="container-custom">
-          <motion.div initial={{ opacity: 0, scale: 0.95 }} whileInView={{ opacity: 1, scale: 1 }} viewport={{ once: true }}
-            className="relative rounded-3xl overflow-hidden">
+          <div className="relative rounded-3xl overflow-hidden shadow-2xl">
             {/* Background */}
             <div className="absolute inset-0 bg-gradient-to-r from-purple-600 via-primary-500 to-accent-400" />
             <div className="absolute inset-0 opacity-5"
@@ -201,26 +199,18 @@ const Home = () => {
                   ✨ Special Offer
                 </motion.span>
                 <h2 className="font-outfit font-black text-3xl md:text-4xl lg:text-5xl text-white mb-4 leading-tight">
-                  Get 30% Off on<br />Educational Toys!
+                  Get 30% Offer Toys
                 </h2>
                 <p className="text-white/70 mb-8 text-base leading-relaxed">
-                  Make learning fun with our premium educational toys and kits. This offer won't last forever!
+                  Explore our premium collection and find the perfect toy. This offer won't last forever!
                 </p>
                 <Link to="/offers" className="btn-white group">
                   View All Offers <HiOutlineArrowRight size={18} className="group-hover:translate-x-1 transition-transform" />
                 </Link>
               </div>
 
-              {/* Promo decoration */}
-              <motion.div
-                animate={{ rotate: [0, 5, -5, 0], y: [0, -10, 0] }}
-                transition={{ duration: 6, repeat: Infinity }}
-                className="text-[120px] md:text-[160px] opacity-40 leading-none"
-              >
-                📚
-              </motion.div>
             </div>
-          </motion.div>
+          </div>
         </div>
       </section>
 
@@ -236,7 +226,7 @@ const Home = () => {
               <div className="h-px w-8 bg-accent-400" />
             </div>
             <h2 className="section-title">What Parents Say 💬</h2>
-            <p className="section-subtitle">Trusted by thousands of happy families across India</p>
+            <p className="section-subtitle">Trusted by hundred of happy families across India</p>
           </motion.div>
 
           <motion.div variants={stagger} initial="hidden" whileInView="visible" viewport={{ once: true }}

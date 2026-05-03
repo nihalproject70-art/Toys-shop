@@ -28,7 +28,7 @@ const sidebarLinks = [
 
 const AdminLayout = () => {
   const [sidebarOpen, setSidebarOpen] = useState(false);
-  const { userProfile } = useAuth();
+  const { user, userProfile } = useAuth();
   const { isDark, toggleTheme } = useTheme();
   const navigate = useNavigate();
 
@@ -77,8 +77,8 @@ const AdminLayout = () => {
 
         {/* Admin Info */}
         <div className="px-6 py-4 border-b border-dark-100 dark:border-dark-800">
-          <p className="text-sm text-dark-500 dark:text-dark-400">Welcome back,</p>
-          <p className="font-outfit font-semibold text-dark-800 dark:text-dark-100 truncate">
+          <p className="text-base text-black dark:text-dark-300 font-bold">Welcome back,</p>
+          <p className="font-outfit font-black text-lg text-black dark:text-white truncate">
             {userProfile?.name || 'Admin'}
           </p>
           <span className="badge-primary mt-1 text-[10px]">ADMIN</span>
@@ -86,41 +86,48 @@ const AdminLayout = () => {
 
         {/* Nav Links */}
         <nav className="p-4 space-y-1 flex-1">
-          {sidebarLinks.map(link => (
-            <NavLink
-              key={link.path}
-              to={link.path}
-              onClick={() => setSidebarOpen(false)}
-              className={({ isActive }) =>
-                `flex items-center gap-3 px-4 py-3 rounded-xl font-inter text-sm font-medium transition-all duration-200 ${
-                  isActive
-                    ? 'bg-primary-50 dark:bg-primary-900/20 text-primary-600 dark:text-primary-400 shadow-sm'
-                    : 'text-dark-600 dark:text-dark-400 hover:bg-dark-50 dark:hover:bg-dark-800'
-                }`
-              }
-            >
-              <link.icon size={20} />
-              {link.name}
-            </NavLink>
-          ))}
+          {sidebarLinks.map(link => {
+            // ONLY show Users page to the super admin
+            if (link.name === 'Users' && user?.email !== 'dharshlohith@gmail.com') {
+              return null;
+            }
+            
+            return (
+              <NavLink
+                key={link.path}
+                to={link.path}
+                onClick={() => setSidebarOpen(false)}
+                className={({ isActive }) =>
+                  `flex items-center gap-3 px-4 py-3 rounded-xl font-inter text-base font-black transition-all duration-200 ${
+                    isActive
+                      ? 'bg-primary-50 dark:bg-primary-900/20 text-primary-600 dark:text-primary-400 shadow-sm'
+                      : 'text-black dark:text-dark-300 hover:bg-dark-50 dark:hover:bg-dark-800'
+                  }`
+                }
+              >
+                <link.icon size={22} />
+                {link.name}
+              </NavLink>
+            );
+          })}
         </nav>
 
         {/* Bottom Actions */}
         <div className="p-4 border-t border-dark-100 dark:border-dark-800 space-y-1">
           <button
             onClick={() => navigate('/')}
-            className="flex items-center gap-3 px-4 py-3 rounded-xl w-full text-sm font-medium
-              text-dark-600 dark:text-dark-400 hover:bg-dark-50 dark:hover:bg-dark-800 transition-all"
+            className="flex items-center gap-3 px-4 py-3 rounded-xl w-full text-base font-black
+              text-black dark:text-dark-300 hover:bg-dark-50 dark:hover:bg-dark-800 transition-all"
           >
-            <HiOutlineArrowLeft size={20} />
+            <HiOutlineArrowLeft size={22} />
             Back to Store
           </button>
           <button
             onClick={handleSignOut}
-            className="flex items-center gap-3 px-4 py-3 rounded-xl w-full text-sm font-medium
+            className="flex items-center gap-3 px-4 py-3 rounded-xl w-full text-base font-black
               text-red-600 hover:bg-red-50 dark:hover:bg-red-900/20 transition-all"
           >
-            <HiOutlineLogout size={20} />
+            <HiOutlineLogout size={22} />
             Sign Out
           </button>
         </div>

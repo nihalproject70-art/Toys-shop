@@ -12,7 +12,10 @@ const Register = () => {
   const [loading, setLoading] = useState(false);
   const navigate = useNavigate();
 
-  const handleChange = (e) => setForm(prev => ({ ...prev, [e.target.name]: e.target.value }));
+  const handleChange = (e) => {
+    const { name, value } = e.target;
+    setForm(prev => ({ ...prev, [name]: value }));
+  };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -47,22 +50,28 @@ const Register = () => {
           <span className="font-outfit font-bold text-2xl text-gradient">LohoToys</span>
         </Link>
         <h2 className="font-outfit font-bold text-2xl text-dark-800 dark:text-white">Create Account</h2>
-        <p className="text-dark-400 text-sm mt-1">Join LohoToys today</p>
+        <p className="text-black dark:text-white text-sm mt-1">Join LohoToys today</p>
       </div>
 
-      <form onSubmit={handleSubmit} className="space-y-4">
+      <form onSubmit={handleSubmit} className="space-y-4" autoComplete="off">
+        {/* Honey-pot inputs to block browser autofill */}
+        <div className="absolute opacity-0 -z-50 pointer-events-none h-0 w-0 overflow-hidden" aria-hidden="true">
+          <input type="text" name="name" tabIndex="-1" />
+          <input type="email" name="email" tabIndex="-1" />
+          <input type="password" name="password" tabIndex="-1" />
+        </div>
         <div className="relative">
           <HiOutlineUser size={18} className="absolute left-4 top-1/2 -translate-y-1/2 text-dark-400" />
-          <input name="name" value={form.name} onChange={handleChange} placeholder="Full Name" className="input-field !pl-11" required />
+          <input name="name" value={form.name} onChange={handleChange} placeholder="Enter your name" className="input-field !pl-11" required autoComplete="name" />
         </div>
         <div className="relative">
           <HiOutlineMail size={18} className="absolute left-4 top-1/2 -translate-y-1/2 text-dark-400" />
-          <input name="email" type="email" value={form.email} onChange={handleChange} placeholder="Email" className="input-field !pl-11" required />
+          <input name="email" type="email" value={form.email} onChange={handleChange} placeholder="Enter your email" className="input-field !pl-11" required autoComplete="email" />
         </div>
         <div className="relative">
           <HiOutlineLockClosed size={18} className="absolute left-4 top-1/2 -translate-y-1/2 text-dark-400" />
           <input name="password" type={showPw ? 'text' : 'password'} value={form.password} onChange={handleChange}
-            placeholder="Password (min 6 chars)" className="input-field !pl-11 !pr-11" required />
+            placeholder="Enter your password" className="input-field !pl-11 !pr-11" required autoComplete="new-password" />
           <button type="button" onClick={() => setShowPw(!showPw)} className="absolute right-4 top-1/2 -translate-y-1/2 text-dark-400">
             {showPw ? <HiOutlineEyeOff size={18} /> : <HiOutlineEye size={18} />}
           </button>
@@ -70,7 +79,7 @@ const Register = () => {
         <div className="relative">
           <HiOutlineLockClosed size={18} className="absolute left-4 top-1/2 -translate-y-1/2 text-dark-400" />
           <input name="confirmPassword" type="password" value={form.confirmPassword} onChange={handleChange}
-            placeholder="Confirm Password" className="input-field !pl-11" required />
+            placeholder="Confirm your password" className="input-field !pl-11" required autoComplete="new-password" />
         </div>
         <button type="submit" disabled={loading} className="btn-primary w-full justify-center disabled:opacity-50">
           {loading ? 'Creating Account...' : 'Create Account'}
@@ -79,16 +88,16 @@ const Register = () => {
 
       <div className="my-6 flex items-center gap-3">
         <hr className="flex-1 border-dark-200 dark:border-dark-700" />
-        <span className="text-xs text-dark-400">OR</span>
+        <span className="text-xs text-black dark:text-white">OR</span>
         <hr className="flex-1 border-dark-200 dark:border-dark-700" />
       </div>
 
       <button onClick={handleGoogle}
-        className="w-full flex items-center justify-center gap-3 px-6 py-3 rounded-xl border border-dark-200 dark:border-dark-600 hover:bg-dark-50 dark:hover:bg-dark-700 font-medium text-sm transition-colors">
+        className="w-full flex items-center justify-center gap-3 px-6 py-3 rounded-xl border border-dark-200 dark:border-dark-600 hover:bg-dark-50 dark:hover:bg-dark-700 font-medium text-sm text-black dark:text-white transition-colors">
         <FcGoogle size={20} /> Continue with Google
       </button>
 
-      <p className="text-center text-sm text-dark-400 mt-6">
+      <p className="text-center text-sm text-black dark:text-white mt-6">
         Already have an account? <Link to="/login" className="text-primary-500 font-semibold hover:text-primary-600">Sign In</Link>
       </p>
     </div>

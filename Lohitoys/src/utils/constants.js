@@ -10,6 +10,7 @@ export const CATEGORIES = [
 ];
 
 export const ORDER_STATUSES = {
+  'Pending Payment Verification': { label: 'Awaiting Payment', color: 'bg-amber-100 text-amber-800 dark:bg-amber-900/30 dark:text-amber-300' },
   pending: { label: 'Pending', color: 'bg-yellow-100 text-yellow-800 dark:bg-yellow-900/30 dark:text-yellow-300' },
   confirmed: { label: 'Confirmed', color: 'bg-blue-100 text-blue-800 dark:bg-blue-900/30 dark:text-blue-300' },
   processing: { label: 'Processing', color: 'bg-indigo-100 text-indigo-800 dark:bg-indigo-900/30 dark:text-indigo-300' },
@@ -97,8 +98,8 @@ export const TESTIMONIALS = [
 ];
 
 export const STATS = [
-  { label: 'Happy Customers', value: 15000, suffix: '+', icon: '😊' },
-  { label: 'Products', value: 2500, suffix: '+', icon: '🎮' },
+  { label: 'Happy Customers', value: 1000, suffix: '+', icon: '😊' },
+  { label: 'Products', value: 150, suffix: '+', icon: '🎮' },
   { label: 'Categories', value: 8, suffix: '', icon: '📦' },
   { label: 'Years Trusted', value: 5, suffix: '+', icon: '⭐' },
 ];
@@ -125,8 +126,8 @@ export const FOOTER_LINKS = {
 };
 
 export const CONTACT_INFO = {
-  address: '123 Toy Street, Play City, India - 400001',
-  phone: '+91 98765 43210',
-  email: 'hello@lohotoys.com',
-  hours: 'Mon - Sat: 9:00 AM - 8:00 PM',
+  address: 'LOHI TOYS, 16, Rayappa Gownder Street, Rathinapuri, Coimbatore - 641027',
+  phone: '+91 63821 03727',
+  email: 'dharshlohith@gmail.com',
+  hours: 'Mon - Sat: 9:00 AM - 10:00 PM',
 };

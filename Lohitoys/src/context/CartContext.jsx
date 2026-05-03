@@ -1,6 +1,5 @@
 import { createContext, useContext, useState, useEffect } from 'react';
 import { useAuth } from './AuthContext';
-import { getUserCart, updateUserCart } from '../firebase/firestore';
 import toast from 'react-hot-toast';
 
 const CartContext = createContext(null);
@@ -15,41 +14,20 @@ export const useCart = () => {
 
 export const CartProvider = ({ children }) => {
   const { user } = useAuth();
-  const [cartItems, setCartItems] = useState([]);
+  const [cartItems, setCartItems] = useState(() => {
+    // Initial state from localStorage to prevent flash of empty cart
+    const localCart = localStorage.getItem('cart');
+    return localCart ? JSON.parse(localCart) : [];
+  });
   const [loading, setLoading] = useState(false);
 
-  // Load cart from Firestore or localStorage
+  // Always sync to localStorage whenever cartItems changes
   useEffect(() => {
-    const loadCart = async () => {
-      if (user) {
-        setLoading(true);
-        try {
-          const items = await getUserCart(user.uid);
-          setCartItems(items);
-        } catch (error) {
-          console.error('Error loading cart:', error);
-          const localCart = JSON.parse(localStorage.getItem('cart') || '[]');
-          setCartItems(localCart);
-        }
-        setLoading(false);
-      } else {
-        const localCart = JSON.parse(localStorage.getItem('cart') || '[]');
-        setCartItems(localCart);
-      }
-    };
-    loadCart();
-  }, [user]);
+    localStorage.setItem('cart', JSON.stringify(cartItems));
+  }, [cartItems]);
 
-  // Sync cart to Firestore/localStorage
-  const syncCart = async (items) => {
-    if (user) {
-      try {
-        await updateUserCart(user.uid, items);
-      } catch (error) {
-        console.error('Error syncing cart:', error);
-      }
-    }
-    localStorage.setItem('cart', JSON.stringify(items));
+  const updateCart = (newItems) => {
+    setCartItems(newItems);
   };
 
   const addToCart = (product, quantity = 1) => {
@@ -64,15 +42,13 @@ export const CartProvider = ({ children }) => {
     } else {
       newItems = [...cartItems, { ...product, quantity }];
     }
-    setCartItems(newItems);
-    syncCart(newItems);
+    updateCart(newItems);
     toast.success(`${product.name} added to cart! 🛒`);
   };
 
   const removeFromCart = (productId) => {
     const newItems = cartItems.filter(item => item.id !== productId);
-    setCartItems(newItems);
-    syncCart(newItems);
+    updateCart(newItems);
     toast.success('Item removed from cart');
   };
 
@@ -81,13 +57,11 @@ export const CartProvider = ({ children }) => {
     const newItems = cartItems.map(item =>
       item.id === productId ? { ...item, quantity } : item
     );
-    setCartItems(newItems);
-    syncCart(newItems);
+    updateCart(newItems);
   };
 
   const clearCart = () => {
-    setCartItems([]);
-    syncCart([]);
+    updateCart([]);
   };
 
   const getCartTotal = () => {

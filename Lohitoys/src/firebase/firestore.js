@@ -13,23 +13,38 @@ import {
   serverTimestamp,
   setDoc,
   onSnapshot,
+  getCountFromServer,
 } from 'firebase/firestore';
 import { db } from './config';
 
 export const getProducts = async (filters = {}) => {
-  const q = query(collection(db, 'products'), orderBy('createdAt', 'desc'));
+  const productsRef = collection(db, 'products');
+  let constraints = [];
+  
+  if (filters.category && filters.category !== 'all') {
+    constraints.push(where('category', '==', filters.category));
+  }
+  
+  if (filters.limit) {
+    constraints.push(limit(filters.limit));
+  } else {
+    // Default limit for safety
+    constraints.push(limit(100));
+  }
+
+  const q = query(productsRef, ...constraints);
   const snapshot = await getDocs(q);
   let products = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
 
-  // Client-side filtering to avoid complex composite index requirements
-  if (filters.category && filters.category !== 'all') {
-    products = products.filter(p => p.category === filters.category);
-  }
+  // Sort client-side to avoid "Index Required" errors
+  products.sort((a, b) => {
+    const dateA = a.createdAt?.toDate ? a.createdAt.toDate() : new Date(a.createdAt || 0);
+    const dateB = b.createdAt?.toDate ? b.createdAt.toDate() : new Date(b.createdAt || 0);
+    return dateB - dateA;
+  });
+
   if (filters.inStock) {
     products = products.filter(p => (p.stock || 0) > 0);
-  }
-  if (filters.limit) {
-    products = products.slice(0, filters.limit);
   }
 
   return products;
@@ -67,15 +82,38 @@ export const deleteProduct = async (id) => {
 };
 
 export const getFeaturedProducts = async (limitCount = 8) => {
-  const products = await getProducts();
-  return products
-    .filter(p => p.featured === true)
-    .slice(0, limitCount);
+  const productsRef = collection(db, 'products');
+  const q = query(
+    productsRef, 
+    where('featured', '==', true), 
+    orderBy('createdAt', 'desc'),
+    limit(limitCount)
+  );
+  const snapshot = await getDocs(q);
+  return snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
 };
 
-export const getProductsByCategory = async (category) => {
-  const products = await getProducts();
-  return products.filter(p => p.category === category);
+export const onFeaturedProductsSnapshot = (callback, limitCount = 20) => {
+  // We remove the orderBy('createdAt') from the server query to avoid index errors
+  const q = query(
+    collection(db, 'products'),
+    where('featured', '==', true),
+    limit(limitCount)
+  );
+  return onSnapshot(q, (snapshot) => {
+    const products = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+    // Sort client-side instead
+    products.sort((a, b) => {
+      const dateA = a.createdAt?.toDate ? a.createdAt.toDate() : new Date(a.createdAt || 0);
+      const dateB = b.createdAt?.toDate ? b.createdAt.toDate() : new Date(b.createdAt || 0);
+      return dateB - dateA;
+    });
+    callback(products);
+  });
+};
+
+export const getProductsByCategory = async (category, limitCount = 20) => {
+  return getProducts({ category, limit: limitCount });
 };
 
 // =================== USERS ===================
@@ -140,23 +178,34 @@ export const getAllUsers = async () => {
 
 // =================== ORDERS ===================
 export const createOrder = async (orderData) => {
-  const docRef = await addDoc(collection(db, 'orders'), {
+  const orderId = orderData.orderId || doc(collection(db, 'orders')).id;
+  const docRef = doc(db, 'orders', orderId);
+  
+  await setDoc(docRef, {
     ...orderData,
-    status: 'pending',
-    createdAt: serverTimestamp(),
+    orderId,
+    status: orderData.status || 'pending',
+    createdAt: orderData.createdAt || serverTimestamp(),
     updatedAt: serverTimestamp(),
-  });
-  return docRef.id;
+  }, { merge: true });
+  
+  return orderId;
 };
 
 export const getOrdersByUser = async (userId) => {
   const q = query(
     collection(db, 'orders'),
-    where('userId', '==', userId),
-    orderBy('createdAt', 'desc')
+    where('userId', '==', userId)
   );
   const snapshot = await getDocs(q);
-  return snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+  const orders = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+  
+  // Sort client-side to avoid needing a composite index in Firestore
+  return orders.sort((a, b) => {
+    const dateA = a.createdAt?.toDate ? a.createdAt.toDate() : new Date(a.createdAt);
+    const dateB = b.createdAt?.toDate ? b.createdAt.toDate() : new Date(b.createdAt);
+    return dateB - dateA; // Descending
+  });
 };
 
 export const getAllOrders = async () => {
@@ -171,6 +220,10 @@ export const updateOrderStatus = async (orderId, status, message = '') => {
     adminMessage: message,
     updatedAt: serverTimestamp(),
   });
+};
+
+export const deleteOrder = async (orderId) => {
+  await deleteDoc(doc(db, 'orders', orderId));
 };
 
 export const getOrderById = async (orderId) => {
@@ -214,8 +267,12 @@ export const updateUserWishlist = async (userId, items) => {
 };
 
 // =================== REALTIME LISTENERS ===================
-export const onProductsSnapshot = (callback) => {
-  const q = query(collection(db, 'products'), orderBy('createdAt', 'desc'));
+export const onProductsSnapshot = (callback, limitCount = 50) => {
+  const q = query(
+    collection(db, 'products'), 
+    orderBy('createdAt', 'desc'),
+    limit(limitCount)
+  );
   return onSnapshot(q, (snapshot) => {
     const products = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
     callback(products);
@@ -230,6 +287,25 @@ export const onOrdersSnapshot = (callback) => {
   });
 };
 
+export const onUserOrdersSnapshot = (userId, callback) => {
+  if (!userId) return () => {};
+  const q = query(
+    collection(db, 'orders'),
+    where('userId', '==', userId)
+  );
+  
+  return onSnapshot(q, (snapshot) => {
+    const orders = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+    // Sort client-side
+    const sortedOrders = orders.sort((a, b) => {
+      const dateA = a.createdAt?.toDate ? a.createdAt.toDate() : new Date(a.createdAt);
+      const dateB = b.createdAt?.toDate ? b.createdAt.toDate() : new Date(b.createdAt);
+      return dateB - dateA;
+    });
+    callback(sortedOrders);
+  });
+};
+
 // =================== ANALYTICS ===================
 export const getAnalytics = async () => {
   const isFirebaseConfigured = db.app.options.apiKey && db.app.options.apiKey !== 'YOUR_API_KEY';
@@ -239,21 +315,35 @@ export const getAnalytics = async () => {
     return { totalProducts: 0, totalOrders: 0, totalUsers: 0, totalRevenue: 0, orders: [], users: [] };
   }
 
-  const [productsSnap, ordersSnap, usersSnap] = await Promise.all([
-    getDocs(collection(db, 'products')),
-    getDocs(collection(db, 'orders')),
-    getDocs(collection(db, 'users')),
-  ]);
+  try {
+    const productsRef = collection(db, 'products');
+    const ordersRef = collection(db, 'orders');
+    const usersRef = collection(db, 'users');
 
-  const orders = ordersSnap.docs.map(doc => doc.data());
-  const totalRevenue = orders.reduce((sum, order) => sum + (order.total || 0), 0);
-  
-  return {
-    totalProducts: productsSnap.size,
-    totalOrders: ordersSnap.size,
-    totalUsers: usersSnap.size,
-    totalRevenue,
-    orders,
-    users: usersSnap.docs.map(doc => doc.data())
-  };
+    // Get counts efficiently without fetching full documents
+    const [productsCount, ordersCount, usersCount, ordersSnap, usersSnap] = await Promise.all([
+      getCountFromServer(productsRef),
+      getCountFromServer(ordersRef),
+      getCountFromServer(usersRef),
+      getDocs(query(ordersRef, orderBy('createdAt', 'desc'), limit(100))), // Fetch only recent 100 orders for stats
+      getDocs(query(usersRef, orderBy('createdAt', 'desc'), limit(100))), // Fetch only recent 100 users for stats
+    ]);
+
+    const orders = ordersSnap.docs.map(doc => doc.data());
+    // Note: totalRevenue will now only be calculated from the last 100 orders if there are many.
+    // For a real app, this should be a field in a 'stats' collection updated by Cloud Functions.
+    const totalRevenue = orders.reduce((sum, order) => sum + (order.total || 0), 0);
+    
+    return {
+      totalProducts: productsCount.data().count,
+      totalOrders: ordersCount.data().count,
+      totalUsers: usersCount.data().count,
+      totalRevenue,
+      orders,
+      users: usersSnap.docs.map(doc => doc.data())
+    };
+  } catch (error) {
+    console.error("Error fetching analytics:", error);
+    return { totalProducts: 0, totalOrders: 0, totalUsers: 0, totalRevenue: 0, orders: [], users: [] };
+  }
 };

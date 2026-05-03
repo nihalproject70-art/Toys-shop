@@ -4,15 +4,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { HiOutlineArrowRight, HiOutlinePlay } from 'react-icons/hi';
 import { HERO_SLIDES } from '../utils/constants';
 
-const floatingItems = [
-  { emoji: '🎈', style: 'top-[8%] left-[8%] text-5xl md:text-7xl', dur: 6, del: 0 },
-  { emoji: '⭐', style: 'top-[15%] right-[12%] text-4xl md:text-6xl', dur: 7, del: 1 },
-  { emoji: '🎪', style: 'bottom-[18%] left-[15%] text-4xl md:text-5xl', dur: 8, del: 2 },
-  { emoji: '🚀', style: 'bottom-[25%] right-[8%] text-5xl md:text-6xl', dur: 5.5, del: 0.5 },
-  { emoji: '🌟', style: 'top-[50%] right-[3%] text-3xl md:text-4xl', dur: 9, del: 3 },
-  { emoji: '🎁', style: 'top-[65%] left-[5%] text-3xl md:text-4xl', dur: 7.5, del: 1.5 },
-  { emoji: '🧩', style: 'top-[30%] left-[45%] text-2xl md:text-3xl', dur: 10, del: 4 },
-];
+
 
 const HeroBanner = () => {
   const [current, setCurrent] = useState(0);
@@ -47,34 +39,10 @@ const HeroBanner = () => {
       {/* Soft vignette */}
       <div className="absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-black/5" />
 
-      {/* Floating elements with parallax */}
+      {/* Decorative elements */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        {floatingItems.map((item, i) => (
-          <motion.div
-            key={i}
-            animate={{
-              y: [0, -18, 5, -10, 0],
-              rotate: [0, 3, -2, 1, 0],
-              scale: [1, 1.05, 0.97, 1.02, 1],
-            }}
-            transition={{ duration: item.dur, repeat: Infinity, delay: item.del, ease: 'easeInOut' }}
-            className={`absolute opacity-[0.15] ${item.style}`}
-          >
-            {item.emoji}
-          </motion.div>
-        ))}
-
-        {/* Decorative orbs */}
-        <motion.div
-          animate={{ scale: [1, 1.3, 1], opacity: [0.1, 0.2, 0.1] }}
-          transition={{ duration: 8, repeat: Infinity }}
-          className="absolute -top-20 -right-20 w-80 h-80 rounded-full bg-white/10 blur-3xl"
-        />
-        <motion.div
-          animate={{ scale: [1, 1.2, 1], opacity: [0.08, 0.15, 0.08] }}
-          transition={{ duration: 10, repeat: Infinity, delay: 2 }}
-          className="absolute -bottom-32 -left-20 w-96 h-96 rounded-full bg-white/10 blur-3xl"
-        />
+        <div className="absolute -top-20 -right-20 w-80 h-80 rounded-full bg-white/5 blur-3xl" />
+        <div className="absolute -bottom-32 -left-20 w-96 h-96 rounded-full bg-white/5 blur-3xl" />
       </div>
 
       {/* Content */}
@@ -99,14 +67,8 @@ const HeroBanner = () => {
                 New Collection Available
               </motion.div>
 
-              {/* Main emoji */}
-              <motion.span
-                className="text-6xl md:text-7xl lg:text-8xl block mb-5"
-                animate={{ scale: [1, 1.08, 1], rotate: [0, 3, -3, 0] }}
-                transition={{ duration: 3, repeat: Infinity, ease: 'easeInOut' }}
-              >
-                {slide.emoji}
-              </motion.span>
+              {/* Main emoji (Hidden only for the gift slide as requested) */}
+
 
               {/* Title */}
               <h1 className="font-outfit font-black text-4xl sm:text-5xl md:text-6xl lg:text-7xl text-white mb-5 leading-[1.1] tracking-tight">

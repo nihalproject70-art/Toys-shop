@@ -7,7 +7,7 @@ import LoadingSpinner from '../../components/LoadingSpinner';
 import toast from 'react-hot-toast';
 import { HiOutlinePlus, HiOutlinePencil, HiOutlineTrash, HiOutlineX, HiOutlineSearch } from 'react-icons/hi';
 
-const emptyForm = { name: '', description: '', price: '', discount: '', category: 'action-figures', image: '', featured: false, isOffer: false, rating: 4, reviews: 0 };
+const emptyForm = { name: '', description: '', price: '', discount: '', category: 'action-figures', image: '', featured: false, isOffer: false, rating: 4, reviews: 0, stock: 99 };
 
 const AdminProducts = () => {
   const [products, setProducts] = useState([]);
@@ -19,15 +19,29 @@ const AdminProducts = () => {
   const [search, setSearch] = useState('');
   const [deleteConfirm, setDeleteConfirm] = useState(null); // { id, name, image }
 
-  const fetchProducts = async () => {
-    try { setProducts(await getProducts()); } catch (err) { console.error(err); }
-    setLoading(false);
-  };
-  useEffect(() => { fetchProducts(); }, []);
+  useEffect(() => {
+    const unsubscribe = onProductsSnapshot((data) => {
+      setProducts(data);
+      setLoading(false);
+    });
+    return () => unsubscribe();
+  }, []);
 
   const openAdd = () => { setForm(emptyForm); setEditingId(null); setModalOpen(true); };
   const openEdit = (p) => {
-    setForm({ name: p.name, description: p.description || '', price: p.price, discount: p.discount || '', category: p.category, image: p.image || '', featured: p.featured || false, isOffer: p.isOffer || false, rating: p.rating || 4, reviews: p.reviews || 0 });
+    setForm({ 
+      name: p.name, 
+      description: p.description || '', 
+      price: p.price, 
+      discount: p.discount || '', 
+      category: p.category, 
+      image: p.image || '', 
+      featured: p.featured || false, 
+      isOffer: p.isOffer || false, 
+      rating: p.rating || 4, 
+      reviews: p.reviews || 0,
+      stock: p.stock || 99
+    });
     setEditingId(p.id); setModalOpen(true);
   };
 
@@ -35,22 +49,18 @@ const AdminProducts = () => {
     if (!form.name || !form.price) { toast.error('Name and price required'); return; }
     setSaving(true);
     try {
-      const data = { ...form, price: Number(form.price), discount: Number(form.discount) || 0, stock: 99 };
+      const data = { ...form, price: Number(form.price), discount: Number(form.discount) || 0, stock: Number(form.stock) || 0 };
       
       if (editingId) { 
-        // Optimistic UI update: instantly update the table while Firebase saves in background
-        setProducts(prev => prev.map(p => p.id === editingId ? { ...p, ...data } : p));
         setModalOpen(false);
         toast.success('Updated!');
         await updateProduct(editingId, data); 
       } else { 
-        // Wait for ID on add, but then just push to state (no full page reload)
-        const newId = await addProduct(data); 
-        setProducts(prev => [{ id: newId, ...data }, ...prev]);
+        await addProduct(data); 
         setModalOpen(false);
         toast.success('Added!'); 
       }
-    } catch (err) { toast.error('Failed'); fetchProducts(); /* Revert on fail */ }
+    } catch (err) { toast.error('Failed'); }
     setSaving(false);
   };
 
@@ -82,7 +92,7 @@ const AdminProducts = () => {
   return (
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div><h1 className="font-outfit font-extrabold text-2xl text-black">Products 📦</h1><p className="text-black font-bold text-sm">{products.length} products</p></div>
+        <div><h1 className="font-outfit font-extrabold text-3xl text-black">Products 📦</h1><p className="text-black font-black text-base">{products.length} products total</p></div>
         <div className="flex gap-2">
           <button onClick={openAdd} className="btn-primary"><HiOutlinePlus size={18} className="mr-1" /> Add Product</button>
         </div>
@@ -90,7 +100,7 @@ const AdminProducts = () => {
 
       <div className="relative max-w-md">
         <HiOutlineSearch size={18} className="absolute left-4 top-1/2 -translate-y-1/2 text-dark-400" />
-        <input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Search..." className="input-field !pl-11" />
+        <input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Search..." className="input-field !pl-11" autoComplete="off" />
       </div>
 
       <div className="bg-white dark:bg-dark-800 rounded-2xl shadow-sm border border-dark-100 dark:border-dark-700 overflow-x-auto">
@@ -99,6 +109,8 @@ const AdminProducts = () => {
             <th className="text-left p-4 font-outfit font-bold text-black">Product</th>
             <th className="text-left p-4 font-outfit font-bold text-black hidden sm:table-cell">Category</th>
             <th className="text-left p-4 font-outfit font-bold text-black">Price</th>
+            <th className="text-center p-4 font-outfit font-bold text-black hidden md:table-cell">Featured</th>
+            <th className="text-center p-4 font-outfit font-bold text-black hidden md:table-cell">Offer</th>
             <th className="text-right p-4 font-outfit font-bold text-black">Actions</th>
           </tr></thead>
           <tbody>
@@ -110,6 +122,30 @@ const AdminProducts = () => {
                 </div></td>
                 <td className="p-4 hidden sm:table-cell"><span className="badge-secondary !text-black font-bold text-xs">{p.category}</span></td>
                 <td className="p-4 font-bold text-black">{formatCurrency(p.price)}</td>
+                <td className="p-4 text-center hidden md:table-cell">
+                  <input 
+                    type="checkbox" 
+                    checked={p.featured} 
+                    onChange={async (e) => {
+                      const val = e.target.checked;
+                      setProducts(prev => prev.map(item => item.id === p.id ? { ...item, featured: val } : item));
+                      await updateProduct(p.id, { featured: val });
+                    }}
+                    className="rounded text-primary-500 cursor-pointer"
+                  />
+                </td>
+                <td className="p-4 text-center hidden md:table-cell">
+                  <input 
+                    type="checkbox" 
+                    checked={p.isOffer} 
+                    onChange={async (e) => {
+                      const val = e.target.checked;
+                      setProducts(prev => prev.map(item => item.id === p.id ? { ...item, isOffer: val } : item));
+                      await updateProduct(p.id, { isOffer: val });
+                    }}
+                    className="rounded text-orange-500 cursor-pointer"
+                  />
+                </td>
                 <td className="p-4 text-right"><div className="flex justify-end gap-1">
                   <button onClick={() => openEdit(p)} className="p-2 rounded-lg hover:bg-blue-50 text-blue-500"><HiOutlinePencil size={16} /></button>
                   <button onClick={() => setDeleteConfirm({ id: p.id, name: p.name, image: p.image })} className="p-2 rounded-lg hover:bg-red-50 text-red-500"><HiOutlineTrash size={16} /></button>
@@ -132,11 +168,14 @@ const AdminProducts = () => {
                 <button onClick={() => setModalOpen(false)}><HiOutlineX size={20} /></button>
               </div>
               <div className="space-y-4">
-                <input value={form.name} onChange={e => setForm(p=>({...p, name: e.target.value}))} placeholder="Name *" className="input-field" />
+                <input value={form.name} onChange={e => setForm(p=>({...p, name: e.target.value}))} placeholder="Name *" className="input-field" autoComplete="off" />
                 <textarea value={form.description} onChange={e => setForm(p=>({...p, description: e.target.value}))} placeholder="Description" className="input-field" rows="2" />
                 <div className="grid grid-cols-2 gap-4">
-                  <input type="number" value={form.price} onChange={e => setForm(p=>({...p, price: e.target.value}))} placeholder="Price *" className="input-field" />
-                  <input type="number" value={form.discount} onChange={e => setForm(p=>({...p, discount: e.target.value}))} placeholder="Discount %" className="input-field" />
+                  <input type="number" value={form.price} onChange={e => setForm(p=>({...p, price: e.target.value}))} placeholder="Price *" className="input-field" autoComplete="off" />
+                  <input type="number" value={form.discount} onChange={e => setForm(p=>({...p, discount: e.target.value}))} placeholder="Discount %" className="input-field" autoComplete="off" />
+                </div>
+                <div className="grid grid-cols-1">
+                  <input type="number" value={form.stock} onChange={e => setForm(p=>({...p, stock: e.target.value}))} placeholder="Stock Quantity" className="input-field" autoComplete="off" />
                 </div>
                 <div className="grid grid-cols-1">
                   <select value={form.category} onChange={e => setForm(p=>({...p, category: e.target.value}))} className="input-field">
@@ -145,16 +184,17 @@ const AdminProducts = () => {
                 </div>
                 <div className="flex flex-col gap-3 p-3 bg-dark-50 dark:bg-dark-700/50 rounded-xl border border-dark-100 dark:border-dark-700">
                   <div className="flex gap-2">
-                    <input 
-                      type="text" 
-                      value={form.image} 
-                      onChange={e => { 
-                        const cleanUrl = e.target.value.replace(/['"]/g, '').trim();
-                        setForm(p => ({ ...p, image: cleanUrl })); 
-                      }} 
-                      placeholder="Paste Product Image URL here..." 
-                      className="input-field flex-1" 
-                    />
+                      <input 
+                        type="text" 
+                        value={form.image} 
+                        onChange={e => { 
+                          const cleanUrl = e.target.value.replace(/['"]/g, '').trim();
+                          setForm(p => ({ ...p, image: cleanUrl })); 
+                        }} 
+                        placeholder="Paste Product Image URL here..." 
+                        className="input-field flex-1" 
+                        autoComplete="off"
+                      />
                   </div>
 
                   {/* Image Preview Area */}

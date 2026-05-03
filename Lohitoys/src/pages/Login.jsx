@@ -68,33 +68,33 @@ const Login = () => {
             <span className="font-outfit font-extrabold text-2xl text-gradient">LohoToys</span>
           </Link>
           <h2 className="font-outfit font-extrabold text-2xl text-dark-800 dark:text-white">Welcome Back!</h2>
-          <p className="text-dark-400 text-sm mt-1.5">Sign in to continue your shopping journey</p>
+          <p className="text-black dark:text-white text-sm mt-1.5">Sign in to continue your shopping journey</p>
         </div>
 
         {/* Form */}
-        <form onSubmit={handleSubmit} className="space-y-4">
+        <form onSubmit={handleSubmit} className="space-y-4" autoComplete="off">
+          {/* Honey-pot inputs to block browser autofill */}
+          <div className="absolute opacity-0 -z-50 pointer-events-none h-0 w-0 overflow-hidden" aria-hidden="true">
+            <input type="email" name="email" tabIndex="-1" />
+            <input type="password" name="password" tabIndex="-1" />
+          </div>
+
           <div className="relative group">
             <HiOutlineMail size={18} className="absolute left-4 top-1/2 -translate-y-1/2 text-dark-400 group-focus-within:text-primary-500 transition-colors" />
             <input type="email" value={email} onChange={(e) => setEmail(e.target.value)}
-              placeholder="Email address" className="input-field !pl-12" required />
+              placeholder="Enter your email" className="input-field !pl-12" required autoComplete="email" />
           </div>
           <div className="relative group">
             <HiOutlineLockClosed size={18} className="absolute left-4 top-1/2 -translate-y-1/2 text-dark-400 group-focus-within:text-primary-500 transition-colors" />
             <input type={showPw ? 'text' : 'password'} value={password} onChange={(e) => setPassword(e.target.value)}
-              placeholder="Password" className="input-field !pl-12 !pr-12" required />
+              placeholder="Enter your password" className="input-field !pl-12 !pr-12" required autoComplete="current-password" />
             <button type="button" onClick={() => setShowPw(!showPw)}
               className="absolute right-4 top-1/2 -translate-y-1/2 text-dark-400 hover:text-dark-600 transition-colors">
               {showPw ? <HiOutlineEyeOff size={18} /> : <HiOutlineEye size={18} />}
             </button>
           </div>
 
-          <div className="flex items-center justify-between text-sm">
-            <label className="flex items-center gap-2 cursor-pointer">
-              <input type="checkbox" className="rounded text-primary-500 w-4 h-4 focus:ring-primary-400" />
-              <span className="text-dark-500 text-xs">Remember me</span>
-            </label>
-            <a href="#" className="text-primary-500 hover:text-primary-600 text-xs font-medium">Forgot password?</a>
-          </div>
+
 
           <motion.button
             whileTap={{ scale: 0.98 }}
@@ -116,7 +116,7 @@ const Login = () => {
         {/* Divider */}
         <div className="my-7 flex items-center gap-4">
           <div className="flex-1 divider-gradient h-px" />
-          <span className="text-[11px] text-dark-400 uppercase tracking-wider font-medium">or continue with</span>
+          <span className="text-[11px] text-black dark:text-white uppercase tracking-wider font-medium">or continue with</span>
           <div className="flex-1 divider-gradient h-px" />
         </div>
 
@@ -129,12 +129,12 @@ const Login = () => {
             bg-white/50 dark:bg-dark-800/50
             hover:bg-white dark:hover:bg-dark-700
             hover:shadow-md
-            font-medium text-sm transition-all duration-300"
+            font-medium text-sm text-black dark:text-white transition-all duration-300"
         >
           <FcGoogle size={20} /> Continue with Google
         </motion.button>
 
-        <p className="text-center text-sm text-dark-400 mt-7">
+        <p className="text-center text-sm text-black dark:text-white mt-7">
           Don't have an account?{' '}
           <Link to="/register" className="text-primary-500 font-bold hover:text-primary-600 transition-colors">
             Sign Up

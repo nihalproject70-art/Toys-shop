@@ -16,8 +16,9 @@
   }
 
   body {
-    @apply font-inter text-dark-800 bg-dark-50 dark:bg-dark-900 dark:text-dark-100 transition-colors duration-300;
+    @apply font-inter text-lg text-black dark:text-dark-100 bg-dark-50 dark:bg-dark-900 transition-colors duration-300;
     overflow-x: hidden;
+    font-weight: 500;
   }
 
   h1, h2, h3, h4, h5, h6 {
@@ -52,7 +53,7 @@
 @layer components {
   /* =============== GLASSMORPHISM =============== */
   .glass {
-    @apply bg-white/60 dark:bg-dark-800/60 backdrop-blur-xl;
+    @apply bg-white/60 dark:bg-dark-800/60 backdrop-blur-md;
     border: 1px solid rgba(255, 255, 255, 0.18);
     box-shadow: 0 8px 32px rgba(0, 0, 0, 0.04);
   }
@@ -62,7 +63,7 @@
   }
 
   .glass-strong {
-    @apply bg-white/85 dark:bg-dark-800/85 backdrop-blur-2xl;
+    @apply bg-white/85 dark:bg-dark-800/85 backdrop-blur-lg;
     border: 1px solid rgba(255, 255, 255, 0.25);
     box-shadow: 0 4px 30px rgba(0, 0, 0, 0.06), 0 1px 3px rgba(0, 0, 0, 0.04);
   }
@@ -72,7 +73,7 @@
   }
 
   .glass-card {
-    @apply bg-white/75 dark:bg-dark-800/75 backdrop-blur-xl rounded-2xl;
+    @apply bg-white/75 dark:bg-dark-800/75 backdrop-blur-lg rounded-2xl;
     border: 1px solid rgba(255, 255, 255, 0.22);
     box-shadow: 
       0 4px 24px rgba(0, 0, 0, 0.05),
@@ -118,18 +119,14 @@
 
   .gradient-mesh {
     background: 
-      radial-gradient(at 40% 20%, rgba(255, 107, 107, 0.12) 0px, transparent 50%),
-      radial-gradient(at 80% 0%, rgba(168, 85, 247, 0.10) 0px, transparent 50%),
-      radial-gradient(at 0% 50%, rgba(78, 205, 196, 0.08) 0px, transparent 50%),
-      radial-gradient(at 80% 50%, rgba(255, 230, 109, 0.08) 0px, transparent 50%),
-      radial-gradient(at 0% 100%, rgba(168, 85, 247, 0.06) 0px, transparent 50%);
+      radial-gradient(at 40% 20%, rgba(255, 107, 107, 0.08) 0px, transparent 50%),
+      radial-gradient(at 80% 0%, rgba(168, 85, 247, 0.06) 0px, transparent 50%),
+      radial-gradient(at 0% 100%, rgba(78, 205, 196, 0.05) 0px, transparent 50%);
   }
   .dark .gradient-mesh {
     background: 
-      radial-gradient(at 40% 20%, rgba(255, 107, 107, 0.06) 0px, transparent 50%),
-      radial-gradient(at 80% 0%, rgba(168, 85, 247, 0.05) 0px, transparent 50%),
-      radial-gradient(at 0% 50%, rgba(78, 205, 196, 0.04) 0px, transparent 50%),
-      radial-gradient(at 80% 50%, rgba(255, 230, 109, 0.04) 0px, transparent 50%);
+      radial-gradient(at 40% 20%, rgba(255, 107, 107, 0.04) 0px, transparent 50%),
+      radial-gradient(at 80% 0%, rgba(168, 85, 247, 0.03) 0px, transparent 50%);
   }
 
   .gradient-mesh-strong {
@@ -142,7 +139,7 @@
 
   /* =============== BUTTONS =============== */
   .btn-primary {
-    @apply inline-flex items-center justify-center gap-2 px-6 py-3 rounded-2xl font-outfit font-semibold text-white text-sm
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl font-outfit font-bold text-white text-base
            bg-gradient-to-r from-primary-500 to-primary-600
            hover:from-primary-600 hover:to-primary-700
            shadow-lg shadow-primary-500/25 hover:shadow-xl hover:shadow-primary-500/35
@@ -151,7 +148,7 @@
   }
 
   .btn-secondary {
-    @apply inline-flex items-center justify-center gap-2 px-6 py-3 rounded-2xl font-outfit font-semibold text-white text-sm
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl font-outfit font-bold text-white text-base
            bg-gradient-to-r from-secondary-400 to-secondary-600
            hover:from-secondary-500 hover:to-secondary-700
            shadow-lg shadow-secondary-500/25 hover:shadow-xl hover:shadow-secondary-500/35
@@ -160,7 +157,7 @@
   }
 
   .btn-accent {
-    @apply inline-flex items-center justify-center gap-2 px-6 py-3 rounded-2xl font-outfit font-semibold text-dark-800 text-sm
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl font-outfit font-bold text-dark-800 text-base
            bg-gradient-to-r from-accent-300 to-accent-500
            hover:from-accent-400 hover:to-accent-600
            shadow-lg shadow-accent-500/25 hover:shadow-xl hover:shadow-accent-500/35
@@ -169,7 +166,7 @@
   }
 
   .btn-outline {
-    @apply inline-flex items-center justify-center gap-2 px-6 py-3 rounded-2xl font-outfit font-semibold text-sm
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl font-outfit font-bold text-base
            border-2 border-primary-500/80 text-primary-500
            hover:bg-primary-500 hover:text-white hover:border-primary-500
            hover:shadow-lg hover:shadow-primary-500/25
@@ -178,7 +175,7 @@
   }
 
   .btn-ghost {
-    @apply inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl font-outfit font-medium text-sm
+    @apply inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl font-outfit font-bold text-base
            text-dark-600 dark:text-dark-300
            hover:bg-dark-100/80 dark:hover:bg-dark-700/60
            active:scale-[0.97]
@@ -186,7 +183,7 @@
   }
 
   .btn-white {
-    @apply inline-flex items-center justify-center gap-2 px-8 py-4 rounded-2xl font-outfit font-bold text-sm
+    @apply inline-flex items-center justify-center gap-2 px-8 py-5 rounded-2xl font-outfit font-black text-base
            bg-white text-dark-800
            hover:bg-dark-50
            shadow-xl shadow-black/10 hover:shadow-2xl hover:shadow-black/15
@@ -199,6 +196,7 @@
     @apply bg-white dark:bg-dark-800 rounded-2xl overflow-hidden;
     box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06), 0 4px 16px rgba(0, 0, 0, 0.04);
     transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.4s ease;
+    will-change: transform;
   }
   .card:hover {
     transform: translateY(-6px);
@@ -216,6 +214,7 @@
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06), 0 8px 24px rgba(0, 0, 0, 0.04);
     transform-style: preserve-3d;
     transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.5s ease;
+    will-change: transform;
   }
   .card-3d:hover {
     transform: perspective(1000px) rotateY(-2deg) rotateX(2deg) translateY(-8px) scale(1.01);
@@ -227,16 +226,33 @@
 
   /* =============== INPUTS =============== */
   .input-field {
-    @apply w-full px-4 py-3.5 rounded-2xl border border-black dark:border-black
+    @apply w-full px-4 py-4 rounded-2xl border-2 border-black dark:border-black
            bg-white/90 dark:bg-dark-800/90 text-black dark:text-black
-           placeholder-black dark:placeholder-black
+           placeholder-black/70 dark:placeholder-black/70
            focus:border-primary-500 focus:ring-4 focus:ring-primary-100/50 dark:focus:ring-primary-900/30
-           transition-all duration-300 outline-none font-inter text-sm font-bold;
+           transition-all duration-300 outline-none font-inter text-base font-black;
+  }
+
+  /* Disable Chrome Autofill Styles */
+  input:-webkit-autofill,
+  input:-webkit-autofill:hover, 
+  input:-webkit-autofill:focus, 
+  input:-webkit-autofill:active {
+    -webkit-box-shadow: 0 0 0 30px white inset !important;
+    -webkit-text-fill-color: black !important;
+    transition: background-color 5000s ease-in-out 0s;
+  }
+  .dark input:-webkit-autofill,
+  .dark input:-webkit-autofill:hover, 
+  .dark input:-webkit-autofill:focus, 
+  .dark input:-webkit-autofill:active {
+    -webkit-box-shadow: 0 0 0 30px #1e1e1e inset !important;
+    -webkit-text-fill-color: white !important;
   }
 
   /* =============== BADGES =============== */
   .badge {
-    @apply inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold font-outfit tracking-wide;
+    @apply inline-flex items-center px-4 py-1.5 rounded-full text-sm font-black font-outfit tracking-wider uppercase;
   }
   .badge-primary {
     @apply badge bg-primary-100/80 text-primary-700 dark:bg-primary-900/30 dark:text-primary-300;

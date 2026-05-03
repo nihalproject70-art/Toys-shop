@@ -9,8 +9,8 @@ import { HiOutlineArrowRight, HiOutlineShoppingCart } from 'react-icons/hi';
 const Cart = () => {
   const { cartItems, getCartTotal, getCartCount, clearCart } = useCart();
   const subtotal = getCartTotal();
-  const shipping = subtotal >= 499 ? 0 : 49;
-  const total = subtotal + shipping;
+  const shipping = 0;
+  const total = subtotal;
 
   if (cartItems.length === 0) {
     return <EmptyState icon="🛒" title="Your Cart is Empty" message="Looks like you haven't added any toys yet. Start shopping!" actionText="Browse Toys" actionLink="/shop" />;
@@ -42,13 +42,12 @@ const Cart = () => {
             <h3 className="font-outfit font-bold text-xl mb-6">Order Summary</h3>
             <div className="space-y-3 pb-4 border-b border-dark-100 dark:border-dark-700">
               <div className="flex justify-between text-sm"><span className="text-dark-500">Subtotal</span><span className="font-semibold">{formatCurrency(subtotal)}</span></div>
-              <div className="flex justify-between text-sm"><span className="text-dark-500">Shipping</span><span className="font-semibold">{shipping === 0 ? <span className="text-green-500">FREE</span> : formatCurrency(shipping)}</span></div>
             </div>
             <div className="flex justify-between py-4">
               <span className="font-outfit font-bold text-lg">Total</span>
               <span className="font-outfit font-extrabold text-xl text-primary-500">{formatCurrency(total)}</span>
             </div>
-            {subtotal < 499 && <p className="text-xs text-dark-400 mb-4">Add {formatCurrency(499 - subtotal)} more for free shipping!</p>}
+
             <Link to="/checkout" className="btn-primary w-full justify-center text-base">
               Proceed to Checkout <HiOutlineArrowRight size={18} />
             </Link>

@@ -81,7 +81,8 @@ const ProductCard = memo(({ product, index = 0 }) => {
           {wishlisted ? <HiHeart size={18} /> : <HiOutlineHeart size={18} />}
         </motion.button>
 
-        <div className="absolute bottom-0 left-0 right-0 p-3 space-y-2
+        {/* Desktop hover buttons */}
+        <div className="hidden sm:flex absolute bottom-0 left-0 right-0 p-3 flex-col gap-2
           translate-y-full group-hover:translate-y-0 opacity-0 group-hover:opacity-100
           transition-all duration-400 ease-out">
           <motion.button
@@ -117,55 +118,80 @@ const ProductCard = memo(({ product, index = 0 }) => {
       </div>
 
       {/* Info section */}
-      <Link to={`/product/${product.id}`} className="block p-4 sm:p-5">
-        {/* Category */}
-        <span className="text-[11px] font-semibold text-secondary-500 dark:text-secondary-400 uppercase tracking-[1.5px]">
-          {product.category?.replace('-', ' ')}
-        </span>
-
-        {/* Name */}
-        <h3 className="font-outfit font-bold text-dark-800 dark:text-dark-100 mt-1.5 line-clamp-1
-          group-hover:text-primary-500 transition-colors duration-300 text-[15px]">
-          {product.name}
-        </h3>
-
-        {/* Rating */}
-        <div className="flex items-center gap-1.5 mt-2">
-          <div className="flex gap-0.5">
-            {[1, 2, 3, 4, 5].map(star => (
-              <HiStar
-                key={star}
-                size={13}
-                className={star <= (product.rating || 4)
-                  ? 'text-accent-500'
-                  : 'text-dark-200 dark:text-dark-600'
-                }
-              />
-            ))}
-          </div>
-          <span className="text-[11px] text-dark-400 font-medium">({product.reviews || 0})</span>
-        </div>
-
-        {/* Price row */}
-        <div className="flex items-baseline gap-2 mt-3">
-          <span className="font-outfit font-extrabold text-lg text-dark-800 dark:text-white">
-            {formatCurrency(discountedPrice)}
+      <div className="p-4 sm:p-5">
+        <Link to={`/product/${product.id}`} className="block">
+          {/* Category */}
+          <span className="text-[11px] font-semibold text-secondary-500 dark:text-secondary-400 uppercase tracking-[1.5px]">
+            {product.category?.replace('-', ' ')}
           </span>
-          {product.discount > 0 && (
-            <span className="text-[13px] text-dark-400 line-through font-medium">
-              {formatCurrency(product.price)}
-            </span>
-          )}
-        </div>
 
-        {/* Low stock warning */}
-        {product.stock > 0 && product.stock <= 5 && (
-          <div className="mt-2 flex items-center gap-1.5">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 animate-pulse" />
-            <p className="text-[11px] text-orange-500 font-semibold">Only {product.stock} left!</p>
+          {/* Name */}
+          <h3 className="font-outfit font-bold text-dark-800 dark:text-dark-100 mt-1.5 line-clamp-1
+            group-hover:text-primary-500 transition-colors duration-300 text-[15px]">
+            {product.name}
+          </h3>
+
+          {/* Rating */}
+          <div className="flex items-center gap-1.5 mt-2">
+            <div className="flex gap-0.5">
+              {[1, 2, 3, 4, 5].map(star => (
+                <HiStar
+                  key={star}
+                  size={13}
+                  className={star <= (product.rating || 4)
+                    ? 'text-accent-500'
+                    : 'text-dark-200 dark:text-dark-600'
+                  }
+                />
+              ))}
+            </div>
+            <span className="text-[11px] text-dark-400 font-medium">({product.reviews || 0})</span>
           </div>
-        )}
-      </Link>
+
+          {/* Price row */}
+          <div className="flex items-baseline gap-2 mt-3">
+            <span className="font-outfit font-extrabold text-lg text-dark-800 dark:text-white">
+              {formatCurrency(discountedPrice)}
+            </span>
+            {product.discount > 0 && (
+              <span className="text-[13px] text-dark-400 line-through font-medium">
+                {formatCurrency(product.price)}
+              </span>
+            )}
+          </div>
+
+          {/* Low stock warning */}
+          {product.stock > 0 && product.stock <= 5 && (
+            <div className="mt-2 flex items-center gap-1.5">
+              <span className="w-1.5 h-1.5 rounded-full bg-orange-500 animate-pulse" />
+              <p className="text-[11px] text-orange-500 font-semibold">Only {product.stock} left!</p>
+            </div>
+          )}
+        </Link>
+
+        {/* Mobile buttons - Always visible below content */}
+        <div className="mt-3 flex flex-col gap-2 sm:hidden">
+          <motion.button
+            whileTap={{ scale: 0.95 }}
+            onClick={(e) => { e.preventDefault(); product.stock > 0 && addToCart(product); }}
+            disabled={product.stock <= 0}
+            className="w-full py-3 rounded-xl bg-black text-white text-xs font-outfit font-black
+              flex items-center justify-center gap-2 shadow-lg active:bg-gray-900 transition-colors"
+          >
+            <HiOutlineShoppingCart size={16} /> Add to Cart
+          </motion.button>
+          
+          <motion.button
+            whileTap={{ scale: 0.95 }}
+            onClick={handleBuyNow}
+            disabled={product.stock <= 0}
+            className="w-full py-3 rounded-xl bg-primary-600 text-white text-xs font-outfit font-black
+              flex items-center justify-center gap-2 shadow-lg active:bg-primary-700 transition-colors"
+          >
+            <HiOutlineLightningBolt size={16} /> Buy Now
+          </motion.button>
+        </div>
+      </div>
     </motion.div>
   );
 });

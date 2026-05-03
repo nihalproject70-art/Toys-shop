@@ -9,7 +9,6 @@ import {
   HiOutlineShoppingCart,
   HiOutlineHeart,
   HiOutlineUser,
-  HiOutlineSearch,
   HiOutlineSun,
   HiOutlineMoon,
   HiOutlineMenu,
@@ -31,6 +30,7 @@ const navLinks = [
   { name: 'Home', path: '/', icon: HiOutlineHome },
   { name: 'Category', path: '/#categories', icon: HiOutlineViewList },
   { name: 'Shop', path: '/shop', icon: HiOutlineViewGrid },
+  { name: 'My Orders', path: '/orders', icon: HiOutlineClipboardList },
   { name: 'Offers', path: '/offers', icon: HiOutlineTag },
   { name: 'About', path: '/about', icon: HiOutlineInformationCircle },
   { name: 'Contact', path: '/contact', icon: HiOutlinePhone },
@@ -39,8 +39,6 @@ const navLinks = [
 const Navbar = () => {
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [searchOpen, setSearchOpen] = useState(false);
-  const [searchQuery, setSearchQuery] = useState('');
   const [userMenuOpen, setUserMenuOpen] = useState(false);
 
   const { user, userProfile, isAdmin } = useAuth();
@@ -73,15 +71,6 @@ const Navbar = () => {
       setUserMenuOpen(false);
     } catch (error) {
       toast.error('Error signing out');
-    }
-  };
-
-  const handleSearch = (e) => {
-    e.preventDefault();
-    if (searchQuery.trim()) {
-      navigate(`/shop?search=${encodeURIComponent(searchQuery.trim())}`);
-      setSearchQuery('');
-      setSearchOpen(false);
     }
   };
 
@@ -123,7 +112,7 @@ const Navbar = () => {
                     `px-4 py-2 rounded-xl font-inter text-sm font-medium transition-all duration-200 ${
                       isActive
                         ? 'text-primary-500 bg-primary-50 dark:bg-primary-900/20'
-                        : 'text-dark-600 dark:text-dark-300 hover:text-primary-500 hover:bg-dark-50 dark:hover:bg-dark-800'
+                        : 'text-black dark:text-white hover:text-primary-500 hover:bg-dark-50 dark:hover:bg-dark-800'
                     }`
                   }
                 >
@@ -134,15 +123,6 @@ const Navbar = () => {
 
             {/* Right Actions */}
             <div className="flex items-center gap-1 lg:gap-2">
-              {/* Search */}
-              <button
-                onClick={() => setSearchOpen(!searchOpen)}
-                className="p-2 lg:p-2.5 rounded-xl hover:bg-dark-100 dark:hover:bg-dark-800 transition-colors"
-                id="search-toggle"
-              >
-                <HiOutlineSearch size={20} className="text-dark-600 dark:text-dark-300" />
-              </button>
-
               {/* Theme Toggle */}
               <button
                 onClick={toggleTheme}
@@ -162,7 +142,7 @@ const Navbar = () => {
                 className="hidden sm:flex p-2 lg:p-2.5 rounded-xl hover:bg-dark-100 dark:hover:bg-dark-800 transition-colors"
                 id="wishlist-link"
               >
-                <HiOutlineHeart size={20} className="text-dark-600 dark:text-dark-300" />
+                <HiOutlineHeart size={20} className="text-black dark:text-white" />
               </Link>
 
               {/* Cart */}
@@ -171,7 +151,7 @@ const Navbar = () => {
                 className="relative p-2 lg:p-2.5 rounded-xl hover:bg-dark-100 dark:hover:bg-dark-800 transition-colors"
                 id="cart-link"
               >
-                <HiOutlineShoppingCart size={20} className="text-dark-600 dark:text-dark-300" />
+                <HiOutlineShoppingCart size={20} className="text-black dark:text-white" />
                 {cartCount > 0 && (
                   <motion.span
                     initial={{ scale: 0 }}
@@ -195,7 +175,7 @@ const Navbar = () => {
                     <div className="w-8 h-8 rounded-full gradient-primary flex items-center justify-center text-white text-sm font-bold">
                       {userProfile?.name?.charAt(0) || user.email?.charAt(0) || 'U'}
                     </div>
-                    <span className="hidden lg:block text-sm font-medium text-dark-700 dark:text-dark-300 max-w-[100px] truncate">
+                    <span className="hidden lg:block text-sm font-medium text-black dark:text-white max-w-[100px] truncate">
                       {userProfile?.name || 'User'}
                     </span>
                   </button>
@@ -214,14 +194,14 @@ const Navbar = () => {
                           <p className="font-outfit font-semibold text-dark-800 dark:text-dark-100 truncate">
                             {userProfile?.name || 'User'}
                           </p>
-                          <p className="text-xs text-dark-400 truncate">{user.email}</p>
+                          <p className="text-xs text-black dark:text-white truncate">{user.email}</p>
                         </div>
 
                         <div className="py-2">
                           <Link
                             to="/dashboard"
                             onClick={() => setUserMenuOpen(false)}
-                            className="flex items-center gap-3 px-4 py-2.5 text-sm text-dark-600 dark:text-dark-300 
+                            className="flex items-center gap-3 px-4 py-2.5 text-sm text-black dark:text-white 
                               hover:bg-dark-50 dark:hover:bg-dark-700 transition-colors"
                           >
                             <HiOutlineCog size={18} /> My Dashboard
@@ -229,7 +209,7 @@ const Navbar = () => {
                           <Link
                             to="/orders"
                             onClick={() => setUserMenuOpen(false)}
-                            className="flex items-center gap-3 px-4 py-2.5 text-sm text-dark-600 dark:text-dark-300 
+                            className="flex items-center gap-3 px-4 py-2.5 text-sm text-black dark:text-white 
                               hover:bg-dark-50 dark:hover:bg-dark-700 transition-colors"
                           >
                             <HiOutlineClipboardList size={18} /> My Orders
@@ -237,7 +217,7 @@ const Navbar = () => {
                           <Link
                             to="/wishlist"
                             onClick={() => setUserMenuOpen(false)}
-                            className="flex items-center gap-3 px-4 py-2.5 text-sm text-dark-600 dark:text-dark-300 
+                            className="flex items-center gap-3 px-4 py-2.5 text-sm text-black dark:text-white 
                               hover:bg-dark-50 dark:hover:bg-dark-700 transition-colors"
                           >
                             <HiOutlineHeart size={18} /> Wishlist
@@ -293,39 +273,6 @@ const Navbar = () => {
           </div>
         </div>
 
-        {/* Search Bar */}
-        <AnimatePresence>
-          {searchOpen && (
-            <motion.div
-              initial={{ height: 0, opacity: 0 }}
-              animate={{ height: 'auto', opacity: 1 }}
-              exit={{ height: 0, opacity: 0 }}
-              transition={{ duration: 0.2 }}
-              className="border-t border-dark-100 dark:border-dark-800 overflow-hidden"
-            >
-              <form onSubmit={handleSearch} className="container-custom py-3">
-                <div className="relative">
-                  <HiOutlineSearch size={20} className="absolute left-4 top-1/2 -translate-y-1/2 text-dark-400" />
-                  <input
-                    type="text"
-                    value={searchQuery}
-                    onChange={(e) => setSearchQuery(e.target.value)}
-                    placeholder="Search for toys, games, puzzles..."
-                    className="input-field !pl-12 !pr-24"
-                    autoFocus
-                    id="search-input"
-                  />
-                  <button
-                    type="submit"
-                    className="absolute right-2 top-1/2 -translate-y-1/2 btn-primary !px-4 !py-1.5 text-sm"
-                  >
-                    Search
-                  </button>
-                </div>
-              </form>
-            </motion.div>
-          )}
-        </AnimatePresence>
       </nav>
 
       {/* Mobile Menu */}
@@ -364,7 +311,7 @@ const Navbar = () => {
                       `flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-all ${
                         isActive
                           ? 'bg-primary-50 dark:bg-primary-900/20 text-primary-500'
-                          : 'text-dark-600 dark:text-dark-300 hover:bg-dark-50 dark:hover:bg-dark-800'
+                          : 'text-black dark:text-white hover:bg-dark-50 dark:hover:bg-dark-800'
                       }`
                     }
                   >
@@ -379,7 +326,7 @@ const Navbar = () => {
                   to="/wishlist"
                   onClick={() => setMobileMenuOpen(false)}
                   className="flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium 
-                    text-dark-600 dark:text-dark-300 hover:bg-dark-50 dark:hover:bg-dark-800"
+                    text-black dark:text-white hover:bg-dark-50 dark:hover:bg-dark-800"
                 >
                   <HiOutlineHeart size={20} /> Wishlist
                 </Link>
@@ -387,7 +334,7 @@ const Navbar = () => {
                 <button
                   onClick={() => { toggleTheme(); }}
                   className="flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium w-full
-                    text-dark-600 dark:text-dark-300 hover:bg-dark-50 dark:hover:bg-dark-800"
+                    text-black dark:text-white hover:bg-dark-50 dark:hover:bg-dark-800"
                 >
                   {isDark ? <HiOutlineSun size={20} /> : <HiOutlineMoon size={20} />}
                   {isDark ? 'Light Mode' : 'Dark Mode'}

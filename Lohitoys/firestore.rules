@@ -1,8 +1,68 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
-    match /{document=**} {
-      allow read, write: if true;
+    
+    // Helper: check if user is authenticated
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    // Helper: check if user is the super admin (owner)
+    function isSuperAdmin() {
+      return isSignedIn() && request.auth.token.email == 'dharshlohith@gmail.com';
+    }
+
+    // Helper: check if the authenticated user is an admin
+    // Note: We check the role field in the users collection
+    function isAdmin() {
+      return isSignedIn() && 
+        (get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin' || isSuperAdmin());
+    }
+
+    // Users Collection
+    match /users/{userId} {
+      // Anyone can read a user profile (for reviews/names), or restrict to self/admin
+      allow read: if isSignedIn();
+      
+      // Users can create their own profile on registration — MUST be role: 'user'
+      allow create: if isSignedIn() && request.auth.uid == userId && 
+        request.resource.data.role == 'user';
+      
+      // Users can update their own data, but NEVER their own role
+      allow update: if isSignedIn() && (request.auth.uid == userId || isAdmin()) && 
+        (request.resource.data.role == resource.data.role || isSuperAdmin());
+      
+      // Only super admin can delete users
+      allow delete: if isSuperAdmin();
+    }
+
+    // Products Collection
+    match /products/{productId} {
+      // Anyone can see products
+      allow read: if true;
+      // Only admins can manage products
+      allow write: if isAdmin();
+    }
+
+    // Orders Collection
+    match /orders/{orderId} {
+      // Users can see their own orders, Admins can see all
+      allow read: if isSignedIn() && (request.auth.uid == resource.data.userId || isAdmin());
+      // Users can place orders
+      allow create: if isSignedIn();
+      // Admins can update order status
+      allow update: if isAdmin();
+      // Only super admin can delete orders
+      allow delete: if isSuperAdmin();
+    }
+    
+    // Analytics & Other collections
+    match /carts/{userId} {
+      allow read, write: if isSignedIn() && request.auth.uid == userId;
+    }
+    
+    match /wishlists/{userId} {
+      allow read, write: if isSignedIn() && request.auth.uid == userId;
     }
   }
 }

@@ -40,9 +40,10 @@ export const AuthProvider = ({ children }) => {
             profile = await getUserProfile(firebaseUser.uid);
           }
           setUserProfile(profile);
-          // Only update isAdmin when profile is confirmed — never reset to false mid-reload
+          // 🛡️ SECURITY LOCK: Only grant admin if role is 'admin' AND/OR email is the super admin
           if (profile) {
-            setIsAdmin(profile.role === 'admin');
+            const isOwner = firebaseUser.email === 'dharshlohith@gmail.com';
+            setIsAdmin(profile.role === 'admin' || isOwner);
           }
         } catch (error) {
           console.error('Error fetching user profile:', error);

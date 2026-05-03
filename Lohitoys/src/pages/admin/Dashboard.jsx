@@ -8,28 +8,7 @@ import { HiOutlineCube, HiOutlineShoppingCart, HiOutlineUsers, HiOutlineCash, Hi
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, PieChart, Pie, Cell, LineChart, Line, AreaChart, Area } from 'recharts';
 import toast from 'react-hot-toast';
 
-// Map product names → correct local image paths
-const IMAGE_MAP = {
-  'Glowing Red Heart Light':          '/products/red_heart_light.jpeg',
-  'Snuggle Blue Bear Night Light':    '/products/bear_blue_plush_light.jpeg',
-  'Shinchan Yellow Hoodie Figure':    '/products/shinchan_yellow_hoodie.jpeg',
-  'Round Bunny Night Light':          '/products/bunny_round_light.jpeg',
-  'Winter Panda Night Light':         '/products/panda_scarf_light.jpeg',
-  'Musical Bunny Night Light':        '/products/bunny_with_guitar_light.jpeg',
-  'Tom & Jerry Keychains':            '/products/tom_jerry_keychain.jpeg',
-  'Bunny with Lollipop Light':        '/products/bunny_blue_lollipop_light.jpeg',
-  'Sleeping Bunny Night Light':       '/products/bunny_sleeping_light.jpeg',
-  'Panda with Yellow Hat Light':      '/products/panda_yellow_hat_light.jpeg',
-  'Panda with Green Hat Light':       '/products/panda_green_hat_light.jpeg',
-  'Realistic Sleeping Cat Plush':     '/products/cat_sleeping_plush.jpeg',
-  'Sleeping Shinchan Wind-up Toy':    '/products/shinchan_sleeping_toy.jpeg',
-  'Lovable Panda with Heart Light':   '/products/panda_holding_heart_light.jpeg',
-  'Classic White Bunny Night Light':  '/products/bunny_white_light.jpeg',
-  'Magical Unicorn Night Light':      '/products/unicorn_light.jpeg',
-  'Bunny Holding Guitar Light':       '/products/bunny_holding_guitar_light.jpeg',
-  'Sleeping Panda Night Light':       '/products/panda_sleeping_light.jpeg',
-  'Sitting Unicorn Night Light':      '/products/unicorn_sitting_light.jpeg',
-};
+
 
 const COLORS = ['#FF6B6B', '#4ECDC4', '#A855F7', '#FFE66D', '#3B82F6', '#EF4444'];
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
@@ -37,34 +16,8 @@ const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', '
 const AdminDashboard = () => {
   const [analytics, setAnalytics] = useState(null);
   const [loading, setLoading] = useState(true);
-  const [fixingImages, setFixingImages] = useState(false);
 
-  const handleFixImageURLs = async () => {
-    setFixingImages(true);
-    const toastId = toast.loading('Fetching products from Firestore...');
-    try {
-      const products = await getProducts();
-      let updated = 0;
-      let skipped = 0;
-      for (const product of products) {
-        const correctImage = IMAGE_MAP[product.name];
-        if (correctImage && product.image !== correctImage) {
-          await updateProduct(product.id, { image: correctImage });
-          updated++;
-        } else {
-          skipped++;
-        }
-      }
-      toast.success(
-        `✅ Done! Updated ${updated} product image URLs. (${skipped} already correct)`,
-        { id: toastId, duration: 6000 }
-      );
-    } catch (err) {
-      console.error(err);
-      toast.error('Failed to update image URLs. Check Firebase rules.', { id: toastId, duration: 6000 });
-    }
-    setFixingImages(false);
-  };
+
 
   useEffect(() => {
     const fetch = async () => {
@@ -135,23 +88,11 @@ const AdminDashboard = () => {
   return (
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div>
-          <h1 className="font-outfit font-extrabold text-2xl md:text-3xl">Dashboard 📊</h1>
-          <p className="text-dark-400 text-sm mt-1">Welcome to your admin dashboard</p>
+        <div className="font-sans">
+          <h1 className="font-sans font-black text-4xl md:text-5xl text-black dark:text-white">Dashboard 📊</h1>
+          <p className="text-black dark:text-white text-lg md:text-xl font-bold mt-1.5 uppercase tracking-wide">Welcome to your admin dashboard</p>
         </div>
-        {/* Fix Image URLs utility */}
-        <motion.button
-          whileTap={{ scale: 0.95 }}
-          onClick={handleFixImageURLs}
-          disabled={fixingImages}
-          className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-purple-500 to-indigo-500
-            text-white text-sm font-bold shadow-lg shadow-purple-500/20
-            hover:from-purple-600 hover:to-indigo-600
-            disabled:opacity-60 disabled:cursor-not-allowed transition-all duration-200"
-        >
-          <HiOutlinePhotograph size={18} />
-          {fixingImages ? 'Updating Images...' : 'Fix Product Image URLs'}
-        </motion.button>
+
       </div>
 
       {/* Stats Cards */}
@@ -159,11 +100,11 @@ const AdminDashboard = () => {
         {stats.map((s, i) => (
           <motion.div key={i} initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.05 }}
             className={`bg-white dark:bg-dark-800 rounded-2xl p-6 shadow-lg ${s.glow} border border-dark-100 dark:border-dark-700`}>
-            <div className={`w-12 h-12 rounded-xl bg-gradient-to-br ${s.color} flex items-center justify-center text-white mb-4`}>
-              <s.icon size={24} />
+            <div className={`w-14 h-14 rounded-2xl bg-gradient-to-br ${s.color} flex items-center justify-center text-white mb-5 shadow-inner`}>
+              <s.icon size={28} />
             </div>
-            <p className="text-sm text-dark-400">{s.label}</p>
-            <p className="font-outfit font-extrabold text-2xl mt-1">{s.value}</p>
+            <p className="text-base text-black dark:text-white font-black mb-1 font-sans uppercase tracking-tight">{s.label}</p>
+            <p className="font-sans font-black text-4xl text-black dark:text-white">{s.value}</p>
           </motion.div>
         ))}
       </div>
@@ -173,12 +114,12 @@ const AdminDashboard = () => {
         
         {/* Revenue Chart */}
         <div className="bg-white dark:bg-dark-800 rounded-2xl p-6 shadow-sm border border-dark-100 dark:border-dark-700">
-          <h3 className="font-outfit font-bold text-lg mb-4">Monthly Sales</h3>
+          <h3 className="font-outfit font-black text-xl text-black dark:text-white mb-4 uppercase tracking-tight">Monthly Sales</h3>
           <ResponsiveContainer width="100%" height={280}>
             <BarChart data={barData}>
               <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" vertical={false} />
-              <XAxis dataKey="name" fontSize={12} axisLine={false} tickLine={false} />
-              <YAxis fontSize={12} axisLine={false} tickLine={false} tickFormatter={(value) => `₹${value}`} />
+              <XAxis dataKey="name" fontSize={14} tick={{ fill: '#000', fontWeight: '900' }} axisLine={false} tickLine={false} />
+              <YAxis fontSize={14} tick={{ fill: '#000', fontWeight: '900' }} axisLine={false} tickLine={false} tickFormatter={(value) => `₹${value}`} />
               <Tooltip formatter={(v) => formatCurrency(v)} cursor={{ fill: 'rgba(0,0,0,0.05)' }} />
               <Bar dataKey="revenue" fill="#3B82F6" radius={[4, 4, 0, 0]} />
             </BarChart>
@@ -187,12 +128,12 @@ const AdminDashboard = () => {
 
         {/* Order Status Pie */}
         <div className="bg-white dark:bg-dark-800 rounded-2xl p-6 shadow-sm border border-dark-100 dark:border-dark-700">
-          <h3 className="font-outfit font-bold text-lg mb-4">Orders Overview</h3>
+          <h3 className="font-outfit font-black text-xl text-black dark:text-white mb-4 uppercase tracking-tight">Orders Overview</h3>
           {pieData.length > 0 ? (
             <ResponsiveContainer width="100%" height={280}>
               <PieChart>
-                <Pie data={pieData} cx="50%" cy="50%" innerRadius={60} outerRadius={100} dataKey="value" label={({ name, value }) => `${name} (${value})`} fontSize={11}>
-                  {pieData.map((_, i) => <Cell key={i} fill={COLORS[i % COLORS.length]} />)}
+                <Pie data={pieData} cx="50%" cy="50%" innerRadius={60} outerRadius={100} dataKey="value" label={({ name, value }) => `${name} (${value})`} fontSize={14} labelLine={{ stroke: '#000', strokeWidth: 2 }}>
+                  {pieData.map((_, i) => <Cell key={i} fill={COLORS[i % COLORS.length]} style={{ outline: 'none' }} />)}
                 </Pie>
                 <Tooltip />
               </PieChart>
@@ -202,13 +143,13 @@ const AdminDashboard = () => {
 
         {/* Top Selling Products */}
         <div className="bg-white dark:bg-dark-800 rounded-2xl p-6 shadow-sm border border-dark-100 dark:border-dark-700">
-          <h3 className="font-outfit font-bold text-lg mb-4">Top Selling Products</h3>
+          <h3 className="font-outfit font-black text-xl text-black dark:text-white mb-4 uppercase tracking-tight">Top Selling Products</h3>
           {topProductsData.length > 0 ? (
             <ResponsiveContainer width="100%" height={280}>
               <BarChart data={topProductsData} layout="vertical" margin={{ left: 20 }}>
                 <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" horizontal={false} />
-                <XAxis type="number" fontSize={12} axisLine={false} tickLine={false} />
-                <YAxis dataKey="name" type="category" fontSize={11} axisLine={false} tickLine={false} width={100} />
+                <XAxis type="number" fontSize={14} tick={{ fill: '#000', fontWeight: '900' }} axisLine={false} tickLine={false} />
+                <YAxis dataKey="name" type="category" fontSize={13} tick={{ fill: '#000', fontWeight: '900' }} axisLine={false} tickLine={false} width={120} />
                 <Tooltip cursor={{ fill: 'rgba(0,0,0,0.05)' }} />
                 <Bar dataKey="sales" fill="#A855F7" radius={[0, 4, 4, 0]} barSize={20}>
                   {topProductsData.map((_, index) => (
@@ -222,7 +163,7 @@ const AdminDashboard = () => {
 
         {/* User Growth Trend */}
         <div className="bg-white dark:bg-dark-800 rounded-2xl p-6 shadow-sm border border-dark-100 dark:border-dark-700">
-          <h3 className="font-outfit font-bold text-lg mb-4">User Growth</h3>
+          <h3 className="font-outfit font-black text-xl text-black dark:text-white mb-4 uppercase tracking-tight">User Growth</h3>
           {userGrowthData.some(d => d.users > 0) ? (
             <ResponsiveContainer width="100%" height={280}>
               <AreaChart data={userGrowthData}>
@@ -233,8 +174,8 @@ const AdminDashboard = () => {
                   </linearGradient>
                 </defs>
                 <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" vertical={false} />
-                <XAxis dataKey="name" fontSize={12} axisLine={false} tickLine={false} />
-                <YAxis fontSize={12} axisLine={false} tickLine={false} />
+                <XAxis dataKey="name" fontSize={14} tick={{ fill: '#000', fontWeight: '900' }} axisLine={false} tickLine={false} />
+                <YAxis fontSize={14} tick={{ fill: '#000', fontWeight: '900' }} axisLine={false} tickLine={false} />
                 <Tooltip />
                 <Area type="monotone" dataKey="users" stroke="#4ECDC4" strokeWidth={3} fillOpacity={1} fill="url(#colorUsers)" />
               </AreaChart>

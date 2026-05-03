@@ -1,13 +1,5 @@
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
-import { HiOutlineHeart, HiOutlineLightBulb, HiOutlineGlobe, HiOutlineShieldCheck } from 'react-icons/hi';
-
-const values = [
-  { icon: HiOutlineHeart, title: 'Quality First', desc: 'We source only the highest quality, child-safe toys from trusted manufacturers.' },
-  { icon: HiOutlineLightBulb, title: 'Learning Through Play', desc: 'Our curated selection promotes creativity, learning, and development.' },
-  { icon: HiOutlineGlobe, title: 'Eco-Friendly', desc: 'We prioritize sustainable materials and eco-friendly packaging.' },
-  { icon: HiOutlineShieldCheck, title: 'Safety Certified', desc: 'Every product meets strict international safety standards.' },
-];
 
 const About = () => {
   return (
@@ -23,55 +15,41 @@ const About = () => {
         </div>
       </div>
 
-      {/* Story */}
+      {/* Why Choose Us */}
       <section className="section">
         <div className="container-custom">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-            <motion.div initial={{ opacity: 0, x: -20 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }}>
-              <span className="badge-primary mb-4">Our Story</span>
-              <h2 className="font-outfit font-extrabold text-3xl md:text-4xl mb-4">Where Imagination Takes Flight</h2>
-              <p className="text-dark-600 dark:text-dark-300 leading-relaxed mb-4">
-                LohoToys was born from a simple idea: every child deserves toys that spark joy, creativity, and learning. 
-                Founded by parents who understood the importance of quality playtime, we've grown into one of India's most trusted online toy stores.
-              </p>
-              <p className="text-dark-600 dark:text-dark-300 leading-relaxed">
-                We carefully curate our collection, ensuring each toy meets our high standards for safety, durability, and educational value. 
-                From action figures to educational kits, we have something for every age and interest.
-              </p>
-            </motion.div>
-            <motion.div initial={{ opacity: 0, x: 20 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }}
-              className="relative">
-              <div className="glass-card p-8 text-center">
-                <div className="text-8xl mb-4">🎪</div>
-                <h3 className="font-outfit font-bold text-2xl mb-2">5+ Years of Joy</h3>
-                <p className="text-dark-400">Serving 15,000+ happy families across India</p>
-              </div>
-            </motion.div>
-          </div>
-        </div>
-      </section>
-
-      {/* Values */}
-      <section className="section bg-dark-50 dark:bg-dark-900/50">
-        <div className="container-custom">
-          <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
-            <h2 className="section-title">Our Values 💡</h2>
-            <p className="section-subtitle">What drives us every single day</p>
+          <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="text-center mb-12">
+            <span className="badge-primary mb-4">Why Us?</span>
+            <h2 className="font-outfit font-extrabold text-3xl md:text-4xl">Why Choose LohoToys?</h2>
           </motion.div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {values.map((v, i) => (
-              <motion.div key={i} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}
-                transition={{ delay: i * 0.1 }} className="glass-card p-6 text-center">
-                <div className="w-14 h-14 rounded-2xl gradient-primary flex items-center justify-center text-white mx-auto mb-4">
-                  <v.icon size={28} />
-                </div>
-                <h3 className="font-outfit font-bold text-lg mb-2">{v.title}</h3>
-                <p className="text-sm text-dark-500 dark:text-dark-400">{v.desc}</p>
+          
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {[
+              { icon: '✨', title: 'Cute & Unique Collections', desc: 'Discover adorable and trendy toys, lamps, and gifts loved by kids and families.' },
+              { icon: '🛡️', title: 'Safe & Quality Products', desc: 'We carefully choose products made with quality materials for a safe and enjoyable experience.' },
+              { icon: '💰', title: 'Affordable Prices', desc: 'Enjoy stylish and fun products at budget-friendly prices without compromising quality.' },
+              { icon: '🚚', title: 'Fast & Reliable Delivery', desc: 'We ensure secure packaging and timely delivery for every order.' },
+              { icon: '🤝', title: 'Friendly Customer Support', desc: 'Our support team is always ready to help you with orders, questions, and assistance.' },
+              { icon: '🎁', title: 'Perfect Gift Choices', desc: 'Find the perfect gifts for birthdays, celebrations, and special moments for kids and loved ones.' },
+            ].map((item, i) => (
+              <motion.div 
+                key={i} 
+                initial={{ opacity: 0, y: 20 }} 
+                whileInView={{ opacity: 1, y: 0 }} 
+                viewport={{ once: true }}
+                transition={{ delay: i * 0.1 }}
+                className="glass-card p-8 flex flex-col items-center text-center group hover:border-primary-500/30 transition-all duration-300"
+              >
+                <div className="text-5xl mb-6 group-hover:scale-110 transition-transform duration-300">{item.icon}</div>
+                <h3 className="font-outfit font-bold text-xl mb-3">{item.title}</h3>
+                <p className="text-dark-600 dark:text-dark-300 leading-relaxed text-sm">{item.desc}</p>
               </motion.div>
             ))}
           </div>
         </div>
       </section>
+
+
 
       {/* CTA */}
       <section className="section">

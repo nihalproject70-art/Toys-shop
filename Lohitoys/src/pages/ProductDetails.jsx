@@ -129,7 +129,7 @@ const ProductDetails = () => {
             {/* Features */}
             <div className="grid grid-cols-3 gap-4 p-4 bg-dark-50 dark:bg-dark-800 rounded-2xl">
               {[
-                { icon: HiOutlineTruck, text: 'Free Shipping', sub: 'Orders ₹499+' },
+                { icon: HiOutlineTruck, text: 'Free Shipping', sub: 'On all orders' },
                 { icon: HiOutlineShieldCheck, text: 'Safe & Secure', sub: '100% Safe' },
                 { icon: HiOutlineRefresh, text: 'Easy Returns', sub: '7 Days' },
               ].map((f, i) => (

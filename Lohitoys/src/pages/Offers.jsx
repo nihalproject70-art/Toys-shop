@@ -3,26 +3,32 @@ import { motion } from 'framer-motion';
 import ProductCard from '../components/ProductCard';
 import SkeletonLoader from '../components/SkeletonLoader';
 import EmptyState from '../components/EmptyState';
+import ProductSelectionModal from '../components/ProductSelectionModal';
 import { getProducts } from '../firebase/firestore';
+import { useAuth } from '../context/AuthContext';
+import { HiOutlineAdjustments } from 'react-icons/hi';
 
 const Offers = () => {
   const [offerProducts, setOfferProducts] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [isManageModalOpen, setIsManageModalOpen] = useState(false);
+  const { isAdmin } = useAuth();
+
+  const fetchOffers = async () => {
+    try {
+      const allProducts = await getProducts();
+      // Filter products that have the isOffer flag set by admin
+      const discounted = allProducts.filter(p => p.isOffer);
+      discounted.sort((a, b) => b.discount - a.discount);
+      setOfferProducts(discounted);
+    } catch (err) {
+      console.error(err);
+    } finally {
+      setLoading(false);
+    }
+  };
 
   useEffect(() => {
-    const fetchOffers = async () => {
-      try {
-        const allProducts = await getProducts();
-        // Filter products that have the isOffer flag set by admin and take up to 4
-        const discounted = allProducts.filter(p => p.isOffer);
-        discounted.sort((a, b) => b.discount - a.discount);
-        setOfferProducts(discounted.slice(0, 4));
-      } catch (err) {
-        console.error(err);
-      } finally {
-        setLoading(false);
-      }
-    };
     fetchOffers();
   }, []);
 
@@ -57,6 +63,18 @@ const Offers = () => {
           >
             Grab these exclusive discounts before they're gone. The best toys at the best prices for your little ones.
           </motion.p>
+
+          {isAdmin && (
+            <motion.button
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              onClick={() => setIsManageModalOpen(true)}
+              className="mt-8 flex items-center gap-2 mx-auto px-6 py-3 bg-white text-orange-600 font-bold rounded-2xl shadow-xl hover:bg-orange-50 transition-all active:scale-95"
+            >
+              <HiOutlineAdjustments size={20} />
+              Manage Offer Products
+            </motion.button>
+          )}
         </div>
       </div>
 
@@ -85,6 +103,16 @@ const Offers = () => {
           </motion.div>
         )}
       </div>
+
+      <ProductSelectionModal 
+        isOpen={isManageModalOpen}
+        onClose={() => {
+          setIsManageModalOpen(false);
+          fetchOffers(); // Refresh list after managing
+        }}
+        field="isOffer"
+        title="Select Offer Products"
+      />
     </div>
   );
 };

@@ -4,7 +4,7 @@ import { motion } from 'framer-motion';
 import ProductCard from '../components/ProductCard';
 import SkeletonLoader from '../components/SkeletonLoader';
 import EmptyState from '../components/EmptyState';
-import { getProducts } from '../firebase/firestore';
+import { getProducts, onProductsSnapshot } from '../firebase/firestore';
 import { CATEGORIES, SORT_OPTIONS, PRICE_RANGES } from '../utils/constants';
 import { useDebounce } from '../hooks/useDebounce';
 import { HiOutlineSearch, HiOutlineFilter, HiOutlineX, HiOutlineViewGrid, HiOutlineViewList } from 'react-icons/hi';
@@ -33,14 +33,12 @@ const Shop = () => {
   }, [searchParams]);
 
   useEffect(() => {
-    const fetchProducts = async () => {
-      try {
-        const data = await getProducts();
-        setProducts(data);
-      } catch (err) { console.error(err); }
+    // Use real-time listener for faster loading (hits cache first)
+    const unsubscribe = onProductsSnapshot((data) => {
+      setProducts(data);
       setLoading(false);
-    };
-    fetchProducts();
+    });
+    return () => unsubscribe();
   }, []);
 
   useEffect(() => {
@@ -90,7 +88,7 @@ const Shop = () => {
           <div className="relative flex-1">
             <HiOutlineSearch size={20} className="absolute left-4 top-1/2 -translate-y-1/2 text-dark-400" />
             <input type="text" value={search} onChange={(e) => setSearch(e.target.value)}
-              placeholder="Search toys..." className="input-field !pl-12" />
+              placeholder="Search toys..." className="input-field !pl-12" autoComplete="off" />
           </div>
           <div className="flex gap-2">
             <button onClick={() => setShowFilters(!showFilters)}

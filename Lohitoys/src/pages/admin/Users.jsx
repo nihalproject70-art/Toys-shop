@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
+import { useAuth } from '../../context/AuthContext';
 import { getAllUsers, updateUserProfile } from '../../firebase/firestore';
 import { formatDate, getInitials } from '../../utils/formatters';
 import LoadingSpinner from '../../components/LoadingSpinner';
@@ -11,9 +12,12 @@ import { db } from '../../firebase/config';
 const PROTECTED_ADMIN_EMAIL = 'dharshlohith@gmail.com';
 
 const AdminUsers = () => {
+  const { user } = useAuth();
   const [users, setUsers] = useState([]);
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState('');
+
+  const isSuperAdmin = user?.email === PROTECTED_ADMIN_EMAIL;
 
   const fetchUsers = async () => {
     try { setUsers(await getAllUsers()); } catch (err) { console.error(err); }
@@ -22,6 +26,10 @@ const AdminUsers = () => {
   useEffect(() => { fetchUsers(); }, []);
 
   const toggleAdmin = async (userId, currentRole, userEmail) => {
+    if (!isSuperAdmin) {
+      toast.error('Only the owner can manage admin roles.');
+      return;
+    }
     // ⛔ NEVER allow toggling the protected admin account
     if ((userEmail || '').toLowerCase().trim() === PROTECTED_ADMIN_EMAIL) {
       toast.error('This admin account is permanently protected and cannot be changed.');
@@ -49,7 +57,7 @@ const AdminUsers = () => {
 
       <div className="relative max-w-md">
         <HiOutlineSearch size={18} className="absolute left-4 top-1/2 -translate-y-1/2 text-black" />
-        <input value={search} onChange={e => setSearch(e.target.value)} placeholder="Search users..." className="input-field !pl-11" />
+        <input value={search} onChange={e => setSearch(e.target.value)} placeholder="Search users..." className="input-field !pl-11" autoComplete="off" />
       </div>
 
       <div className="bg-white dark:bg-dark-800 rounded-2xl shadow-sm border border-dark-100 dark:border-dark-700 overflow-x-auto">
@@ -59,7 +67,7 @@ const AdminUsers = () => {
             <th className="text-left p-4 font-outfit font-bold text-black hidden sm:table-cell">Email</th>
             <th className="text-left p-4 font-outfit font-bold text-black">Role</th>
             <th className="text-left p-4 font-outfit font-bold text-black hidden md:table-cell">Joined</th>
-            <th className="text-right p-4 font-outfit font-bold text-black">Action</th>
+            {isSuperAdmin && <th className="text-right p-4 font-outfit font-bold text-black">Action</th>}
           </tr></thead>
           <tbody>
             {filtered.map(u => (
@@ -79,19 +87,20 @@ const AdminUsers = () => {
                   </span>
                 </td>
                 <td className="p-4 hidden md:table-cell text-black font-bold">{formatDate(u.createdAt)}</td>
-                <td className="p-4 text-right">
-                  {(u.email || '').toLowerCase().trim() === PROTECTED_ADMIN_EMAIL ? (
-                    // Protected admin — show lock icon, no toggle allowed
-                    <span className="inline-flex items-center gap-1 text-xs text-purple-500 font-bold px-3 py-1.5">
-                      <HiOutlineLockClosed size={13} /> Protected
-                    </span>
-                  ) : (
-                    <button onClick={() => toggleAdmin(u.id, u.role, u.email)}
-                      className={`text-xs font-bold px-3 py-1.5 rounded-lg transition-colors ${u.role === 'admin' ? 'text-red-500 hover:bg-red-50 dark:hover:bg-red-900/20' : 'text-purple-500 hover:bg-purple-50 dark:hover:bg-purple-900/20'}`}>
-                      {u.role === 'admin' ? 'Remove Admin' : 'Make Admin'}
-                    </button>
-                  )}
-                </td>
+                {isSuperAdmin && (
+                  <td className="p-4 text-right">
+                    {(u.email || '').toLowerCase().trim() === PROTECTED_ADMIN_EMAIL ? (
+                      <span className="inline-flex items-center gap-1 text-xs text-purple-500 font-bold px-3 py-1.5">
+                        <HiOutlineLockClosed size={13} /> Protected
+                      </span>
+                    ) : (
+                      <button onClick={() => toggleAdmin(u.id, u.role, u.email)}
+                        className={`text-xs font-bold px-3 py-1.5 rounded-lg transition-colors ${u.role === 'admin' ? 'text-red-500 hover:bg-red-50 dark:hover:bg-red-900/20' : 'text-purple-500 hover:bg-purple-50 dark:hover:bg-purple-900/20'}`}>
+                        {u.role === 'admin' ? 'Remove Admin' : 'Make Admin'}
+                      </button>
+                    )}
+                  </td>
+                )}
               </tr>
             ))}
           </tbody>
