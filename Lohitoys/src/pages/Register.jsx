@@ -1,32 +1,15 @@
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { signUp, signInWithGoogle, handleRedirectResult } from '../firebase/auth';
+import { signUp } from '../firebase/auth';
 import { createUserProfile } from '../firebase/firestore';
 import toast from 'react-hot-toast';
 import { HiOutlineMail, HiOutlineLockClosed, HiOutlineEye, HiOutlineEyeOff, HiOutlineUser } from 'react-icons/hi';
-import { FcGoogle } from 'react-icons/fc';
 
 const Register = () => {
   const [form, setForm] = useState({ name: '', email: '', password: '', confirmPassword: '' });
   const [showPw, setShowPw] = useState(false);
   const [loading, setLoading] = useState(false);
   const navigate = useNavigate();
-
-  useEffect(() => {
-    const checkRedirect = async () => {
-      try {
-        const user = await handleRedirectResult();
-        if (user) {
-          toast.success('Welcome! 🎉');
-          navigate('/');
-        }
-      } catch (err) {
-        console.error("Redirect registration error:", err);
-        toast.error('Google sign-in failed');
-      }
-    };
-    checkRedirect();
-  }, [navigate]);
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -48,14 +31,6 @@ const Register = () => {
       toast.error(err.message?.includes('email-already') ? 'Email already in use' : 'Registration failed');
     }
     setLoading(false);
-  };
-
-  const handleGoogle = async () => {
-    try {
-      await signInWithGoogle();
-      toast.success('Welcome! 🎉');
-      navigate('/');
-    } catch (err) { toast.error('Google sign-in failed'); }
   };
 
   return (
@@ -101,17 +76,6 @@ const Register = () => {
           {loading ? 'Creating Account...' : 'Create Account'}
         </button>
       </form>
-
-      <div className="my-6 flex items-center gap-3">
-        <hr className="flex-1 border-dark-200 dark:border-dark-700" />
-        <span className="text-xs text-black dark:text-white">OR</span>
-        <hr className="flex-1 border-dark-200 dark:border-dark-700" />
-      </div>
-
-      <button onClick={handleGoogle}
-        className="w-full flex items-center justify-center gap-3 px-6 py-3 rounded-xl border border-dark-200 dark:border-dark-600 hover:bg-dark-50 dark:hover:bg-dark-700 font-medium text-sm text-black dark:text-white transition-colors">
-        <FcGoogle size={20} /> Continue with Google
-      </button>
 
       <p className="text-center text-sm text-black dark:text-white mt-6">
         Already have an account? <Link to="/login" className="text-primary-500 font-semibold hover:text-primary-600">Sign In</Link>
