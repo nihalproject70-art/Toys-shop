@@ -505,6 +505,20 @@ const Checkout = () => {
                             <p className="inline-block px-2 py-0.5 bg-yellow-100 dark:bg-yellow-900/20 text-[12px] text-black mt-2 font-bold rounded">
                               Works with Google Pay, PhonePe, Paytm
                             </p>
+                            
+                            {/* Mobile Deep Link Button */}
+                            <div className="mt-6 md:hidden">
+                              <a 
+                                href={`upi://pay?pa=Q0996444462@ybl&pn=LOHI%20TOYS&am=${total}&cu=INR&tn=Order%20${orderId}`}
+                                className="inline-flex items-center gap-2 bg-[#5f259f] text-white px-8 py-4 rounded-2xl font-black text-lg shadow-xl shadow-purple-500/30 animate-pulse"
+                              >
+                                <HiOutlineDeviceMobile size={24} />
+                                PAY VIA UPI APP
+                              </a>
+                              <p className="text-[10px] text-dark-400 mt-2 font-bold uppercase tracking-widest">
+                                Tap to open GPay, PhonePe, or Paytm
+                              </p>
+                            </div>
                           </div>
                         </div>
                       </div>

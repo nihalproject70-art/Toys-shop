@@ -1,6 +1,6 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { signUp, signInWithGoogle } from '../firebase/auth';
+import { signUp, signInWithGoogle, handleRedirectResult } from '../firebase/auth';
 import { createUserProfile } from '../firebase/firestore';
 import toast from 'react-hot-toast';
 import { HiOutlineMail, HiOutlineLockClosed, HiOutlineEye, HiOutlineEyeOff, HiOutlineUser } from 'react-icons/hi';
@@ -11,6 +11,22 @@ const Register = () => {
   const [showPw, setShowPw] = useState(false);
   const [loading, setLoading] = useState(false);
   const navigate = useNavigate();
+
+  useEffect(() => {
+    const checkRedirect = async () => {
+      try {
+        const user = await handleRedirectResult();
+        if (user) {
+          toast.success('Welcome! 🎉');
+          navigate('/');
+        }
+      } catch (err) {
+        console.error("Redirect registration error:", err);
+        toast.error('Google sign-in failed');
+      }
+    };
+    checkRedirect();
+  }, [navigate]);
 
   const handleChange = (e) => {
     const { name, value } = e.target;

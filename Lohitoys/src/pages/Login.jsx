@@ -1,7 +1,7 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { signIn, signInWithGoogle } from '../firebase/auth';
+import { signIn, signInWithGoogle, handleRedirectResult } from '../firebase/auth';
 import { getUserProfile } from '../firebase/firestore';
 import toast from 'react-hot-toast';
 import { HiOutlineMail, HiOutlineLockClosed, HiOutlineEye, HiOutlineEyeOff, HiOutlineArrowRight } from 'react-icons/hi';
@@ -29,6 +29,22 @@ const Login = () => {
   const [showPw, setShowPw] = useState(false);
   const [loading, setLoading] = useState(false);
   const navigate = useNavigate();
+
+  useEffect(() => {
+    const checkRedirect = async () => {
+      try {
+        const user = await handleRedirectResult();
+        if (user) {
+          toast.success('Welcome back! 🎉');
+          await redirectAfterLogin(user, navigate);
+        }
+      } catch (err) {
+        console.error("Redirect login error:", err);
+        toast.error('Google sign-in failed');
+      }
+    };
+    checkRedirect();
+  }, [navigate]);
 
   const handleSubmit = async (e) => {
     e.preventDefault();

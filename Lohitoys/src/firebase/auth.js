@@ -6,6 +6,8 @@ import {
   updateProfile,
   GoogleAuthProvider,
   signInWithPopup,
+  signInWithRedirect,
+  getRedirectResult,
   sendPasswordResetEmail,
 } from 'firebase/auth';
 import { auth } from './config';
@@ -24,8 +26,25 @@ export const signIn = async (email, password) => {
 };
 
 export const signInWithGoogle = async () => {
-  const result = await signInWithPopup(auth, googleProvider);
-  return result.user;
+  // Check if we are on mobile
+  const isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
+  
+  if (isMobile) {
+    return await signInWithRedirect(auth, googleProvider);
+  } else {
+    const result = await signInWithPopup(auth, googleProvider);
+    return result.user;
+  }
+};
+
+export const handleRedirectResult = async () => {
+  try {
+    const result = await getRedirectResult(auth);
+    return result?.user;
+  } catch (error) {
+    console.error("Error getting redirect result:", error);
+    throw error;
+  }
 };
 
 export const signOut = async () => {
