@@ -14,8 +14,8 @@ const SEO = ({
   const currentUrl = baseUrl + location.pathname;
   
   const siteName = 'Lohi Toys';
-  const defaultTitle = 'Lohi Toys - Kids Toys, LED Lamps & Cute Gifts Online Store';
-  const defaultDesc = 'Shop kids toys, silicone LED night lamps, educational toys, and cute gifts online at Lohi Toys. Fast delivery and secure checkout.';
+  const defaultTitle = 'Lohi Toys – Buy Kids Toys Online at Best Price';
+  const defaultDesc = 'Shop the best kids toys online at Lohi Toys. Discover fun, safe, and affordable toys for children of all ages with fast delivery.';
   const defaultKeywords = 'kids toys, LED lamps, silicone night lamps, educational toys, cute gifts, Lohi Toys, toys for children';
 
   const fullTitle = title ? `${title} | ${siteName}` : defaultTitle;
