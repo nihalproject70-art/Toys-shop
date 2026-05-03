@@ -3,6 +3,7 @@ import { useSearchParams } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import ProductCard from '../components/ProductCard';
 import SkeletonLoader from '../components/SkeletonLoader';
+import SEO from '../components/SEO';
 import EmptyState from '../components/EmptyState';
 import { getProducts, onProductsSnapshot } from '../firebase/firestore';
 import { CATEGORIES, SORT_OPTIONS, PRICE_RANGES } from '../utils/constants';
@@ -67,6 +68,13 @@ const Shop = () => {
 
   return (
     <div className="page-enter gradient-mesh min-h-screen">
+      <SEO 
+        title={category === 'all' ? 'Shop All Toys' : `${CATEGORIES.find(c => c.id === category)?.name || 'Toys'} for Kids`} 
+        description={category === 'all' 
+          ? 'Browse our extensive collection of premium toys, games, and educational products.' 
+          : `Shop the best ${CATEGORIES.find(c => c.id === category)?.name.toLowerCase()} for kids online at Lohi Toys.`}
+        keywords={category === 'all' ? 'all toys, shop toys' : `${category}, kids ${category}, buy ${category}`}
+      />
       {/* Header */}
       <div className="bg-gradient-to-r from-secondary-400 via-secondary-500 to-secondary-600 py-12">
         <div className="container-custom text-center">

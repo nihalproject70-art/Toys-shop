@@ -98,7 +98,7 @@ const Navbar = () => {
                 🧸
               </motion.span>
               <span className="font-outfit font-bold text-xl lg:text-2xl text-gradient">
-                LohoToys
+                Lohi Toys
               </span>
             </Link>
 

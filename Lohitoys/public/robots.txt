@@ -1,0 +1,14 @@
+User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /dashboard/
+Disallow: /checkout/
+Disallow: /orders/
+Disallow: /login
+Disallow: /register
+
+# Host
+Host: https://toyshop-dfa49.web.app
+
+# Sitemaps
+Sitemap: https://toyshop-dfa49.web.app/sitemap.xml

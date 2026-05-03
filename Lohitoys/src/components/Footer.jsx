@@ -21,7 +21,7 @@ const Footer = () => {
           <div>
             <Link to="/" className="flex items-center gap-2.5 mb-5">
               <span className="text-3xl">🧸</span>
-              <span className="font-outfit font-extrabold text-2xl text-white">LohoToys</span>
+              <span className="font-outfit font-extrabold text-2xl text-white">Lohi Toys</span>
             </Link>
             <p className="text-dark-400 text-sm leading-relaxed mb-6">
               Your one-stop destination for premium toys, games, and educational products. Making playtime magical since 2020.
@@ -124,7 +124,7 @@ const Footer = () => {
       <div className="border-t border-dark-800/60">
         <div className="container-custom py-6 text-center">
           <p className="text-sm text-dark-400">
-            © {currentYear} LohoToys. Crafted with ❤️ for happy kids everywhere.
+            © {currentYear} Lohi Toys. Crafted with ❤️ for happy kids everywhere.
           </p>
         </div>
       </div>

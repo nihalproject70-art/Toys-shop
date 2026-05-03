@@ -17,6 +17,8 @@ import {
 } from 'firebase/firestore';
 import { db } from './config';
 
+export { serverTimestamp };
+
 export const getProducts = async (filters = {}) => {
   const productsRef = collection(db, 'products');
   let constraints = [];

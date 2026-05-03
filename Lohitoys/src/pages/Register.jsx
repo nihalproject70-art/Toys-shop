@@ -47,10 +47,10 @@ const Register = () => {
       <div className="text-center mb-6">
         <Link to="/" className="inline-flex items-center gap-2 mb-4">
           <span className="text-3xl">🧸</span>
-          <span className="font-outfit font-bold text-2xl text-gradient">LohoToys</span>
+          <span className="font-outfit font-bold text-2xl text-gradient">Lohi Toys</span>
         </Link>
         <h2 className="font-outfit font-bold text-2xl text-dark-800 dark:text-white">Create Account</h2>
-        <p className="text-black dark:text-white text-sm mt-1">Join LohoToys today</p>
+        <p className="text-black dark:text-white text-sm mt-1">Join Lohi Toys today</p>
       </div>
 
       <form onSubmit={handleSubmit} className="space-y-4" autoComplete="off">

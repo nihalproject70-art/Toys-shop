@@ -2,6 +2,8 @@ import { createContext, useContext, useState, useEffect } from 'react';
 import { useAuth } from './AuthContext';
 import toast from 'react-hot-toast';
 
+import { getUserCart, updateUserCart } from '../firebase/firestore';
+
 const CartContext = createContext(null);
 
 export const useCart = () => {
@@ -14,17 +16,52 @@ export const useCart = () => {
 
 export const CartProvider = ({ children }) => {
   const { user } = useAuth();
-  const [cartItems, setCartItems] = useState(() => {
-    // Initial state from localStorage to prevent flash of empty cart
-    const localCart = localStorage.getItem('cart');
-    return localCart ? JSON.parse(localCart) : [];
-  });
-  const [loading, setLoading] = useState(false);
+  const [cartItems, setCartItems] = useState([]);
+  const [loading, setLoading] = useState(true);
 
-  // Always sync to localStorage whenever cartItems changes
+  // 1. Initial load (Local + Cloud)
   useEffect(() => {
-    localStorage.setItem('cart', JSON.stringify(cartItems));
-  }, [cartItems]);
+    const loadCart = async () => {
+      setLoading(true);
+      
+      // Get from localStorage first for instant UI
+      const localCart = localStorage.getItem('cart');
+      const initialItems = localCart ? JSON.parse(localCart) : [];
+      setCartItems(initialItems);
+
+      // If user is logged in, fetch from cloud and merge
+      if (user) {
+        try {
+          const cloudItems = await getUserCart(user.uid);
+          if (cloudItems && cloudItems.length > 0) {
+            // Very simple merge: Cloud takes precedence if different, 
+            // or you could implement more complex merge logic.
+            setCartItems(cloudItems);
+          }
+        } catch (error) {
+          console.error("Error syncing cart from cloud:", error);
+        }
+      }
+      setLoading(false);
+    };
+
+    loadCart();
+  }, [user]);
+
+  // 2. Sync to LocalStorage and Cloud whenever cartItems changes
+  useEffect(() => {
+    if (!loading) {
+      localStorage.setItem('cart', JSON.stringify(cartItems));
+      
+      if (user) {
+        // Debounce cloud sync to avoid excessive writes
+        const timer = setTimeout(() => {
+          updateUserCart(user.uid, cartItems);
+        }, 1000);
+        return () => clearTimeout(timer);
+      }
+    }
+  }, [cartItems, user, loading]);
 
   const updateCart = (newItems) => {
     setCartItems(newItems);

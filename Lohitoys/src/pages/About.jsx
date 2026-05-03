@@ -7,7 +7,7 @@ const About = () => {
       <div className="bg-gradient-to-r from-secondary-400 via-secondary-500 to-purple-500 py-20">
         <div className="container-custom text-center">
           <motion.h1 initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}
-            className="font-outfit font-extrabold text-4xl md:text-5xl text-white mb-4">About LohoToys 🧸</motion.h1>
+            className="font-outfit font-extrabold text-4xl md:text-5xl text-white mb-4">About Lohi Toys 🧸</motion.h1>
           <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.2 }}
             className="text-white/80 text-lg max-w-2xl mx-auto">
             Making playtime magical since 2020. We believe every child deserves access to quality, safe, and inspiring toys.
@@ -20,7 +20,7 @@ const About = () => {
         <div className="container-custom">
           <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="text-center mb-12">
             <span className="badge-primary mb-4">Why Us?</span>
-            <h2 className="font-outfit font-extrabold text-3xl md:text-4xl">Why Choose LohoToys?</h2>
+            <h2 className="font-outfit font-extrabold text-3xl md:text-4xl">Why Choose Lohi Toys?</h2>
           </motion.div>
           
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">

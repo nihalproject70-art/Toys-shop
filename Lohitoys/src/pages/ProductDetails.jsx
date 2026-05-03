@@ -7,6 +7,7 @@ import { useWishlist } from '../context/WishlistContext';
 import ProductCard from '../components/ProductCard';
 import QuantitySelector from '../components/QuantitySelector';
 import LoadingSpinner from '../components/LoadingSpinner';
+import SEO from '../components/SEO';
 import { formatCurrency, calculateDiscount } from '../utils/formatters';
 import { DEFAULT_PRODUCT_IMAGE } from '../utils/constants';
 import { HiOutlineShoppingCart, HiOutlineHeart, HiHeart, HiOutlineStar, HiOutlineTruck, HiOutlineShieldCheck, HiOutlineRefresh, HiOutlineArrowLeft, HiOutlineLightningBolt } from 'react-icons/hi';
@@ -59,6 +60,13 @@ const ProductDetails = () => {
 
   return (
     <div className="page-enter gradient-mesh min-h-screen py-8">
+      <SEO 
+        title={product.name} 
+        description={product.description || `Buy ${product.name} at Lohi Toys. Premium quality toys for kids.`}
+        keywords={`${product.name}, ${product.category}, buy ${product.name} online, kids toys`}
+        image={product.image}
+        type="product"
+      />
       <div className="container-custom">
         <Link to="/shop" className="inline-flex items-center gap-2 text-dark-500 hover:text-primary-500 mb-6 text-sm font-medium transition-colors">
           <HiOutlineArrowLeft size={16} /> Back to Shop

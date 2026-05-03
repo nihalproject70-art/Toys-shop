@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useCart } from '../context/CartContext';
 import { useAuth } from '../context/AuthContext';
-import { createOrder } from '../firebase/firestore';
+import { createOrder, serverTimestamp } from '../firebase/firestore';
 import { formatCurrency, generateOrderId } from '../utils/formatters';
 import toast from 'react-hot-toast';
 import { 
@@ -200,7 +200,7 @@ const Checkout = () => {
         shippingCost: shipping, 
         total,
         status: 'Pending Payment Verification',
-        createdAt: new Date()
+        createdAt: serverTimestamp()
       });
       
       clearCart();

@@ -65,7 +65,7 @@ const Login = () => {
           <Link to="/" className="inline-flex items-center gap-2 mb-5">
             <motion.span animate={{ rotate: [0, 10, -10, 0] }} transition={{ duration: 3, repeat: Infinity, repeatDelay: 2 }}
               className="text-4xl">🧸</motion.span>
-            <span className="font-outfit font-extrabold text-2xl text-gradient">LohoToys</span>
+            <span className="font-outfit font-extrabold text-2xl text-gradient">Lohi Toys</span>
           </Link>
           <h2 className="font-outfit font-extrabold text-2xl text-dark-800 dark:text-white">Welcome Back!</h2>
           <p className="text-black dark:text-white text-sm mt-1.5">Sign in to continue your shopping journey</p>

@@ -4,6 +4,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { useAuth } from '../context/AuthContext';
 import { useTheme } from '../context/ThemeContext';
 import { signOut } from '../firebase/auth';
+import SEO from '../components/SEO';
 import {
   HiOutlineHome,
   HiOutlineCube,
@@ -40,6 +41,7 @@ const AdminLayout = () => {
 
   return (
     <div className="min-h-screen bg-dark-50 dark:bg-dark-950 flex">
+      <SEO title="Admin Dashboard" noindex={true} />
       {/* Sidebar Overlay (Mobile) */}
       <AnimatePresence>
         {sidebarOpen && (
@@ -65,7 +67,7 @@ const AdminLayout = () => {
         <div className="h-16 flex items-center justify-between px-6 border-b border-dark-100 dark:border-dark-800">
           <NavLink to="/admin/dashboard" className="flex items-center gap-2">
             <span className="text-2xl">🧸</span>
-            <span className="font-outfit font-bold text-xl text-gradient">LohoToys</span>
+            <span className="font-outfit font-bold text-xl text-gradient">Lohi Toys</span>
           </NavLink>
           <button
             onClick={() => setSidebarOpen(false)}

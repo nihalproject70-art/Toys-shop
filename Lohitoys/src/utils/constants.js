@@ -72,7 +72,7 @@ export const TESTIMONIALS = [
     name: 'Priya Sharma',
     avatar: '👩',
     rating: 5,
-    text: 'LohoToys has the best selection of toys! My kids love everything we\'ve ordered. Fast delivery too!',
+    text: 'Lohi Toys has the best selection of toys! My kids love everything we\'ve ordered. Fast delivery too!',
   },
   {
     id: 2,

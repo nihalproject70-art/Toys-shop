@@ -48,8 +48,10 @@ service cloud.firestore {
     match /orders/{orderId} {
       // Users can see their own orders, Admins can see all
       allow read: if isSignedIn() && (request.auth.uid == resource.data.userId || isAdmin());
-      // Users can place orders
-      allow create: if isSignedIn();
+      // Users can place orders for themselves only
+      allow create: if isSignedIn() && 
+        request.resource.data.userId == request.auth.uid &&
+        request.resource.data.total >= 0;
       // Admins can update order status
       allow update: if isAdmin();
       // Only super admin can delete orders

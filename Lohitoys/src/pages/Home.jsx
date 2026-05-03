@@ -6,6 +6,7 @@ import ProductCard from '../components/ProductCard';
 import CategoryCard from '../components/CategoryCard';
 import SkeletonLoader from '../components/SkeletonLoader';
 import ProductSelectionModal from '../components/ProductSelectionModal';
+import SEO from '../components/SEO';
 import { getFeaturedProducts, onFeaturedProductsSnapshot } from '../firebase/firestore';
 import { useAuth } from '../context/AuthContext';
 import { CATEGORIES, STATS, TESTIMONIALS } from '../utils/constants';
@@ -50,6 +51,10 @@ const Home = () => {
 
   return (
     <div className="page-enter">
+      <SEO 
+        title="Home" 
+        description="Welcome to Lohi Toys - Premium Toy Store for Kids. Discover amazing toys, games, and educational products for children of all ages." 
+      />
       <HeroBanner />
 
       {/* ======== TRUST BAR ======== */}
