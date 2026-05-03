@@ -34,9 +34,20 @@ export const CartProvider = ({ children }) => {
         try {
           const cloudItems = await getUserCart(user.uid);
           if (cloudItems && cloudItems.length > 0) {
-            // Very simple merge: Cloud takes precedence if different, 
-            // or you could implement more complex merge logic.
-            setCartItems(cloudItems);
+            // Merge logic: local items + cloud items (cloud items take precedence if IDs match)
+            setCartItems(prev => {
+              const combined = [...prev];
+              cloudItems.forEach(cloudItem => {
+                const existingIdx = combined.findIndex(item => item.id === cloudItem.id);
+                if (existingIdx > -1) {
+                  // If both have it, take the cloud one (standard sync behavior)
+                  combined[existingIdx] = cloudItem;
+                } else {
+                  combined.push(cloudItem);
+                }
+              });
+              return combined;
+            });
           }
         } catch (error) {
           console.error("Error syncing cart from cloud:", error);

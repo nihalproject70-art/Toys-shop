@@ -65,7 +65,10 @@ export const AuthProvider = ({ children }) => {
     if (user) {
       const profile = await getUserProfile(user.uid);
       setUserProfile(profile);
-      if (profile) setIsAdmin(profile.role === 'admin');
+      if (profile) {
+        const isOwner = user.email === 'dharshlohith@gmail.com';
+        setIsAdmin(profile.role === 'admin' || isOwner);
+      }
     }
   };
 
