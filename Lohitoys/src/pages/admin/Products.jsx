@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { getProducts, addProduct, updateProduct, deleteProduct } from '../../firebase/firestore';
+import { getProducts, addProduct, updateProduct, deleteProduct, onProductsSnapshot } from '../../firebase/firestore';
 import { formatCurrency } from '../../utils/formatters';
 import { CATEGORIES, DEFAULT_PRODUCT_IMAGE } from '../../utils/constants';
 import LoadingSpinner from '../../components/LoadingSpinner';
