@@ -10,7 +10,7 @@ const SEO = ({
   noindex = false 
 }) => {
   const location = useLocation();
-  const baseUrl = 'https://lohitoys-one.vercel.app'; // Updated to production domain
+  const baseUrl = 'https://lohitoys-one.vercel.app'; // Fixed for Vercel
   const currentUrl = baseUrl + location.pathname;
   
   const siteName = 'Lohi Toys';
