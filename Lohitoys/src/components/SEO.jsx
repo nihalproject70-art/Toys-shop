@@ -21,6 +21,9 @@ const SEO = ({
   const fullTitle = title ? `${title} | ${siteName}` : defaultTitle;
   const fullDesc = description || defaultDesc;
   const fullKeywords = keywords ? `${keywords}, ${defaultKeywords}` : defaultKeywords;
+  
+  const ogTitle = title ? fullTitle : 'Lohi Toys – Buy Kids Toys Online';
+  const ogDesc = description ? fullDesc : 'Lohi Toys is your premium toy store for kids. Explore fun, safe, and educational toys for all ages.';
   const ogImage = image || `${baseUrl}/og-image.png`;
 
   useEffect(() => {
@@ -51,8 +54,8 @@ const SEO = ({
 
     // 4. Update OpenGraph (Facebook/WhatsApp)
     updateMeta('og:site_name', siteName, true);
-    updateMeta('og:title', fullTitle, true);
-    updateMeta('og:description', fullDesc, true);
+    updateMeta('og:title', ogTitle, true);
+    updateMeta('og:description', ogDesc, true);
     updateMeta('og:url', currentUrl, true);
     updateMeta('og:type', type, true);
     updateMeta('og:image', ogImage, true);
