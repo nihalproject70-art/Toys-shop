@@ -1,43 +1,43 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://toyshop-dfa49.web.app/</loc>
+    <loc>https://lohitoys-one.vercel.app/</loc>
     <lastmod>2026-05-03</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://toyshop-dfa49.web.app/shop</loc>
+    <loc>https://lohitoys-one.vercel.app/shop</loc>
     <lastmod>2026-05-03</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://toyshop-dfa49.web.app/about</loc>
+    <loc>https://lohitoys-one.vercel.app/about</loc>
     <lastmod>2026-05-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://toyshop-dfa49.web.app/contact</loc>
+    <loc>https://lohitoys-one.vercel.app/contact</loc>
     <lastmod>2026-05-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://toyshop-dfa49.web.app/shop?category=night-lamps</loc>
+    <loc>https://lohitoys-one.vercel.app/shop?category=night-lamps</loc>
     <lastmod>2026-05-03</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://toyshop-dfa49.web.app/shop?category=educational</loc>
+    <loc>https://lohitoys-one.vercel.app/shop?category=educational</loc>
     <lastmod>2026-05-03</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://toyshop-dfa49.web.app/shop?category=gifts</loc>
+    <loc>https://lohitoys-one.vercel.app/shop?category=gifts</loc>
     <lastmod>2026-05-03</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>

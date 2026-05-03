@@ -10,7 +10,7 @@ const SEO = ({
   noindex = false 
 }) => {
   const location = useLocation();
-  const baseUrl = 'https://toyshop-dfa49.web.app'; // Replace with your production domain
+  const baseUrl = 'https://lohitoys-one.vercel.app'; // Updated to production domain
   const currentUrl = baseUrl + location.pathname;
   
   const siteName = 'Lohi Toys';
