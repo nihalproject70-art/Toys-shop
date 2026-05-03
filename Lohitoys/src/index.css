@@ -226,9 +226,9 @@
 
   /* =============== INPUTS =============== */
   .input-field {
-    @apply w-full px-4 py-4 rounded-2xl border-2 border-black dark:border-black
-           bg-white/90 dark:bg-dark-800/90 text-black dark:text-black
-           placeholder-black/70 dark:placeholder-black/70
+    @apply w-full px-4 py-4 rounded-2xl border-2 border-black dark:border-white
+           bg-white/90 dark:bg-dark-800/90 text-black dark:text-white
+           placeholder-black/70 dark:placeholder-white/50
            focus:border-primary-500 focus:ring-4 focus:ring-primary-100/50 dark:focus:ring-primary-900/30
            transition-all duration-300 outline-none font-inter text-base font-black;
   }

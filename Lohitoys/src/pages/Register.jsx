@@ -34,7 +34,7 @@ const Register = () => {
   };
 
   return (
-    <div className="glass-card p-8">
+    <div className="glass-card p-6 md:p-8">
       <div className="text-center mb-6">
         <Link to="/" className="inline-flex items-center gap-2 mb-4">
           <span className="text-3xl">🧸</span>

@@ -44,7 +44,7 @@ const Login = () => {
   };
 
   return (
-    <div className="glass-card p-8 md:p-10 relative overflow-hidden">
+    <div className="glass-card p-6 md:p-10 relative overflow-hidden">
       {/* Decorative corner gradient */}
       <div className="absolute -top-16 -right-16 w-40 h-40 rounded-full bg-gradient-to-br from-primary-400/20 to-purple-400/20 blur-2xl" />
       <div className="absolute -bottom-12 -left-12 w-32 h-32 rounded-full bg-gradient-to-br from-secondary-400/20 to-blue-400/20 blur-2xl" />
