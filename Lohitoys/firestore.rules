@@ -51,7 +51,7 @@ service cloud.firestore {
       // Users can place orders for themselves only
       allow create: if isSignedIn() && 
         request.resource.data.userId == request.auth.uid &&
-        request.resource.data.total >= 0;
+        (request.resource.data.totalAmount >= 0 || request.resource.data.total >= 0);
       // Admins can update order status
       allow update: if isAdmin();
       // Only super admin can delete orders

@@ -27,7 +27,7 @@ const UserDashboard = () => {
     setSaving(false);
   };
 
-  const totalSpent = orders.reduce((s, o) => s + (o.total || 0), 0);
+  const totalSpent = orders.reduce((s, o) => s + (o.totalAmount || o.total || 0), 0);
 
   return (
     <div className="page-enter gradient-mesh min-h-screen py-8">
@@ -104,7 +104,7 @@ const UserDashboard = () => {
                     </div>
                     
                     <div className="flex items-center sm:flex-col sm:items-end justify-between gap-2 border-t sm:border-t-0 border-dark-50 dark:border-dark-700 pt-3 sm:pt-0">
-                      <p className="font-sans font-black text-xl text-black dark:text-white">{formatCurrency(order.total)}</p>
+                      <p className="font-sans font-black text-xl text-black dark:text-white">{formatCurrency(order.totalAmount || order.total)}</p>
                       <span className={`text-[10px] uppercase tracking-widest px-3 py-1 rounded-full font-black ${ORDER_STATUSES[order.status]?.color || 'bg-gray-100 text-gray-600'}`}>
                         {ORDER_STATUSES[order.status]?.label || order.status}
                       </span>

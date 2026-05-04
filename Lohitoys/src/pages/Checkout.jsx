@@ -200,6 +200,7 @@ const Checkout = () => {
         subtotal, 
         deliveryCharge, 
         totalAmount,
+        total: totalAmount, // Aliased for security rules compatibility
         userState: form.state,
         status: 'Pending Payment Verification',
         createdAt: serverTimestamp()
