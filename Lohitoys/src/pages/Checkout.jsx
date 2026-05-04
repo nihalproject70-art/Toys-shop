@@ -654,30 +654,30 @@ const Checkout = () => {
 
               <div className="mt-8 pt-6 border-t border-dark-100 dark:border-dark-800">
                 <div className="flex justify-between items-center mb-4 px-1">
-                  <span className="text-xs font-black text-dark-500 uppercase tracking-widest">Subtotal</span>
-                  <span className="text-lg font-black text-dark-800 dark:text-white">{formatCurrency(subtotal)}</span>
+                  <span className="text-xs font-black text-black uppercase tracking-widest">Subtotal</span>
+                  <span className="text-lg font-black text-black">{formatCurrency(subtotal)}</span>
                 </div>
 
                 <div className="flex justify-between items-center mb-4 px-1">
                   <div className="flex flex-col">
-                    <span className="text-xs font-black text-dark-500 uppercase tracking-widest">
+                    <span className="text-xs font-black text-black uppercase tracking-widest">
                       Delivery Charge {form.state?.trim() ? `(${isTamilNadu ? 'Tamil Nadu' : 'Other State'})` : ''}
                     </span>
                     {!form.state?.trim() && (
                       <span className="text-[10px] text-amber-500 font-bold uppercase tracking-tight">Enter state for delivery charge</span>
                     )}
                   </div>
-                  <span className={`text-lg font-black ${deliveryCharge > 0 ? 'text-dark-800 dark:text-white' : 'text-dark-400'}`}>
+                  <span className={`text-lg font-black ${deliveryCharge > 0 ? 'text-black' : 'text-dark-400'}`}>
                     {deliveryCharge > 0 ? formatCurrency(deliveryCharge) : (form.state?.trim() ? formatCurrency(deliveryCharge) : '₹ --')}
                   </span>
                 </div>
                 
                 <div className="flex justify-between items-center pt-5 border-t-2 border-dashed border-dark-100 dark:border-dark-800 px-1">
                   <div className="flex flex-col">
-                    <span className="font-outfit font-black text-xl text-dark-900 dark:text-white uppercase tracking-tight">Total</span>
-                    <span className="text-[10px] text-dark-400 font-bold uppercase tracking-widest">Tax Included</span>
+                    <span className="font-outfit font-black text-xl text-black uppercase tracking-tight">Total</span>
+                    <span className="text-[10px] text-black font-bold uppercase tracking-widest">Tax Included</span>
                   </div>
-                  <p className="text-3xl font-outfit font-black text-primary-500">
+                  <p className="text-3xl font-outfit font-black text-black">
                     {formatCurrency(totalAmount)}
                   </p>
                 </div>
