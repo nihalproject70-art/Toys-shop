@@ -497,9 +497,16 @@ const Checkout = () => {
                         <div className="space-y-3">
                           <div className="flex flex-col items-center">
                             <h3 className="font-outfit font-black text-2xl text-dark-800 dark:text-white uppercase tracking-tight">LOHI TOYS</h3>
-                            <p className="text-sm font-black text-black bg-yellow-200 dark:bg-yellow-900/60 px-5 py-2 rounded-full mt-3 border-2 border-black shadow-lg">
-                              UPI ID: Q0996444462@ybl
-                            </p>
+                            <div className="flex flex-col items-center gap-2 mt-3">
+                              <p className="text-sm font-black text-black bg-yellow-200 dark:bg-yellow-900/60 px-5 py-2 rounded-full border-2 border-black shadow-lg">
+                                UPI ID: Q0996444462@ybl
+                              </p>
+                              <div className="flex flex-col items-center bg-blue-50 dark:bg-blue-900/20 px-6 py-3 rounded-2xl border-2 border-blue-500/30 mt-2 shadow-md">
+                                <p className="text-xs font-bold text-blue-600 dark:text-blue-400 uppercase tracking-widest mb-1">Google Pay</p>
+                                <p className="text-lg font-black text-dark-900 dark:text-white">6382103727</p>
+                                <p className="text-sm font-bold text-dark-500 dark:text-dark-400 mt-1">Lohith C.A.</p>
+                              </div>
+                            </div>
                           </div>
                           <div className="pt-4">
                             <p className="text-3xl font-outfit font-black text-[#5f259f] dark:text-primary-400">
