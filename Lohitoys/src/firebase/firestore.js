@@ -334,7 +334,7 @@ export const getAnalytics = async () => {
     const orders = ordersSnap.docs.map(doc => doc.data());
     // Note: totalRevenue will now only be calculated from the last 100 orders if there are many.
     // For a real app, this should be a field in a 'stats' collection updated by Cloud Functions.
-    const totalRevenue = orders.reduce((sum, order) => sum + (order.total || 0), 0);
+    const totalRevenue = orders.reduce((sum, order) => sum + (order.totalAmount || order.total || 0), 0);
     
     return {
       totalProducts: productsCount.data().count,

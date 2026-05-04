@@ -41,7 +41,7 @@ const Orders = () => {
                     <span className={`badge ${ORDER_STATUSES[order.status]?.color || 'bg-gray-100 text-gray-600'}`}>
                       {ORDER_STATUSES[order.status]?.label || order.status}
                     </span>
-                    <span className="font-outfit font-bold text-lg text-primary-500">{formatCurrency(order.total)}</span>
+                    <span className="font-outfit font-bold text-lg text-primary-500">{formatCurrency(order.totalAmount || order.total)}</span>
                   </div>
                 </div>
                 {order.adminMessage && (
@@ -160,18 +160,18 @@ const Orders = () => {
                         </div>
                       );
                     })}
-                    {(selectedOrder.subtotal !== undefined || selectedOrder.shippingCost !== undefined) && (
+                    {(selectedOrder.subtotal !== undefined || selectedOrder.deliveryCharge !== undefined) && (
                       <div className="pt-4 space-y-2 border-t-2 border-gray-200">
                         <div className="flex justify-between text-sm">
                           <span className="text-gray-500 font-bold uppercase">Subtotal</span>
                           <span className="text-black font-black">
-                            {formatCurrency(selectedOrder.subtotal ?? (selectedOrder.total - (selectedOrder.shippingCost || 0)))}
+                            {formatCurrency(selectedOrder.subtotal ?? ((selectedOrder.totalAmount || selectedOrder.total) - (selectedOrder.deliveryCharge || 0)))}
                           </span>
                         </div>
-                        {selectedOrder.shippingCost > 0 && (
+                        {selectedOrder.deliveryCharge > 0 && (
                           <div className="flex justify-between text-sm">
-                            <span className="text-gray-500 font-bold uppercase">Shipping</span>
-                            <span className="text-black font-black">{formatCurrency(selectedOrder.shippingCost)}</span>
+                            <span className="text-gray-500 font-bold uppercase">Delivery Charge</span>
+                            <span className="text-black font-black">{formatCurrency(selectedOrder.deliveryCharge)}</span>
                           </div>
                         )}
                       </div>
@@ -182,7 +182,7 @@ const Orders = () => {
                         <span className="text-black font-black text-2xl uppercase">Total Amount Paid</span>
                         <span className="text-black font-black text-xs uppercase tracking-widest">Transaction Verified</span>
                       </div>
-                      <span className="text-primary-600 font-black text-4xl">{formatCurrency(selectedOrder.total)}</span>
+                      <span className="text-primary-600 font-black text-4xl">{formatCurrency(selectedOrder.totalAmount || selectedOrder.total)}</span>
                     </div>
                   </div>
                 </div>

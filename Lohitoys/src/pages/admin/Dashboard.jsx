@@ -51,7 +51,7 @@ const AdminDashboard = () => {
     const month = date.toLocaleString('default', { month: 'short' });
     
     if (!monthlyDataMap[month]) monthlyDataMap[month] = { name: month, revenue: 0, orders: 0 };
-    monthlyDataMap[month].revenue += order.total || 0;
+    monthlyDataMap[month].revenue += order.totalAmount || order.total || 0;
     monthlyDataMap[month].orders += 1;
 
     (order.items || []).forEach(item => {

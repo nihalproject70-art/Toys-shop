@@ -64,9 +64,8 @@ const Checkout = () => {
 
   const subtotal = getCartTotal();
   const isTamilNadu = ['tamil nadu', 'tamilnadu', 'tn'].includes(form.state?.toLowerCase().trim());
-  const shippingPerProduct = form.state?.trim() ? (isTamilNadu ? 50 : 150) : 0;
-  const shipping = cartItems.length * shippingPerProduct;
-  const total = subtotal + shipping;
+  const deliveryCharge = form.state?.trim() ? (isTamilNadu ? 50 : 150) : 0;
+  const totalAmount = subtotal + deliveryCharge;
 
   useEffect(() => {
     if (cartItems.length === 0 && !showSuccess) {
@@ -199,8 +198,9 @@ const Checkout = () => {
           notes: form.notes
         },
         subtotal, 
-        shippingCost: shipping, 
-        total,
+        deliveryCharge, 
+        totalAmount,
+        userState: form.state,
         status: 'Pending Payment Verification',
         createdAt: serverTimestamp()
       });
@@ -502,7 +502,7 @@ const Checkout = () => {
                           </div>
                           <div className="pt-4">
                             <p className="text-3xl font-outfit font-black text-[#5f259f] dark:text-primary-400">
-                              {formatCurrency(total)}
+                              {formatCurrency(totalAmount)}
                             </p>
                             <p className="inline-block px-2 py-0.5 bg-yellow-100 dark:bg-yellow-900/20 text-[12px] text-black mt-2 font-bold rounded">
                               Works with Google Pay, PhonePe, Paytm
@@ -511,7 +511,7 @@ const Checkout = () => {
                             {/* Mobile Deep Link Button */}
                             <div className="mt-6 md:hidden">
                               <a 
-                                href={`upi://pay?pa=Q0996444462@ybl&pn=LOHI%20TOYS&am=${total}&cu=INR&tn=Order%20${orderId}`}
+                                href={`upi://pay?pa=Q0996444462@ybl&pn=LOHI%20TOYS&am=${totalAmount}&cu=INR&tn=Order%20${orderId}`}
                                 className="inline-flex items-center gap-2 bg-[#5f259f] text-white px-8 py-4 rounded-2xl font-black text-lg shadow-xl shadow-purple-500/30 animate-pulse"
                               >
                                 <HiOutlineDeviceMobile size={24} />
@@ -645,11 +645,6 @@ const Checkout = () => {
                           <p className="text-sm font-black text-primary-500 whitespace-nowrap">
                             {formatCurrency((item.discount ? item.price - (item.price * item.discount / 100) : item.price) * item.quantity)}
                           </p>
-                          {shippingPerProduct > 0 && (
-                            <p className="text-[10px] font-bold text-dark-400 mt-0.5">
-                              + {formatCurrency(shippingPerProduct)} shipping
-                            </p>
-                          )}
                         </div>
                       </div>
                     </div>
@@ -666,14 +661,14 @@ const Checkout = () => {
                 <div className="flex justify-between items-center mb-4 px-1">
                   <div className="flex flex-col">
                     <span className="text-xs font-black text-dark-500 uppercase tracking-widest">
-                      Shipping {form.state?.trim() ? `(${isTamilNadu ? 'Tamil Nadu' : 'Other State'})` : ''}
+                      Delivery Charge {form.state?.trim() ? `(${isTamilNadu ? 'Tamil Nadu' : 'Other State'})` : ''}
                     </span>
                     {!form.state?.trim() && (
-                      <span className="text-[10px] text-amber-500 font-bold uppercase tracking-tight">Enter state for shipping</span>
+                      <span className="text-[10px] text-amber-500 font-bold uppercase tracking-tight">Enter state for delivery charge</span>
                     )}
                   </div>
-                  <span className={`text-lg font-black ${shipping > 0 ? 'text-dark-800 dark:text-white' : 'text-dark-400'}`}>
-                    {shipping > 0 ? formatCurrency(shipping) : (form.state?.trim() ? formatCurrency(shipping) : '₹ --')}
+                  <span className={`text-lg font-black ${deliveryCharge > 0 ? 'text-dark-800 dark:text-white' : 'text-dark-400'}`}>
+                    {deliveryCharge > 0 ? formatCurrency(deliveryCharge) : (form.state?.trim() ? formatCurrency(deliveryCharge) : '₹ --')}
                   </span>
                 </div>
                 
@@ -683,7 +678,7 @@ const Checkout = () => {
                     <span className="text-[10px] text-dark-400 font-bold uppercase tracking-widest">Tax Included</span>
                   </div>
                   <p className="text-3xl font-outfit font-black text-primary-500">
-                    {formatCurrency(total)}
+                    {formatCurrency(totalAmount)}
                   </p>
                 </div>
               </div>

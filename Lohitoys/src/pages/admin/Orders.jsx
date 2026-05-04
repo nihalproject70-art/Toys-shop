@@ -69,7 +69,7 @@ const AdminOrders = () => {
                 <td className="p-4 font-mono text-xs text-black font-bold">{order.orderId || order.id.slice(0, 8).toUpperCase()}</td>
                 <td className="p-4 hidden sm:table-cell text-black font-bold">{order.userName || order.userEmail}</td>
                 <td className="p-4 hidden md:table-cell text-black font-bold">{formatDate(order.createdAt)}</td>
-                <td className="p-4 font-bold text-black">{formatCurrency(order.total)}</td>
+                <td className="p-4 font-bold text-black">{formatCurrency(order.totalAmount || order.total)}</td>
                 <td className="p-4"><span className={`badge text-xs !text-black font-bold ${ORDER_STATUSES[order.status]?.color || ''}`}>{ORDER_STATUSES[order.status]?.label || order.status}</span></td>
                 <td className="p-4 text-right">
                   <div className="flex items-center justify-end gap-2">
@@ -213,12 +213,29 @@ const AdminOrders = () => {
                       </div>
                     );
                   })}
+                  {(selectedOrder.subtotal !== undefined || selectedOrder.deliveryCharge !== undefined) && (
+                    <div className="pt-4 space-y-2 border-t-2 border-gray-200">
+                      <div className="flex justify-between text-sm">
+                        <span className="text-gray-500 font-bold uppercase">Subtotal</span>
+                        <span className="text-black font-black">
+                          {formatCurrency(selectedOrder.subtotal ?? ((selectedOrder.totalAmount || selectedOrder.total) - (selectedOrder.deliveryCharge || 0)))}
+                        </span>
+                      </div>
+                      {selectedOrder.deliveryCharge > 0 && (
+                        <div className="flex justify-between text-sm">
+                          <span className="text-gray-500 font-bold uppercase">Delivery Charge ({selectedOrder.userState || selectedOrder.shipping?.state || 'Unknown State'})</span>
+                          <span className="text-black font-black">{formatCurrency(selectedOrder.deliveryCharge)}</span>
+                        </div>
+                      )}
+                    </div>
+                  )}
+
                   <div className="pt-6 flex justify-between items-center border-t-4 border-black mt-4">
                     <div className="flex flex-col">
                       <span className="text-black font-black text-2xl uppercase">Total Amount</span>
                       <span className="text-black font-black text-xs uppercase tracking-widest">Paid via UPI</span>
                     </div>
-                    <span className="text-primary-600 font-black text-4xl">{formatCurrency(selectedOrder.total)}</span>
+                    <span className="text-primary-600 font-black text-4xl">{formatCurrency(selectedOrder.totalAmount || selectedOrder.total)}</span>
                   </div>
                 </div>
               </div>
