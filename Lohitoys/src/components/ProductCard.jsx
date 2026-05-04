@@ -121,12 +121,12 @@ const ProductCard = memo(({ product, index = 0 }) => {
       <div className="p-4 sm:p-5">
         <Link to={`/product/${product.id}`} className="block">
           {/* Category */}
-          <span className="text-[11px] font-semibold text-secondary-500 dark:text-secondary-400 uppercase tracking-[1.5px]">
+          <span className="text-[11px] font-black text-black uppercase tracking-[1.5px]">
             {product.category?.replace('-', ' ')}
           </span>
 
           {/* Name */}
-          <h3 className="font-outfit font-bold text-dark-800 dark:text-dark-100 mt-1.5 line-clamp-1
+          <h3 className="font-outfit font-black text-black mt-1.5 line-clamp-1
             group-hover:text-primary-500 transition-colors duration-300 text-[15px]">
             {product.name}
           </h3>
@@ -145,16 +145,16 @@ const ProductCard = memo(({ product, index = 0 }) => {
                 />
               ))}
             </div>
-            <span className="text-[11px] text-dark-400 font-medium">({product.reviews || 0})</span>
+            <span className="text-[11px] text-black font-black">({product.reviews || 0})</span>
           </div>
 
           {/* Price row */}
           <div className="flex items-baseline gap-2 mt-3">
-            <span className="font-outfit font-extrabold text-lg text-dark-800 dark:text-white">
+            <span className="font-outfit font-extrabold text-lg text-black">
               {formatCurrency(discountedPrice)}
             </span>
             {(product.discount > 0 || (product.mrpPrice && product.mrpPrice > product.price)) && (
-              <span className="text-[13px] text-dark-400 line-through font-medium">
+              <span className="text-[13px] text-black line-through font-black opacity-60">
                 {formatCurrency(product.mrpPrice || product.price)}
               </span>
             )}

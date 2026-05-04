@@ -87,7 +87,7 @@ const ProductDetails = () => {
           {/* Info */}
           <motion.div initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} className="flex flex-col">
             <span className="badge-secondary w-fit mb-3">{product.category}</span>
-            <h1 className="font-outfit font-extrabold text-3xl md:text-4xl text-dark-800 dark:text-white mb-3">{product.name}</h1>
+            <h1 className="font-outfit font-black text-3xl md:text-4xl text-black mb-3">{product.name}</h1>
             
             <div className="flex items-center gap-2 mb-4">
               <div className="flex gap-0.5">
@@ -97,12 +97,12 @@ const ProductDetails = () => {
             </div>
 
             <div className="flex items-baseline gap-3 mb-6">
-              <span className="font-outfit font-extrabold text-3xl text-primary-500">{formatCurrency(discounted)}</span>
+              <span className="font-outfit font-black text-3xl text-black">{formatCurrency(discounted)}</span>
               {(product.discount > 0 || (product.mrpPrice && product.mrpPrice > product.price)) && (
-                <span className="text-xl text-dark-400 line-through">{formatCurrency(product.mrpPrice || product.price)}</span>
+                <span className="text-xl text-black line-through font-black opacity-50">{formatCurrency(product.mrpPrice || product.price)}</span>
               )}
               {(product.discount > 0 || (product.mrpPrice && product.mrpPrice > product.price)) && (
-                <span className="badge bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-300">
+                <span className="badge bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-300 font-black">
                   Save {formatCurrency((product.mrpPrice || product.price) - discounted)}
                 </span>
               )}
