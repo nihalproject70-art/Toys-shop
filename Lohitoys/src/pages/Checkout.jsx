@@ -19,7 +19,7 @@ import {
   HiOutlineTrash
 } from 'react-icons/hi';
 
-const qrImage = '/payment-qr.png';
+import qrImage from '../assets/gpay-qr.jpeg';
 
 const Checkout = () => {
   const { cartItems, getCartTotal, clearCart, updateQuantity, removeFromCart } = useCart();
@@ -483,7 +483,7 @@ const Checkout = () => {
                               alt="PhonePe QR" 
                               className="w-64 h-64 mx-auto object-contain"
                               onError={(e) => {
-                                e.target.src = 'https://api.qrserver.com/v1/create-qr-code/?size=256x256&data=upi://pay?pa=Q0996444462@ybl&pn=LOHI%20TOYS&cu=INR';
+                                e.target.src = 'https://api.qrserver.com/v1/create-qr-code/?size=256x256&data=upi://pay?pa=dharshlohith-3@oksbi&pn=LOHI%20TOYS&cu=INR';
                               }}
                             />
                             {/* Corner accents for a more "scanner" look */}
@@ -499,7 +499,7 @@ const Checkout = () => {
                             <h3 className="font-outfit font-black text-2xl text-dark-800 dark:text-white uppercase tracking-tight">LOHI TOYS</h3>
                             <div className="flex flex-col items-center gap-2 mt-3">
                               <p className="text-sm font-black text-black bg-yellow-200 dark:bg-yellow-900/60 px-5 py-2 rounded-full border-2 border-black shadow-lg">
-                                UPI ID: Q0996444462@ybl
+                                UPI ID: dharshlohith-3@oksbi
                               </p>
                               <div className="flex flex-col items-center bg-blue-50 dark:bg-blue-900/20 px-6 py-3 rounded-2xl border-2 border-blue-500/30 mt-2 shadow-md">
                                 <p className="text-xs font-bold text-blue-600 dark:text-blue-400 uppercase tracking-widest mb-1">Google Pay</p>
@@ -519,7 +519,7 @@ const Checkout = () => {
                             {/* Mobile Deep Link Button */}
                             <div className="mt-6 md:hidden">
                               <a 
-                                href={`upi://pay?pa=Q0996444462@ybl&pn=LOHI%20TOYS&am=${totalAmount}&cu=INR&tn=Order%20${orderId}`}
+                                href={`upi://pay?pa=dharshlohith-3@oksbi&pn=LOHI%20TOYS&am=${totalAmount}&cu=INR&tn=Order%20${orderId}`}
                                 className="inline-flex items-center gap-2 bg-[#5f259f] text-white px-8 py-4 rounded-2xl font-black text-lg shadow-xl shadow-purple-500/30 animate-pulse"
                               >
                                 <HiOutlineDeviceMobile size={24} />
