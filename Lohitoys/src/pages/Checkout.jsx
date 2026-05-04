@@ -480,8 +480,8 @@ const Checkout = () => {
                           <div className="relative bg-white p-6 rounded-[2.5rem] shadow-[0_25px_60px_-15px_rgba(0,0,0,0.15)] border border-dark-100/50 mb-8 transform group-hover:scale-[1.02] transition-transform duration-500">
                             <img 
                               src={qrImage} 
-                              alt="PhonePe QR" 
-                              className="w-64 h-64 mx-auto object-contain"
+                              alt="GPay QR" 
+                              className="w-80 h-80 mx-auto object-contain"
                               onError={(e) => {
                                 e.target.src = 'https://api.qrserver.com/v1/create-qr-code/?size=256x256&data=upi://pay?pa=dharshlohith-3@oksbi&pn=LOHI%20TOYS&cu=INR';
                               }}
@@ -496,20 +496,20 @@ const Checkout = () => {
 
                         <div className="space-y-3">
                           <div className="flex flex-col items-center">
-                            <h3 className="font-outfit font-black text-2xl text-dark-800 dark:text-white uppercase tracking-tight">LOHI TOYS</h3>
+                            <h3 className="font-outfit font-black text-3xl text-black dark:text-white uppercase tracking-tight">LOHI TOYS</h3>
                             <div className="flex flex-col items-center gap-2 mt-3">
-                              <p className="text-sm font-black text-black bg-yellow-200 dark:bg-yellow-900/60 px-5 py-2 rounded-full border-2 border-black shadow-lg">
+                              <p className="text-base font-black text-black bg-yellow-200 dark:bg-yellow-900/60 px-6 py-2.5 rounded-full border-2 border-black shadow-lg">
                                 UPI ID: dharshlohith-3@oksbi
                               </p>
-                              <div className="flex flex-col items-center bg-blue-50 dark:bg-blue-900/20 px-6 py-3 rounded-2xl border-2 border-blue-500/30 mt-2 shadow-md">
-                                <p className="text-xs font-bold text-blue-600 dark:text-blue-400 uppercase tracking-widest mb-1">Google Pay</p>
-                                <p className="text-lg font-black text-dark-900 dark:text-white">6382103727</p>
-                                <p className="text-sm font-bold text-dark-500 dark:text-dark-400 mt-1">Lohith C.A.</p>
+                              <div className="flex flex-col items-center bg-blue-50 dark:bg-blue-900/20 px-8 py-4 rounded-2xl border-2 border-blue-500/30 mt-2 shadow-md">
+                                <p className="text-xs font-bold text-blue-700 dark:text-blue-400 uppercase tracking-widest mb-1">Google Pay</p>
+                                <p className="text-2xl font-black text-black dark:text-white">6382103727</p>
+                                <p className="text-base font-bold text-black dark:text-dark-300 mt-1">Lohith C.A.</p>
                               </div>
                             </div>
                           </div>
                           <div className="pt-4">
-                            <p className="text-3xl font-outfit font-black text-[#5f259f] dark:text-primary-400">
+                            <p className="text-4xl font-outfit font-black text-black dark:text-primary-400">
                               {formatCurrency(totalAmount)}
                             </p>
                             <p className="inline-block px-2 py-0.5 bg-yellow-100 dark:bg-yellow-900/20 text-[12px] text-black mt-2 font-bold rounded">
