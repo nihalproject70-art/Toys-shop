@@ -153,9 +153,9 @@ const ProductCard = memo(({ product, index = 0 }) => {
             <span className="font-outfit font-extrabold text-lg text-dark-800 dark:text-white">
               {formatCurrency(discountedPrice)}
             </span>
-            {product.discount > 0 && (
+            {(product.discount > 0 || (product.mrpPrice && product.mrpPrice > product.price)) && (
               <span className="text-[13px] text-dark-400 line-through font-medium">
-                {formatCurrency(product.price)}
+                {formatCurrency(product.mrpPrice || product.price)}
               </span>
             )}
           </div>

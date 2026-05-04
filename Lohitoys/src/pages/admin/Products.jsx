@@ -7,7 +7,7 @@ import LoadingSpinner from '../../components/LoadingSpinner';
 import toast from 'react-hot-toast';
 import { HiOutlinePlus, HiOutlinePencil, HiOutlineTrash, HiOutlineX, HiOutlineSearch } from 'react-icons/hi';
 
-const emptyForm = { name: '', description: '', price: '', discount: '', category: 'action-figures', image: '', featured: false, isOffer: false, rating: 4, reviews: 0, stock: 99 };
+const emptyForm = { name: '', description: '', price: '', mrpPrice: '', discount: '', category: 'action-figures', image: '', featured: false, isOffer: false, rating: 4, reviews: 0, stock: 99 };
 
 const AdminProducts = () => {
   const [products, setProducts] = useState([]);
@@ -33,6 +33,7 @@ const AdminProducts = () => {
       name: p.name, 
       description: p.description || '', 
       price: p.price, 
+      mrpPrice: p.mrpPrice || '',
       discount: p.discount || '', 
       category: p.category, 
       image: p.image || '', 
@@ -49,7 +50,7 @@ const AdminProducts = () => {
     if (!form.name || !form.price) { toast.error('Name and price required'); return; }
     setSaving(true);
     try {
-      const data = { ...form, price: Number(form.price), discount: Number(form.discount) || 0, stock: Number(form.stock) || 0 };
+      const data = { ...form, price: Number(form.price), mrpPrice: Number(form.mrpPrice) || 0, discount: Number(form.discount) || 0, stock: Number(form.stock) || 0 };
       
       if (editingId) { 
         setModalOpen(false);
@@ -121,7 +122,14 @@ const AdminProducts = () => {
                   <span className="font-bold text-black truncate max-w-[180px]">{p.name}</span>
                 </div></td>
                 <td className="p-4 hidden sm:table-cell"><span className="badge-secondary !text-black font-bold text-xs">{p.category}</span></td>
-                <td className="p-4 font-bold text-black">{formatCurrency(p.price)}</td>
+                <td className="p-4">
+                  <div className="flex flex-col">
+                    <span className="font-bold text-black">{formatCurrency(p.price)}</span>
+                    {p.mrpPrice > 0 && (
+                      <span className="text-[10px] text-dark-400 line-through">{formatCurrency(p.mrpPrice)}</span>
+                    )}
+                  </div>
+                </td>
                 <td className="p-4 text-center hidden md:table-cell">
                   <input 
                     type="checkbox" 
@@ -171,11 +179,24 @@ const AdminProducts = () => {
                 <input value={form.name} onChange={e => setForm(p=>({...p, name: e.target.value}))} placeholder="Name *" className="input-field" autoComplete="off" />
                 <textarea value={form.description} onChange={e => setForm(p=>({...p, description: e.target.value}))} placeholder="Description" className="input-field" rows="2" />
                 <div className="grid grid-cols-2 gap-4">
-                  <input type="number" value={form.price} onChange={e => setForm(p=>({...p, price: e.target.value}))} placeholder="Price *" className="input-field" autoComplete="off" />
-                  <input type="number" value={form.discount} onChange={e => setForm(p=>({...p, discount: e.target.value}))} placeholder="Discount %" className="input-field" autoComplete="off" />
+                  <div className="space-y-1">
+                    <label className="text-[10px] font-black text-black uppercase tracking-widest ml-1">MRP Price</label>
+                    <input type="number" value={form.mrpPrice} onChange={e => setForm(p=>({...p, mrpPrice: e.target.value}))} placeholder="MRP Price" className="input-field" autoComplete="off" />
+                  </div>
+                  <div className="space-y-1">
+                    <label className="text-[10px] font-black text-black uppercase tracking-widest ml-1">Selling Price *</label>
+                    <input type="number" value={form.price} onChange={e => setForm(p=>({...p, price: e.target.value}))} placeholder="Selling Price *" className="input-field" autoComplete="off" />
+                  </div>
                 </div>
-                <div className="grid grid-cols-1">
-                  <input type="number" value={form.stock} onChange={e => setForm(p=>({...p, stock: e.target.value}))} placeholder="Stock Quantity" className="input-field" autoComplete="off" />
+                <div className="grid grid-cols-2 gap-4">
+                  <div className="space-y-1">
+                    <label className="text-[10px] font-black text-black uppercase tracking-widest ml-1">Discount %</label>
+                    <input type="number" value={form.discount} onChange={e => setForm(p=>({...p, discount: e.target.value}))} placeholder="Discount %" className="input-field" autoComplete="off" />
+                  </div>
+                  <div className="space-y-1">
+                    <label className="text-[10px] font-black text-black uppercase tracking-widest ml-1">Stock Quantity</label>
+                    <input type="number" value={form.stock} onChange={e => setForm(p=>({...p, stock: e.target.value}))} placeholder="Stock Quantity" className="input-field" autoComplete="off" />
+                  </div>
                 </div>
                 <div className="grid grid-cols-1">
                   <select value={form.category} onChange={e => setForm(p=>({...p, category: e.target.value}))} className="input-field">

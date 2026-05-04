@@ -98,8 +98,14 @@ const ProductDetails = () => {
 
             <div className="flex items-baseline gap-3 mb-6">
               <span className="font-outfit font-extrabold text-3xl text-primary-500">{formatCurrency(discounted)}</span>
-              {product.discount > 0 && <span className="text-xl text-dark-400 line-through">{formatCurrency(product.price)}</span>}
-              {product.discount > 0 && <span className="badge bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-300">Save {formatCurrency(product.price - discounted)}</span>}
+              {(product.discount > 0 || (product.mrpPrice && product.mrpPrice > product.price)) && (
+                <span className="text-xl text-dark-400 line-through">{formatCurrency(product.mrpPrice || product.price)}</span>
+              )}
+              {(product.discount > 0 || (product.mrpPrice && product.mrpPrice > product.price)) && (
+                <span className="badge bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-300">
+                  Save {formatCurrency((product.mrpPrice || product.price) - discounted)}
+                </span>
+              )}
             </div>
 
             <p className="text-dark-600 dark:text-dark-300 leading-relaxed mb-6">{product.description || 'A wonderful toy that brings joy and learning to children of all ages.'}</p>
