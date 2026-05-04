@@ -10,7 +10,7 @@ const About = () => {
             className="font-outfit font-extrabold text-4xl md:text-5xl text-white mb-4">About Lohi Toys 🧸</motion.h1>
           <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.2 }}
             className="text-white/80 text-lg max-w-2xl mx-auto">
-            Making playtime magical since 2020. We believe every child deserves access to quality, safe, and inspiring toys.
+            Making playtime magical since 2025. We believe every child deserves access to quality, safe, and inspiring toys.
           </motion.p>
         </div>
       </div>
