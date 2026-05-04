@@ -63,8 +63,10 @@ const Checkout = () => {
 
 
   const subtotal = getCartTotal();
-  const shipping = 0;
-  const total = subtotal;
+  const isTamilNadu = ['tamil nadu', 'tamilnadu', 'tn'].includes(form.state?.toLowerCase().trim());
+  const shippingPerProduct = form.state?.trim() ? (isTamilNadu ? 50 : 150) : 0;
+  const shipping = cartItems.length * shippingPerProduct;
+  const total = subtotal + shipping;
 
   useEffect(() => {
     if (cartItems.length === 0 && !showSuccess) {
@@ -639,9 +641,16 @@ const Checkout = () => {
                             +
                           </button>
                         </div>
-                        <p className="text-sm font-black text-primary-500 whitespace-nowrap">
-                          {formatCurrency((item.discount ? item.price - (item.price * item.discount / 100) : item.price) * item.quantity)}
-                        </p>
+                        <div className="text-right">
+                          <p className="text-sm font-black text-primary-500 whitespace-nowrap">
+                            {formatCurrency((item.discount ? item.price - (item.price * item.discount / 100) : item.price) * item.quantity)}
+                          </p>
+                          {shippingPerProduct > 0 && (
+                            <p className="text-[10px] font-bold text-dark-400 mt-0.5">
+                              + {formatCurrency(shippingPerProduct)} shipping
+                            </p>
+                          )}
+                        </div>
                       </div>
                     </div>
                   </div>
@@ -652,6 +661,20 @@ const Checkout = () => {
                 <div className="flex justify-between items-center mb-4 px-1">
                   <span className="text-xs font-black text-dark-500 uppercase tracking-widest">Subtotal</span>
                   <span className="text-lg font-black text-dark-800 dark:text-white">{formatCurrency(subtotal)}</span>
+                </div>
+
+                <div className="flex justify-between items-center mb-4 px-1">
+                  <div className="flex flex-col">
+                    <span className="text-xs font-black text-dark-500 uppercase tracking-widest">
+                      Shipping {form.state?.trim() ? `(${isTamilNadu ? 'Tamil Nadu' : 'Other State'})` : ''}
+                    </span>
+                    {!form.state?.trim() && (
+                      <span className="text-[10px] text-amber-500 font-bold uppercase tracking-tight">Enter state for shipping</span>
+                    )}
+                  </div>
+                  <span className={`text-lg font-black ${shipping > 0 ? 'text-dark-800 dark:text-white' : 'text-dark-400'}`}>
+                    {shipping > 0 ? formatCurrency(shipping) : (form.state?.trim() ? formatCurrency(shipping) : '₹ --')}
+                  </span>
                 </div>
                 
                 <div className="flex justify-between items-center pt-5 border-t-2 border-dashed border-dark-100 dark:border-dark-800 px-1">

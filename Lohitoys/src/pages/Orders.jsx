@@ -160,6 +160,23 @@ const Orders = () => {
                         </div>
                       );
                     })}
+                    {(selectedOrder.subtotal !== undefined || selectedOrder.shippingCost !== undefined) && (
+                      <div className="pt-4 space-y-2 border-t-2 border-gray-200">
+                        <div className="flex justify-between text-sm">
+                          <span className="text-gray-500 font-bold uppercase">Subtotal</span>
+                          <span className="text-black font-black">
+                            {formatCurrency(selectedOrder.subtotal ?? (selectedOrder.total - (selectedOrder.shippingCost || 0)))}
+                          </span>
+                        </div>
+                        {selectedOrder.shippingCost > 0 && (
+                          <div className="flex justify-between text-sm">
+                            <span className="text-gray-500 font-bold uppercase">Shipping</span>
+                            <span className="text-black font-black">{formatCurrency(selectedOrder.shippingCost)}</span>
+                          </div>
+                        )}
+                      </div>
+                    )}
+
                     <div className="pt-6 flex justify-between items-center border-t-4 border-black mt-4">
                       <div className="flex flex-col">
                         <span className="text-black font-black text-2xl uppercase">Total Amount Paid</span>
