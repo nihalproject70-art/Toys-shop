@@ -59,7 +59,7 @@ const Home = () => {
           "@type": "Organization",
           "name": "Lohi Toys",
           "url": "https://lohitoys-one.vercel.app",
-          "logo": "https://lohitoys-one.vercel.app/favicon.svg",
+          "logo": "https://lohitoys-one.vercel.app/favicon.png",
           "contactPoint": {
             "@type": "ContactPoint",
             "telephone": "+91-XXXXXXXXXX",
