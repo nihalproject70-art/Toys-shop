@@ -7,16 +7,17 @@ const SEO = ({
   keywords, 
   image, 
   type = 'website', 
-  noindex = false 
+  noindex = false,
+  schema = null // Added schema prop for JSON-LD
 }) => {
   const location = useLocation();
-  const baseUrl = 'https://lohitoys-one.vercel.app'; // Fixed for Vercel
+  const baseUrl = 'https://lohitoys-one.vercel.app'; 
   const currentUrl = baseUrl + location.pathname;
   
   const siteName = 'Lohi Toys';
-  const defaultTitle = 'Lohi Toys – Buy Kids Toys Online at Best Price';
-  const defaultDesc = 'Shop the best kids toys online at Lohi Toys. Discover fun, safe, and affordable toys for children of all ages with fast delivery.';
-  const defaultKeywords = 'kids toys, LED lamps, silicone night lamps, educational toys, cute gifts, Lohi Toys, toys for children';
+  const defaultTitle = 'Lohi Toys | Kids Toys Online India';
+  const defaultDesc = 'Buy kids toys online at Lohi Toys. Safe, fun, and affordable toys with fast delivery across India.';
+  const defaultKeywords = 'kids toys, toy shop, online toys india, baby toys, LED lamps, Lohi Toys';
 
   const fullTitle = title ? `${title} | ${siteName}` : defaultTitle;
   const fullDesc = description || defaultDesc;
@@ -52,7 +53,7 @@ const SEO = ({
     updateMeta('author', siteName);
     updateMeta('robots', noindex ? 'noindex, nofollow' : 'index, follow');
 
-    // 4. Update OpenGraph (Facebook/WhatsApp)
+    // 4. Update OpenGraph
     updateMeta('og:site_name', siteName, true);
     updateMeta('og:title', ogTitle, true);
     updateMeta('og:description', ogDesc, true);
@@ -76,7 +77,21 @@ const SEO = ({
       canonical.setAttribute('href', currentUrl);
       document.head.appendChild(canonical);
     }
-  }, [fullTitle, fullDesc, fullKeywords, currentUrl, type, ogImage, noindex]);
+
+    // 7. Update JSON-LD Schema
+    let script = document.querySelector('script[type="application/ld+json"]');
+    if (schema) {
+      if (!script) {
+        script = document.createElement('script');
+        script.setAttribute('type', 'application/ld+json');
+        document.head.appendChild(script);
+      }
+      script.text = JSON.stringify(schema);
+    } else if (script) {
+      // Remove schema if not provided for this page (optional, keep default organization schema)
+      // For now, let's just clear it or we could provide a default organization schema
+    }
+  }, [fullTitle, fullDesc, fullKeywords, currentUrl, type, ogImage, noindex, schema]);
 
   return null;
 };

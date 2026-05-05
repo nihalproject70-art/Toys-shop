@@ -56,6 +56,16 @@ const HeroBanner = () => {
               exit={{ opacity: 0, y: -30 }}
               transition={{ duration: 0.6, ease: [0.25, 0.46, 0.45, 0.94] }}
             >
+              {/* SEO Content */}
+              <div className="mb-4">
+                <h2 className="text-white/80 text-sm md:text-base font-outfit font-bold uppercase tracking-[4px] mb-2">
+                  Best Kids Toys Online in India
+                </h2>
+                <p className="text-white/60 text-xs md:text-sm max-w-md font-medium">
+                  Discover educational, fun, and safe toys for children of all ages.
+                </p>
+              </div>
+
               {/* Badge */}
               <motion.div
                 initial={{ opacity: 0, x: -20 }}

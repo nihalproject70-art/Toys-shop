@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { HiOutlineMail, HiOutlinePhone, HiOutlineLocationMarker, HiOutlineArrowRight } from 'react-icons/hi';
+import { FaInstagram, FaFacebook, FaYoutube } from 'react-icons/fa';
 import { FOOTER_LINKS, CONTACT_INFO } from '../utils/constants';
 
 const Footer = () => {
@@ -26,6 +27,26 @@ const Footer = () => {
             <p className="text-dark-400 text-sm leading-relaxed mb-6">
               Your one-stop destination for premium toys, games, and educational products. Making playtime magical since 2020.
             </p>
+
+            {/* Social Links */}
+            <div className="flex items-center gap-4">
+              {[
+                { icon: FaInstagram, color: 'hover:text-[#E4405F]', label: 'Instagram' },
+                { icon: FaFacebook, color: 'hover:text-[#1877F2]', label: 'Facebook' },
+                { icon: FaYoutube, color: 'hover:text-[#FF0000]', label: 'YouTube' }
+              ].map((social, i) => (
+                <a
+                  key={i}
+                  href="#"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={`w-9 h-9 rounded-lg bg-dark-800 flex items-center justify-center text-dark-400 ${social.color} transition-all duration-300 hover:scale-110 hover:shadow-lg`}
+                  aria-label={social.label}
+                >
+                  <social.icon size={18} />
+                </a>
+              ))}
+            </div>
           </div>
 
           {/* Quick Links */}

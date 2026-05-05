@@ -1,5 +1,7 @@
 User-agent: *
 Allow: /
+
+# Private pages
 Disallow: /admin/
 Disallow: /dashboard/
 Disallow: /checkout/
@@ -7,8 +9,5 @@ Disallow: /orders/
 Disallow: /login
 Disallow: /register
 
-# Host
-Host: https://lohitoys-one.vercel.app
-
-# Sitemaps
+# Sitemap
 Sitemap: https://lohitoys-one.vercel.app/sitemap.xml

@@ -54,6 +54,18 @@ const Home = () => {
       <SEO 
         title="Home" 
         description="Welcome to Lohi Toys - Premium Toy Store for Kids. Discover amazing toys, games, and educational products for children of all ages." 
+        schema={{
+          "@context": "https://schema.org",
+          "@type": "Organization",
+          "name": "Lohi Toys",
+          "url": "https://lohitoys-one.vercel.app",
+          "logo": "https://lohitoys-one.vercel.app/favicon.svg",
+          "contactPoint": {
+            "@type": "ContactPoint",
+            "telephone": "+91-XXXXXXXXXX",
+            "contactType": "customer service"
+          }
+        }}
       />
       <HeroBanner />
 

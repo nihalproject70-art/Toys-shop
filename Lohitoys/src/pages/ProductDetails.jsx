@@ -66,6 +66,24 @@ const ProductDetails = () => {
         keywords={`${product.name}, ${product.category}, buy ${product.name} online, kids toys`}
         image={product.image}
         type="product"
+        schema={{
+          "@context": "https://schema.org",
+          "@type": "Product",
+          "name": product.name,
+          "image": product.image,
+          "description": product.description || `Premium quality ${product.name} at Lohi Toys.`,
+          "brand": {
+            "@type": "Brand",
+            "name": "Lohi Toys"
+          },
+          "offers": {
+            "@type": "Offer",
+            "url": window.location.href,
+            "priceCurrency": "INR",
+            "price": product.price,
+            "availability": product.stock > 0 ? "https://schema.org/InStock" : "https://schema.org/OutOfStock"
+          }
+        }}
       />
       <div className="container-custom">
         <Link to="/shop" className="inline-flex items-center gap-2 text-dark-500 hover:text-primary-500 mb-6 text-sm font-medium transition-colors">
