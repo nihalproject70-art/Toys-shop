@@ -19,8 +19,12 @@ const Footer = () => {
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-8 lg:gap-10">
           {/* Brand */}
           <div>
-            <Link to="/" className="flex items-center gap-2.5 mb-5">
-              <span className="text-3xl">🧸</span>
+            <Link to="/" className="flex items-center gap-3 mb-5 group">
+              <img 
+                src="/favicon.png" 
+                alt="Lohi Toys" 
+                className="w-10 h-10 object-contain transition-transform duration-300 group-hover:scale-110"
+              />
               <span className="font-outfit font-extrabold text-2xl text-white">Lohi Toys</span>
             </Link>
             <p className="text-dark-400 text-sm leading-relaxed mb-6">

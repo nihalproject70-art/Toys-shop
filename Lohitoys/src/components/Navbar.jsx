@@ -89,14 +89,12 @@ const Navbar = () => {
         <div className="container-custom">
           <div className="flex items-center justify-between h-16 lg:h-20">
             {/* Logo */}
-            <Link to="/" className="flex items-center gap-2 shrink-0">
-              <motion.span
-                animate={{ rotate: [0, 10, -10, 0] }}
-                transition={{ duration: 2, repeat: Infinity, repeatDelay: 3 }}
-                className="text-2xl lg:text-3xl"
-              >
-                🧸
-              </motion.span>
+            <Link to="/" className="flex items-center gap-2 shrink-0 group">
+              <img 
+                src="/favicon.png" 
+                alt="Lohi Toys" 
+                className="w-10 h-10 lg:w-12 lg:h-12 object-contain transition-transform duration-300 group-hover:scale-110"
+              />
               <span className="font-outfit font-bold text-xl lg:text-2xl text-gradient">
                 Lohi Toys
               </span>
