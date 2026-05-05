@@ -5,7 +5,6 @@ import { FaInstagram, FaFacebook, FaYoutube } from 'react-icons/fa';
 import { FOOTER_LINKS, CONTACT_INFO } from '../utils/constants';
 
 const Footer = () => {
-  const currentYear = new Date().getFullYear();
 
   return (
     <footer className="bg-dark-900 dark:bg-dark-950 text-dark-300 relative overflow-hidden">
@@ -31,13 +30,13 @@ const Footer = () => {
             {/* Social Links */}
             <div className="flex items-center gap-4">
               {[
-                { icon: FaInstagram, color: 'hover:text-[#E4405F]', label: 'Instagram' },
-                { icon: FaFacebook, color: 'hover:text-[#1877F2]', label: 'Facebook' },
-                { icon: FaYoutube, color: 'hover:text-[#FF0000]', label: 'YouTube' }
+                { icon: FaInstagram, color: 'hover:text-[#E4405F]', label: 'Instagram', url: 'https://www.instagram.com/itz_me_lohi_offl' },
+                { icon: FaFacebook, color: 'hover:text-[#1877F2]', label: 'Facebook', url: '#' },
+                { icon: FaYoutube, color: 'hover:text-[#FF0000]', label: 'YouTube', url: '#' }
               ].map((social, i) => (
                 <a
                   key={i}
-                  href="#"
+                  href={social.url}
                   target="_blank"
                   rel="noopener noreferrer"
                   className={`w-9 h-9 rounded-lg bg-dark-800 flex items-center justify-center text-dark-400 ${social.color} transition-all duration-300 hover:scale-110 hover:shadow-lg`}
@@ -145,7 +144,7 @@ const Footer = () => {
       <div className="border-t border-dark-800/60">
         <div className="container-custom py-6 text-center">
           <p className="text-sm text-dark-400">
-            © {currentYear} Lohi Toys. Crafted with ❤️ for happy kids everywhere.
+            © 2025 Lohi Toys. All rights reserved.
           </p>
         </div>
       </div>
