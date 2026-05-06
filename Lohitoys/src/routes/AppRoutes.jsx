@@ -23,7 +23,6 @@ const NotFound = lazy(() => import('../pages/NotFound'));
 
 // Auth Pages
 const Login = lazy(() => import('../pages/Login'));
-const Register = lazy(() => import('../pages/Register'));
 
 // Admin Pages
 const AdminDashboard = lazy(() => import('../pages/admin/Dashboard'));
@@ -53,7 +52,6 @@ const AppRoutes = () => {
         {/* Auth Layout Routes */}
         <Route element={<AuthLayout />}>
           <Route path="/login" element={<Login />} />
-          <Route path="/register" element={<Register />} />
         </Route>
 
         {/* Admin Layout Routes */}

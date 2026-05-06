@@ -1,12 +1,8 @@
 export const CATEGORIES = [
-  { id: 'action-figures', name: 'Action Figures', icon: '🦸', color: 'from-primary-400 to-primary-600' },
-  { id: 'building-blocks', name: 'Building Blocks', icon: '🧱', color: 'from-secondary-400 to-secondary-600' },
-  { id: 'dolls', name: 'Dolls & Plush', icon: '🧸', color: 'from-pink-400 to-pink-600' },
-  { id: 'educational', name: 'Educational', icon: '📚', color: 'from-blue-400 to-blue-600' },
-  { id: 'outdoor', name: 'Outdoor Play', icon: '⚽', color: 'from-green-400 to-green-600' },
-  { id: 'puzzles', name: 'Puzzles & Games', icon: '🧩', color: 'from-purple-400 to-purple-600' },
-  { id: 'rc-vehicles', name: 'RC Vehicles', icon: '🚗', color: 'from-orange-400 to-orange-600' },
-  { id: 'arts-crafts', name: 'Arts & Crafts', icon: '🎨', color: 'from-accent-400 to-accent-600' },
+  { id: 'night-lamp-toys', name: 'Night Lamp Toys', icon: '🌙', color: 'from-blue-400 to-indigo-600' },
+  { id: 'rechargeable-toys', name: 'Rechargeable Toys', icon: '🔋', color: 'from-green-400 to-emerald-600' },
+  { id: 'breathing-teddy', name: 'Breathing Teddy', icon: '🧸', color: 'from-pink-400 to-rose-600' },
+  { id: 'keychains', name: 'Keychains', icon: '🔑', color: 'from-amber-400 to-orange-600' },
 ];
 
 export const ORDER_STATUSES = {

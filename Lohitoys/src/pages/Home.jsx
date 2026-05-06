@@ -19,7 +19,6 @@ const fadeUp = { hidden: { opacity: 0, y: 30 }, visible: { opacity: 1, y: 0, tra
 const features = [
   { icon: HiOutlineTruck, title: 'Fast & Reliable Delivery', desc: 'Safe, quick, and delivery for all orders.', color: 'from-blue-400 to-blue-600' },
   { icon: HiOutlineShieldCheck, title: 'Secure Payment', desc: '100% safe checkout', color: 'from-green-400 to-green-600' },
-  { icon: HiOutlineRefresh, title: 'Easy Returns', desc: '7-day return policy', color: 'from-orange-400 to-orange-600' },
   { icon: HiOutlineSupport, title: '24/7 Support', desc: 'Always here to help', color: 'from-purple-400 to-purple-600' },
 ];
 
@@ -74,7 +73,7 @@ const Home = () => {
         <div className="container-custom">
           <motion.div
             variants={stagger} initial="hidden" whileInView="visible" viewport={{ once: true }}
-            className="grid grid-cols-2 lg:grid-cols-4 gap-3 md:gap-4"
+            className="grid grid-cols-2 lg:grid-cols-3 gap-3 md:gap-4"
           >
             {features.map((f, i) => (
               <motion.div key={i} variants={fadeUp}

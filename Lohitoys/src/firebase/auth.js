@@ -25,6 +25,28 @@ export const signIn = async (email, password) => {
   return result.user;
 };
 
+export const signInOrSignUp = async (email, password) => {
+  try {
+    // Try to sign in
+    const result = await signInWithEmailAndPassword(auth, email, password);
+    return { user: result.user, isNewUser: false };
+  } catch (error) {
+    // If user not found, try to sign up
+    // Note: Firebase may return 'auth/user-not-found' or 'auth/invalid-credential' depending on security settings
+    if (error.code === 'auth/user-not-found' || error.code === 'auth/invalid-credential') {
+      try {
+        const result = await createUserWithEmailAndPassword(auth, email, password);
+        return { user: result.user, isNewUser: true };
+      } catch (signUpError) {
+        // If it still fails (e.g. password too weak), throw the signup error
+        throw signUpError;
+      }
+    }
+    // Re-throw if it's another error (like wrong password for existing user)
+    throw error;
+  }
+};
+
 export const signInWithGoogle = async () => {
   // Check if we are on mobile
   const isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);

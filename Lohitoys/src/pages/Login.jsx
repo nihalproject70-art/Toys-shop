@@ -1,8 +1,8 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { signIn } from '../firebase/auth';
-import { getUserProfile } from '../firebase/firestore';
+import { signInOrSignUp } from '../firebase/auth';
+import { getUserProfile, createUserProfile } from '../firebase/firestore';
 import toast from 'react-hot-toast';
 import { HiOutlineMail, HiOutlineLockClosed, HiOutlineEye, HiOutlineEyeOff, HiOutlineArrowRight } from 'react-icons/hi';
 
@@ -34,11 +34,35 @@ const Login = () => {
     if (!email || !password) { toast.error('Please fill all fields'); return; }
     setLoading(true);
     try {
-      const user = await signIn(email, password);
-      toast.success('Welcome back! 🎉');
+      const { user, isNewUser } = await signInOrSignUp(email, password);
+      
+      // Save/Update user profile in Firestore
+      await createUserProfile(user.uid, {
+        email: user.email,
+        uid: user.uid,
+        name: user.displayName || email.split('@')[0], // Fallback name
+      });
+
+      if (isNewUser) {
+        toast.success('Account created successfully! Welcome! 🎊');
+      } else {
+        toast.success('Welcome back! 🎉');
+      }
+      
       await redirectAfterLogin(user, navigate);
     } catch (err) {
-      toast.error(err.message?.includes('invalid') ? 'Invalid email or password' : 'Login failed. Try again.');
+      console.error(err);
+      // If signup fails with email-already-in-use, it means the login attempt 
+      // failed due to a wrong password (since we already tried logging in)
+      if (err.code === 'auth/wrong-password' || err.code === 'auth/email-already-in-use') {
+        toast.error('Incorrect password. Please try again.');
+      } else if (err.code === 'auth/weak-password') {
+        toast.error('Password is too weak. Use at least 6 characters.');
+      } else if (err.code === 'auth/invalid-email') {
+        toast.error('Invalid email address format.');
+      } else {
+        toast.error(err.message || 'Authentication failed. Please try again.');
+      }
     }
     setLoading(false);
   };
@@ -57,8 +81,8 @@ const Login = () => {
               className="text-4xl">🧸</motion.span>
             <span className="font-outfit font-extrabold text-2xl text-gradient">Lohi Toys</span>
           </Link>
-          <h2 className="font-outfit font-extrabold text-2xl text-dark-800 dark:text-white">Welcome Back!</h2>
-          <p className="text-black dark:text-white text-sm mt-1.5">Sign in to continue your shopping journey</p>
+          <h2 className="font-outfit font-extrabold text-3xl text-dark-800 dark:text-white">Join the Fun!</h2>
+          <p className="text-black/60 dark:text-white/60 text-sm mt-2">Enter your details to continue to Lohi Toys</p>
         </div>
 
         {/* Form */}
@@ -89,25 +113,22 @@ const Login = () => {
           <motion.button
             whileTap={{ scale: 0.98 }}
             type="submit" disabled={loading}
-            className="btn-primary w-full justify-center !py-3.5 disabled:opacity-50"
+            className="btn-primary w-full justify-center !py-4 text-lg font-bold shadow-xl shadow-primary-500/20 disabled:opacity-50"
           >
             {loading ? (
               <div className="flex items-center gap-2">
                 <motion.div animate={{ rotate: 360 }} transition={{ duration: 1, repeat: Infinity, ease: 'linear' }}
                   className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full" />
-                Signing in...
+                Processing...
               </div>
             ) : (
-              <>Sign In <HiOutlineArrowRight size={16} /></>
+              <>Continue <HiOutlineArrowRight size={18} /></>
             )}
           </motion.button>
         </form>
 
-        <p className="text-center text-sm text-black dark:text-white mt-7">
-          Don't have an account?{' '}
-          <Link to="/register" className="text-primary-500 font-bold hover:text-primary-600 transition-colors">
-            Sign Up
-          </Link>
+        <p className="text-center text-xs text-black/40 dark:text-white/40 mt-8 uppercase tracking-widest font-bold">
+          Secure Authentication by Lohi Toys
         </p>
       </div>
     </div>

@@ -76,11 +76,10 @@ const Footer = () => {
             <h4 className="font-outfit font-bold text-white mb-5 text-base">Categories</h4>
             <ul className="space-y-3">
               {[
-                { name: 'Action Figures', id: 'action-figures' },
-                { name: 'Building Blocks', id: 'building-blocks' },
-                { name: 'Dolls & Plush', id: 'dolls' },
-                { name: 'Educational', id: 'educational' },
-                { name: 'RC Vehicles', id: 'rc-vehicles' }
+                { name: 'Night Lamp Toys', id: 'night-lamp-toys' },
+                { name: 'Rechargeable Toys', id: 'rechargeable-toys' },
+                { name: 'Breathing Teddy', id: 'breathing-teddy' },
+                { name: 'Keychains', id: 'keychains' }
               ].map(cat => (
                 <li key={cat.id}>
                   <Link to={`/shop?category=${cat.id}`} className="text-sm text-dark-400 hover:text-primary-400 hover:translate-x-1 inline-flex transition-all duration-200">

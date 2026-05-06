@@ -25,7 +25,7 @@ const SEO = ({
   
   const ogTitle = title ? fullTitle : 'Lohi Toys – Buy Kids Toys Online';
   const ogDesc = description ? fullDesc : 'Lohi Toys is your premium toy store for kids. Explore fun, safe, and educational toys for all ages.';
-  const ogImage = image || `${baseUrl}/og-image.png`;
+  const ogImage = image || `${baseUrl}/seo-banner.png`;
 
   useEffect(() => {
     // 1. Update Document Title
