@@ -64,7 +64,7 @@ const Checkout = () => {
 
   const subtotal = getCartTotal();
   const isTamilNadu = ['tamil nadu', 'tamilnadu', 'tn'].includes(form.state?.toLowerCase().trim());
-  const deliveryCharge = form.state?.trim() ? (isTamilNadu ? 50 : 150) : 0;
+  const deliveryCharge = form.state?.trim() ? (isTamilNadu ? 30 : 150) : 0;
   const totalAmount = subtotal + deliveryCharge;
 
   useEffect(() => {
