@@ -10,7 +10,7 @@ import LoadingSpinner from '../components/LoadingSpinner';
 import SEO from '../components/SEO';
 import { formatCurrency, calculateDiscount } from '../utils/formatters';
 import { DEFAULT_PRODUCT_IMAGE } from '../utils/constants';
-import { HiOutlineShoppingCart, HiOutlineHeart, HiHeart, HiOutlineStar, HiOutlineTruck, HiOutlineShieldCheck, HiOutlineRefresh, HiOutlineArrowLeft, HiOutlineLightningBolt } from 'react-icons/hi';
+import { HiOutlineShoppingCart, HiOutlineHeart, HiHeart, HiOutlineStar, HiOutlineArrowLeft, HiOutlineLightningBolt } from 'react-icons/hi';
 
 const ProductDetails = () => {
   const { id } = useParams();
@@ -158,20 +158,7 @@ const ProductDetails = () => {
               </button>
             </div>
 
-            {/* Features */}
-            <div className="grid grid-cols-3 gap-4 p-4 bg-dark-50 dark:bg-dark-800 rounded-2xl">
-              {[
-                { icon: HiOutlineTruck, text: 'Free Shipping', sub: 'On all orders' },
-                { icon: HiOutlineShieldCheck, text: 'Safe & Secure', sub: '100% Safe' },
-                { icon: HiOutlineRefresh, text: 'Easy Returns', sub: '7 Days' },
-              ].map((f, i) => (
-                <div key={i} className="text-center">
-                  <f.icon size={24} className="mx-auto text-primary-500 mb-1" />
-                  <p className="font-outfit font-semibold text-xs text-dark-700 dark:text-dark-200">{f.text}</p>
-                  <p className="text-[10px] text-dark-400">{f.sub}</p>
-                </div>
-              ))}
-            </div>
+
           </motion.div>
         </div>
 
